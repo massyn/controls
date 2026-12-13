@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Control library</h1>
+    <nav id="menu" aria-label="Main"></nav>
+  </header>
+  <main id="view">
+    <p class="notice">
+      Loading. If this message stays on a local copy, serve the repository rather than opening the
+      file: <code>python -m http.server 8765 --bind 127.0.0.1</code>, then browse to
+      <code>http://127.0.0.1:8765/web/</code>.
+    </p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
