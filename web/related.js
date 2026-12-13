@@ -1,13 +1,11 @@
 // What a requirement or control is linked to, listed under its text.
 import { el } from "./dom.js";
-import { OURS } from "./data.js";
+import { itemHref, OURS } from "./data.js";
 import { describeValues, neighbourhood } from "./graph.js";
 
 const order = new Intl.Collator(undefined, { numeric: true }).compare;
 
-const hrefOf = (item) => `#/framework?${new URLSearchParams({ ref: item.ref, id: item.id })}`;
-
-function group(title, items, note, open) {
+function group(data, title, items, note, open) {
   if (!items.length) return "";
   const rows = [...items]
     .sort((a, b) => order(a.ref, b.ref) || order(a.id, b.id))
@@ -15,7 +13,7 @@ function group(title, items, note, open) {
       el(
         "li",
         {},
-        el("a", { href: hrefOf(item) }, `${item.ref} ${item.id}`),
+        el("a", { href: itemHref(data, item) }, `${item.ref} ${item.id}`),
         item.title || item.text ? el("p", {}, item.title || item.text) : "",
         note(item) ? el("small", {}, note(item)) : "",
       ),
@@ -39,9 +37,9 @@ export function related(data, item) {
   const values = (other) => describeValues(links.get(other.key).values);
   const shared = (other) => `both use ${other.via.map((control) => control.id).join(", ")}`;
 
-  if (item.ref === OURS) return [group("Supports", direct, values, true)];
+  if (item.ref === OURS) return [group(data, "Supports", direct, values, true)];
   return [
-    group("Our controls", direct, values, true),
-    group("Shares a control with", indirect, shared, false),
+    group(data, "Our controls", direct, values, true),
+    group(data, "Shares a control with", indirect, shared, false),
   ];
 }

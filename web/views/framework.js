@@ -84,4 +84,4 @@ function mount(container, data, params, saveParams) {
   refresh();
 }
 
-export default { id: "framework", label: "Framework", mount };
+export default { id: "framework", label: "Framework", localOnly: true, mount };
