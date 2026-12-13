@@ -17,7 +17,6 @@ jobs:
           python-version: "3.13"
       - run: pip install -q -r requirements-dev.txt
       - run: python -m pytest -q
-      - run: python build_framework.py
       - run: python check_controls.py
       - run: python build_site.py
 

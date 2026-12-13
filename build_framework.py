@@ -1,8 +1,7 @@
 """Build framework.json from the sources listed in oscal.yaml.
 
 Each source has `title`, `oscal` (URL of a JSON or YAML file) and `ref`. The entry for
-`ref` in framework.json is replaced; every other entry is left alone. The keys
-`publish` and `licence` are read by build_site.py.
+`ref` in framework.json is replaced; every other entry is left alone.
 
 Optional keys, for sources of different shapes:
 

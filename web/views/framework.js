@@ -34,8 +34,8 @@ function mount(container, data, params, saveParams) {
   });
 
   function describeFramework() {
-    const { title, publisher, version, year_published: year, licence } = framework.meta;
-    about.textContent = [title, publisher, version && `version ${version}`, year, licence]
+    const { title, publisher, version, year_published: year } = framework.meta;
+    about.textContent = [title, publisher, version && `version ${version}`, year]
       .filter(Boolean)
       .join(" · ");
     domain.replaceChildren(

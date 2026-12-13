@@ -14,8 +14,6 @@
 - title: NIST Cybersecurity Framework (CSF) 2.0
   oscal: https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json
   ref: "CSF-2.0"
-  publish: full
-  licence: "NIST publication, not subject to copyright in the United States."
   classes: [subcategory]
   # The file describes its own OSCAL edition, not the framework
   meta:
@@ -27,8 +25,6 @@
 - title: NIST Special Publication 800-53 Revision 5
   oscal: https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json
   ref: "SP800-53-R5"
-  publish: full
-  licence: "NIST publication, not subject to copyright in the United States."
   classes: [SP800-53, SP800-53-enhancement]
 
 ---
@@ -58,8 +54,6 @@
 - title: ASD Essentials for enterprise IT
   oscal: https://www.cyber.gov.au/e4eit/oscal/v2026.10.15/artifacts/E4EIT_catalog.json
   ref: "ASD-E4EIT-2026.10"
-  publish: full
-  licence: "© Commonwealth of Australia (Australian Signals Directorate), CC BY 4.0."
   # Each action also carries indicators of good practice; load the action only
   statement_class: essentials-action
   meta:

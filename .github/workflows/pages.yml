@@ -23,10 +23,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -q -r requirements-dev.txt
-      # Stops the publish if licensed wording could get through.
       - run: python -m pytest -q
-      # framework.json is not in git: it is fetched from the sources on each run.
-      - run: python build_framework.py
       - run: python check_controls.py
       - run: python build_site.py
       - uses: actions/configure-pages@v6

@@ -36,7 +36,7 @@ The mappings to frameworks are our own judgement. No publisher has endorsed them
 
 ## Work on it locally
 
-You need Python. Frameworks are downloaded from their publishers or from community copies, so the first step needs internet access.
+You need Python. `build_framework.py` downloads the frameworks from their publishers or from community copies, so that you can read their wording and check the mappings. The site does not need it.
 
 ```bash
 python -m pip install -q -r requirements.txt
@@ -52,14 +52,14 @@ Then open <http://127.0.0.1:8765/web/>.
 | Path | Holds |
 |---|---|
 | `controls.json` | The controls, written by hand |
-| `oscal.yaml` | Where each framework comes from, and how much of it may be published |
+| `oscal.yaml` | Where each framework comes from |
 | `build_framework.py` | Builds `framework.json` from those sources |
 | `check_controls.py` | Checks `controls.json` |
 | `build_site.py` | Builds the public site into `_site/` |
 | `web/` | The browser, in plain JavaScript with no build step |
-| `tests/` | Tests for what gets published |
+| `tests/` | Tests for the scripts |
 
-`framework.json` is generated and is never committed, because some frameworks have licensed wording.
+`framework.json` is generated and is never committed, because some frameworks have licensed wording. The site shows only the references of the requirements our controls support.
 
 ## Documentation
 

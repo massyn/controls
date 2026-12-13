@@ -6,7 +6,6 @@ const DOWNLOADS = [
   ["controls.csv", "The controls, as a spreadsheet"],
   ["mappings.csv", "The requirements each control supports, as a spreadsheet"],
   ["controls.json", "The controls, mappings and parameters, for tools"],
-  ["framework.json", "The frameworks and their requirement references"],
 ];
 
 const SOURCE = "https://github.com/massyn/controls";
@@ -22,7 +21,7 @@ const SCOPE = [
 
 const DOCS = [
   ["docs/controls.md", "Writing controls", "how a control is added or changed, and the rules it follows"],
-  ["docs/frameworks.md", "Frameworks and the site", "the framework format, and what gets published"],
+  ["docs/frameworks.md", "Frameworks and the site", "the framework format, the browser and publishing"],
 ];
 
 function mount(container, data) {

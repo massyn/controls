@@ -1,13 +1,7 @@
-"""Build the public site into _site/ from web/, controls.json and framework.json.
+"""Build the public site into _site/ from web/ and controls.json.
 
-This repository is public, but some frameworks are licensed. Each source in
-oscal.yaml says what may be published:
-
-  publish: ids    The default. The requirement identifiers only.
-  publish: full   The wording too. `licence` must then say on what terms.
-
-The published framework.json is built from the fields named here and nothing
-else, so wording cannot slip through in a field added later.
+The site needs nothing fetched from a publisher. It shows our controls and the
+references of the requirements they support, so no framework wording is published.
 """
 
 from __future__ import annotations
@@ -20,48 +14,14 @@ import shutil
 import sys
 from pathlib import Path
 
-from build_framework import read_sources
-
 logger = logging.getLogger("build_site")
 
 HERE = Path(__file__).parent
 OUTPUT = HERE / "_site"
 
-LEVELS = ("ids", "full")
-META = ("title", "publisher", "version", "year_published")
-# Says where the web app finds its data, relative to index.html.
-LOCAL_ROOT = 'data-root="../"'
-SITE_ROOT = 'data-root="./"'
-
-
-def public_entry(source: dict, entry: dict) -> dict:
-    """Return the part of one framework that its source allows to be published."""
-    ref = source["ref"]
-    level = source.get("publish", "ids")
-    if level not in LEVELS:
-        raise ValueError(f"{ref}: publish must be one of {LEVELS}, not {level!r}")
-
-    meta = {key: entry["meta"].get(key) for key in META}
-    meta["wording"] = level
-    if level == "full":
-        if not source.get("licence"):
-            raise ValueError(f"{ref}: publish: full needs a licence")
-        meta["licence"] = source["licence"]
-        requirements = entry["requirements"]
-    else:
-        requirements = [
-            {"id": item["id"], "domain": "", "title": "", "text": ""}
-            for item in entry["requirements"]
-        ]
-    return {"meta": meta, "requirements": requirements}
-
-
-def public_frameworks(sources: list[dict], frameworks: dict) -> dict:
-    """Publish the frameworks listed in oscal.yaml; any other entry is left out."""
-    missing = [s["ref"] for s in sources if s["ref"] not in frameworks]
-    if missing:
-        raise ValueError(f"not in framework.json: {', '.join(missing)}")
-    return {s["ref"]: public_entry(s, frameworks[s["ref"]]) for s in sources}
+# Says where the web app finds its data. Only a local copy looks for framework.json.
+LOCAL_PAGE = 'data-root="../" data-frameworks="framework.json"'
+SITE_PAGE = 'data-root="./"'
 
 
 def write_csv(path: Path, headings: list[str], rows: list[list[str]]) -> None:
@@ -105,9 +65,6 @@ def write_downloads(folder: Path, controls: list[dict]) -> None:
 def build(output: Path) -> None:
     with (HERE / "controls.json").open(encoding="utf-8") as handle:
         controls = json.load(handle)["controls"]
-    with (HERE / "framework.json").open(encoding="utf-8") as handle:
-        frameworks = json.load(handle)["framework"]
-    published = public_frameworks(read_sources(HERE / "oscal.yaml"), frameworks)
 
     # Start afresh, so that nothing from an earlier build is published.
     if output.exists():
@@ -116,19 +73,15 @@ def build(output: Path) -> None:
 
     index = output / "index.html"
     page = index.read_text(encoding="utf-8")
-    if LOCAL_ROOT not in page:
-        raise ValueError(f"web/index.html no longer has {LOCAL_ROOT}")
+    if LOCAL_PAGE not in page:
+        raise ValueError(f"web/index.html no longer has {LOCAL_PAGE}")
     index.write_text(
-        page.replace(LOCAL_ROOT, SITE_ROOT), encoding="utf-8", newline="\n"
+        page.replace(LOCAL_PAGE, SITE_PAGE), encoding="utf-8", newline="\n"
     )
 
     shutil.copyfile(HERE / "controls.json", output / "controls.json")
-    with (output / "framework.json").open("w", encoding="utf-8") as handle:
-        json.dump({"framework": published}, handle, ensure_ascii=False)
     write_downloads(output, controls)
-
-    for ref, entry in published.items():
-        logger.info("%s: published %s", ref, entry["meta"]["wording"])
+    logger.info("built %s with %d controls", output.name, len(controls))
 
 
 def main() -> int:

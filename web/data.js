@@ -1,4 +1,4 @@
-// Loads framework.json and controls.json, and searches the requirements.
+// Loads controls.json and, on a local copy, framework.json, and searches the requirements.
 
 import { linkUp } from "./graph.js";
 
@@ -12,10 +12,8 @@ export const dataUrl = (name) => new URL(name, ROOT).href;
 export const OURS = "Our controls";
 
 export async function loadData() {
-  const response = await fetch(dataUrl("framework.json"), { cache: "no-store" });
-  if (!response.ok) throw new Error(`framework.json: HTTP ${response.status}`);
-  const { framework } = await response.json();
   const { controls, parameters } = await loadControls();
+  const framework = (await loadFrameworks()) ?? referenced(controls);
 
   // Our controls are browsed like any other framework, and listed first.
   const entries = Object.entries(framework);
@@ -47,12 +45,43 @@ export async function loadData() {
   return { frameworks, requirements, byKey, links, parameters };
 }
 
-/** controls.json is optional: without it the frameworks can still be browsed. */
 async function loadControls() {
   const response = await fetch(dataUrl("controls.json"), { cache: "no-store" });
-  if (response.status === 404) return { controls: [], parameters: {} };
   if (!response.ok) throw new Error(`controls.json: HTTP ${response.status}`);
   return response.json();
+}
+
+/** The frameworks with their wording, where this copy has framework.json. */
+async function loadFrameworks() {
+  const name = document.documentElement.dataset.frameworks;
+  if (!name) return null;
+  const response = await fetch(dataUrl(name), { cache: "no-store" });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+  return (await response.json()).framework;
+}
+
+/** Without framework.json: the requirements our controls support, by reference. */
+function referenced(controls) {
+  const ids = new Map();
+  for (const { supports } of controls) {
+    for (const {
+      requirement: [ref, id],
+    } of supports) {
+      if (!ids.has(ref)) ids.set(ref, new Set());
+      ids.get(ref).add(id);
+    }
+  }
+  const order = new Intl.Collator(undefined, { numeric: true }).compare;
+  return Object.fromEntries(
+    [...ids.keys()].sort(order).map((ref) => [
+      ref,
+      {
+        meta: { title: "Requirements our controls support" },
+        requirements: [...ids.get(ref)].sort(order).map((id) => ({ id, domain: "", title: "", text: "" })),
+      },
+    ]),
+  );
 }
 
 /** The address of a requirement on the Map screen. */

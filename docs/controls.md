@@ -51,7 +51,7 @@ A `duration` is a number followed by `h`, `d`, `w` or `m`, for hours, days, week
 - `supports` is our own judgement that a control helps to meet a requirement. It is the only record of how requirements relate.
 - A blank left out of `with` means the requirement does not say. A list means any of its values.
 - `metrics` names the metrics that measure all or part of the control, by file name without `.sql`. Leave it out where there is none. `check_controls.py` does not check it.
-- Run `python check_controls.py` after every change. It needs `framework.json`, which `python build_framework.py` creates.
+- Run `python check_controls.py` after every change. It checks the mappings only where `framework.json` exists, which `python build_framework.py` creates. The checks on GitHub do not have it, so run this before you commit.
 
 ## Add a value to `scope`
 
