@@ -157,7 +157,8 @@ select { max-width: 24rem; }
 .controls th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .controls tbody tr { cursor: pointer; }
 .controls tbody tr:hover { background: var(--chosen); }
-.controls .id { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.controls .id { font-weight: 600; white-space: nowrap; text-decoration: none; }
+.back { align-self: flex-end; padding: 0.4rem 0; }
 
 /* One colour per area, close to the colours NIST gives the CSF functions. */
 .pill { --hue: var(--muted); display: inline-block; padding: 0 0.65rem; border: 1px solid var(--hue); border-radius: 999px; background: color-mix(in srgb, var(--hue) 18%, transparent); color: var(--hue); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
@@ -168,14 +169,7 @@ select { max-width: 24rem; }
 .pill[data-area="Respond"] { --hue: light-dark(#b3261e, #ff7b72); }
 .pill[data-area="Recover"] { --hue: light-dark(#1e7a3c, #67d38a); }
 
-.dialog { width: min(48rem, 94vw); max-height: 90vh; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
-.dialog[open] { display: flex; flex-direction: column; }
-.dialog::backdrop { background: rgb(0 0 0 / 55%); }
-.dialog .close { align-self: flex-end; margin: 0.6rem 0.75rem 0; padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
-.dialog-body { overflow: auto; padding: 0.6rem 0.75rem 0.75rem; }
-.dialog .detail { position: static; max-height: none; overflow: visible; margin: 0; }
-
-/* Map screen */
+/* The map, on a control's screen and in its colours. */
 :root { --c0: #4c8dff; --c1: #2fae7a; --c2: #d9822b; --c3: #b36bd4; --c4: #d9556b; --c5: #2aa5b8; --c6: #8a9a3b; --c7: #a8765a; }
 
 a { color: var(--accent); }
@@ -195,7 +189,7 @@ legend { padding: 0; font-size: 0.8rem; color: var(--muted); }
 
 .map { display: flex; gap: 1rem; align-items: flex-start; }
 .canvas { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
-.map .detail { flex: 0 0 20rem; margin-top: 0; }
+.map .detail { flex: 0 1 26rem; margin-top: 0; }
 .how { font-size: 0.85rem; color: var(--accent); }
 
 .graph { display: block; font-size: 12px; }
@@ -211,10 +205,13 @@ legend { padding: 0; font-size: 0.8rem; color: var(--muted); }
 .edge.inferred { stroke-dasharray: 5 4; }
 .edge.lit { stroke: var(--accent); stroke-opacity: 1; stroke-width: 2; }
 
-@media (max-width: 760px) {
-  .map { flex-direction: column-reverse; }
+@media (max-width: 1000px) {
+  .map { flex-direction: column; }
   .map > * { align-self: stretch; }
-  .map .detail { flex: none; }
+  .map .detail { flex: none; position: static; max-height: none; }
+}
+
+@media (max-width: 760px) {
   .results { grid-template-columns: minmax(0, 1fr); }
-  .pane, .map .detail { order: -1; position: static; max-height: 45vh; }
+  .pane { order: -1; position: static; max-height: 45vh; }
 }

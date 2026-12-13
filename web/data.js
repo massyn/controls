@@ -87,13 +87,6 @@ function referenced(controls) {
   );
 }
 
-/** The address of a requirement on the Map screen. */
-export function mapHref(item, hide = "") {
-  const params = new URLSearchParams({ ref: item.ref, id: item.id });
-  if (hide) params.set("hide", hide);
-  return `#/map?${params}`;
-}
-
 /** Where a link to a control or requirement leads. */
 export function itemHref(data, item) {
   if (item.ref === OURS) return `#/controls?${new URLSearchParams({ id: item.id })}`;
