@@ -1,0 +1,13 @@
+# Holds licensed framework wording: build it locally, never commit it.
+framework.json
+framework.json.tmp
+__pycache__/
+
+# Built by build_site.py and published by the Pages workflow.
+_site/
+
+# Local layout folders.
+.venv/
+.cache/
+data/
+.env
