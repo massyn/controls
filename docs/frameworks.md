@@ -45,7 +45,7 @@ Every framework is reduced to the same shape: some metadata and a flat list of r
 
 - `id` is unique within its framework. The reference and `id` together identify a requirement across the file.
 - Keep the publisher's numbering. Do not renumber or invent ids for published items.
-- Each entry needs a `title` or a `text` that is not empty. The published copy is the exception (see [Publishing](#publishing)).
+- Each entry needs a `title` or a `text` that is not empty.
 - A new version of a framework is a new reference. Do not overwrite the old one.
 - `id` and `version` are always strings.
 - Licensed wording is copied as it is, so `framework.json` is never committed.
@@ -60,7 +60,7 @@ The script reads `oscal.yaml`. Each run replaces the entry for each source's `re
 
 ## The browser
 
-`web/` reads `framework.json` and `controls.json`. Each screen is a module in `web/views/`, listed in `web/app.js`.
+`web/` reads `controls.json`. A local copy also reads `framework.json` if it exists, and then shows each framework in full. The published site shows only the references of the requirements our controls support. Each screen is a module in `web/views/`, listed in `web/app.js`.
 
 | Screen | Shows |
 |---|---|
@@ -75,14 +75,7 @@ Press Ctrl+F5 after a change, as the browser caches the scripts.
 
 `.github/workflows/pages.yml` publishes to GitHub Pages on every push to `main`. The repository's Pages source must be set to **GitHub Actions**.
 
-The site is public, so each source in `oscal.yaml` says what may be published:
-
-| Setting | Published |
-|---|---|
-| `publish: ids` (the default) | Requirement identifiers only |
-| `publish: full` | The wording too. The source also needs a `licence` |
-
-Check the publisher's licence before setting `full`.
+The site is built from `web/` and `controls.json` alone. It fetches nothing from a publisher and holds no framework wording.
 
 To build and look at the same site locally:
 
@@ -93,9 +86,13 @@ python -m http.server 8766 --bind 127.0.0.1 --directory _site
 
 Then open <http://127.0.0.1:8766/>. The CSV downloads exist only in the built site.
 
-After changing `build_site.py`, run the tests:
+After changing a script, run the tests:
 
 ```bash
-python -m pip install -q pytest
+python -m pip install -q -r requirements-dev.txt
 python -m pytest -q
 ```
+
+## Dependency updates
+
+Dependabot opens pull requests weekly for Python packages and GitHub Actions. `.github/workflows/checks.yml` tests every pull request, and merges Dependabot's once the tests pass. That includes major versions. The tests do not exercise the publish steps, so check the next publish after an Actions update.

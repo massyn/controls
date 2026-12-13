@@ -44,7 +44,7 @@ try {
     el(
       "p",
       { class: "notice" },
-      `Could not load the data (${error.message}). On a local copy, run build_framework.py, then reload.`,
+      `Could not load the data (${error.message}).`,
     ),
   );
 }

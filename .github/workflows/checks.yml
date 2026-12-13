@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python check_controls.py
+      - run: python build_site.py
+
+  # Dependabot updates merge themselves once the tests pass.
+  auto-merge:
+    needs: test
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Merges only the commit that was tested.
+      - run: >-
+          gh pr merge ${{ github.event.pull_request.number }} --squash --delete-branch
+          --match-head-commit ${{ github.event.pull_request.head.sha }}
+      # A merge made by a workflow does not start other workflows, so publish by hand.
+      - run: gh workflow run pages.yml --ref main

@@ -93,8 +93,12 @@ def main() -> int:
     try:
         with args.controls.open(encoding="utf-8") as handle:
             document = json.load(handle)
-        with (HERE / "framework.json").open(encoding="utf-8") as handle:
-            frameworks = json.load(handle)["framework"]
+        # Not in git, so a fresh clone and CI have none: links are then reported
+        # as unchecked and everything else is still checked.
+        frameworks = {}
+        if (path := HERE / "framework.json").exists():
+            with path.open(encoding="utf-8") as handle:
+                frameworks = json.load(handle)["framework"]
         errors, warnings = check(document, frameworks)
     except (OSError, ValueError, KeyError):
         logger.exception("could not check %s", args.controls.name)

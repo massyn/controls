@@ -1,62 +1,18 @@
-"""Licensed wording must never reach the published framework.json."""
+"""The site is built from our own files, with no framework wording."""
 
-import json
+import csv
 
-import pytest
-
-from build_site import public_frameworks
-
-ENTRY = {
-    "meta": {
-        "title": "A framework",
-        "publisher": "Someone",
-        "version": "1",
-        "year_published": 2024,
-        "summary": "SECRET",
-    },
-    "requirements": [
-        {
-            "id": "1.1",
-            "domain": "SECRET",
-            "title": "SECRET",
-            "text": "SECRET",
-            "guidance": "SECRET",
-        }
-    ],
-}
+from build_site import build
 
 
-@pytest.mark.parametrize("source", [{"ref": "A"}, {"ref": "A", "publish": "ids"}])
-def test_only_ids_are_published_unless_the_source_says_full(source):
-    published = public_frameworks([source], {"A": ENTRY})
+def test_the_site_publishes_only_our_own_data(tmp_path):
+    site = tmp_path / "site"
 
-    assert "SECRET" not in json.dumps(published)
-    assert published["A"]["requirements"][0]["id"] == "1.1"
+    build(site)
 
-
-def test_full_wording_is_published_with_its_licence():
-    source = {"ref": "A", "publish": "full", "licence": "CC BY 4.0"}
-
-    published = public_frameworks([source], {"A": ENTRY})["A"]
-
-    assert published["requirements"] == ENTRY["requirements"]
-    assert published["meta"]["licence"] == "CC BY 4.0"
-
-
-def test_a_framework_that_oscal_yaml_does_not_list_is_left_out():
-    published = public_frameworks([{"ref": "A"}], {"A": ENTRY, "B": ENTRY})
-
-    assert list(published) == ["A"]
-
-
-@pytest.mark.parametrize(
-    "source",
-    [
-        {"ref": "A", "publish": "full"},
-        {"ref": "A", "publish": "Full", "licence": "x"},
-        {"ref": "B"},
-    ],
-)
-def test_a_doubtful_source_stops_the_build(source):
-    with pytest.raises(ValueError):
-        public_frameworks([source], {"A": ENTRY})
+    data = sorted(p.name for p in site.iterdir() if p.suffix in (".json", ".csv"))
+    assert data == ["controls.csv", "controls.json", "mappings.csv"]
+    assert "data-frameworks" not in (site / "index.html").read_text(encoding="utf-8")
+    with (site / "mappings.csv").open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows and all(row["framework"] and row["requirement_id"] for row in rows)
