@@ -96,6 +96,10 @@ Then open <http://127.0.0.1:8766/>. The CSV downloads exist only in the built si
 After changing `build_site.py`, run the tests:
 
 ```bash
-python -m pip install -q pytest
+python -m pip install -q -r requirements-dev.txt
 python -m pytest -q
 ```
+
+## Dependency updates
+
+Dependabot opens pull requests weekly for Python packages and GitHub Actions. `.github/workflows/checks.yml` tests every pull request, and merges Dependabot's once the tests pass. That includes major versions. The tests do not exercise the publish steps, so check the next publish after an Actions update.

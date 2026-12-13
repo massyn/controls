@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install -q -r requirements.txt pytest==9.2.0
+      - run: pip install -q -r requirements-dev.txt
       # Stops the publish if licensed wording could get through.
       - run: python -m pytest -q
       # framework.json is not in git: it is fetched from the sources on each run.
