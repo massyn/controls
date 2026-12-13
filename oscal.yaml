@@ -1,0 +1,103 @@
+- title: Secure Controls Framework 2026-4
+  oscal: https://raw.githubusercontent.com/securecontrolsframework/securecontrolsframework/refs/heads/main/SCF%202026-4%20-%20English%20(en-US)/JSON/scf-full-2026.4.json
+  ref: "SCF-2026.4"
+  items: controls
+  fields:
+    id: scf_id
+    domain: scf_domain
+    title: scf_control_name
+    text: description
+  meta:
+    publisher: "Secure Controls Framework Council"
+
+---
+- title: NIST Cybersecurity Framework (CSF) 2.0
+  oscal: https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json
+  ref: "CSF-2.0"
+  publish: full
+  licence: "NIST publication, not subject to copyright in the United States."
+  classes: [subcategory]
+  # The file describes its own OSCAL edition, not the framework
+  meta:
+    title: "The NIST Cybersecurity Framework"
+    version: "2.0"
+    year_published: 2024
+
+---
+- title: NIST Special Publication 800-53 Revision 5
+  oscal: https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json
+  ref: "SP800-53-R5"
+  publish: full
+  licence: "NIST publication, not subject to copyright in the United States."
+  classes: [SP800-53, SP800-53-enhancement]
+
+---
+- title : CIS 8.1
+  oscal: https://bitbucket.org/cis-it-workspace/cis-controls-v8.1_oscal/raw/main/src/catalogs/json/cis-controls-v8.1_catalog.json
+  ref: "CIS-8.1"
+  label_prefix: "CIS Safeguard "
+  # Depth 0 is a single "CIS Controls" wrapper group
+  domain_depth: 1
+  # The file reports its own revision (8.1.2) and edit date
+  meta:
+    title: "CIS Critical Security Controls"
+    publisher: "Center for Internet Security"
+    version: "8.1"
+    year_published: 2024
+
+---
+- title: ISO/IEC 27001:2022 Annex A
+  # Unofficial community copy, not published or endorsed by ISO
+  oscal: https://raw.githubusercontent.com/grcwarlock/oscal-catalog-library/main/iso-27001-oscal/catalog/catalog.json
+  ref: "ISO27001:2022"
+  meta:
+    publisher: "ISO/IEC"
+    year_published: 2022
+
+---
+- title: ASD Essentials for enterprise IT
+  oscal: https://www.cyber.gov.au/e4eit/oscal/v2026.10.15/artifacts/E4EIT_catalog.json
+  ref: "ASD-E4EIT-2026.10"
+  publish: full
+  licence: "© Commonwealth of Australia (Australian Signals Directorate), CC BY 4.0."
+  # Each action also carries indicators of good practice; load the action only
+  statement_class: essentials-action
+  meta:
+    publisher: "Australian Signals Directorate"
+
+---
+- title: PCI DSS 4.0.1
+  # Unofficial community copy, not published or endorsed by the PCI SSC
+  oscal: https://raw.githubusercontent.com/ComplianceAsCode/content/master/controls/pcidss_4.yml
+  ref: "PCI-DSS-4.0.1"
+  items: controls
+  nested: controls
+  id_parts: 3
+  fields:
+    id: id
+    title: title
+    text: description
+  title_as_text: true
+  unwrap: true
+  # Our own short names: the file has none
+  domains:
+    "1": "Network security controls"
+    "2": "Secure configurations"
+    "3": "Stored account data"
+    "4": "Data in transit"
+    "5": "Malicious software"
+    "6": "Secure systems and software"
+    "7": "Access restriction"
+    "8": "Identification and authentication"
+    "9": "Physical access"
+    "10": "Logging and monitoring"
+    "11": "Security testing"
+    "12": "Policies and programmes"
+    "A1": "Multi-tenant service providers"
+    "A2": "SSL and early TLS"
+    "A3": "Designated entities"
+  meta:
+    title: "PCI Data Security Standard"
+    publisher: "PCI Security Standards Council"
+    version: "4.0.1"
+    year_published: 2024
