@@ -60,13 +60,13 @@ The script reads `oscal.yaml`. Each run replaces the entry for each source's `re
 
 ## The browser
 
-`web/` reads `controls.json`. A local copy also reads `framework.json` if it exists, and then shows each framework in full. The published site shows only the references of the requirements our controls support. Each screen is a module in `web/views/`, listed in `web/app.js`.
+`web/` reads `controls.json`. A local copy also reads `framework.json` if it exists, and then shows each framework in full. The published site shows only the references of the requirements our controls support. Each screen is a module in `web/views/`; those in the menu are listed in `web/app.js`.
 
 | Screen | Shows |
 |---|---|
-| Controls | The opening screen: our controls in a table, filtered by framework, domain, area (the `function` field) and text. Searching a reference such as `7.3` finds the controls that support it. `#/controls?id=VM-005` opens one |
+| Controls | The opening screen: our controls in a table, filtered by framework, domain, area (the `function` field) and text. Searching a reference such as `7.3` finds the controls that support it |
+| One control | Its wording and a map of the requirements it supports, with a list to switch control. `#/controls?id=VM-005` |
 | Framework | One framework, by domain, including requirements no control supports. Only where `framework.json` exists |
-| Map | How a requirement or control links to others. Not in the menu: open it from a control |
 | About | The test for a control, the blanks and the downloads |
 
 Press Ctrl+F5 after a change, as the browser caches the scripts.

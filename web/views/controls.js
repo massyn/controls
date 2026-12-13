@@ -1,7 +1,7 @@
-// All of our controls in one filtered table. Selecting a row opens its detail over the table.
+// All of our controls in one filtered table. Selecting a row opens that control's own screen.
 import { OURS, parseQuery } from "../data.js";
-import { detailOf } from "../detail.js";
 import { debounce, el, highlight } from "../dom.js";
+import { showControl } from "./control.js";
 
 const HEADINGS = ["ID", "Domain", "Area", "Control"];
 // The areas are the CSF functions, listed in CSF order.
@@ -17,6 +17,17 @@ function mount(container, data, params, saveParams) {
   const controls = data.frameworks.find((item) => item.ref === OURS)?.requirements ?? [];
   if (!controls.length) {
     container.append(el("p", { class: "notice" }, "No controls yet. Add them to controls.json, then reload."));
+    return;
+  }
+
+  // The address of this screen with some parameters changed; empty ones are dropped.
+  const address = (changes) => {
+    const kept = Object.entries({ ...params, ...changes }).filter(([, value]) => value);
+    return `#/controls?${new URLSearchParams(kept)}`;
+  };
+  const chosen = controls.find((item) => item.id === params.id);
+  if (chosen) {
+    showControl(container, data, chosen, params, address);
     return;
   }
 
@@ -44,35 +55,16 @@ function mount(container, data, params, saveParams) {
   framework.value = refs.includes(params.framework) ? params.framework : "";
   query.value = params.q ?? "";
 
-  let selected = null;
-  const save = () =>
-    saveParams({
-      q: query.value,
-      framework: framework.value,
-      domain: domain.value,
-      area: area.value,
-      id: selected,
-    });
-
-  const body = el("div", { class: "dialog-body" });
-  const close = el("button", { type: "button", class: "close", onclick: () => dialog.close() }, "Close");
-  const dialog = el("dialog", { class: "dialog", "aria-label": "Control detail" }, close, body);
-  dialog.addEventListener("close", () => {
-    selected = null;
-    save();
+  const filters = () => ({
+    q: query.value,
+    framework: framework.value,
+    domain: domain.value,
+    area: area.value,
   });
-  // A click that lands on the dialog itself, not its content, is on the backdrop.
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-
-  function open(item) {
-    body.replaceChildren(...detailOf(data, item, parseQuery(query.value)));
-    dialog.showModal();
-    body.scrollTop = 0;
-    selected = item.id;
-    save();
-  }
+  const save = () => saveParams(filters());
+  const hrefOf = (item) => `#/controls?${new URLSearchParams(
+    Object.entries({ ...filters(), id: item.id }).filter(([, value]) => value),
+  )}`;
 
   const count = el("p", { class: "count", "aria-live": "polite" });
   const rows = el("tbody");
@@ -94,9 +86,13 @@ function mount(container, data, params, saveParams) {
   function row(item, terms, withReferences) {
     return el(
       "tr",
-      { onclick: () => open(item) },
-      // The button makes the row reachable from the keyboard; its click reaches the row.
-      el("td", {}, el("button", { type: "button", class: "id" }, highlight(item.id, terms))),
+      {
+        onclick: () => {
+          location.hash = hrefOf(item);
+        },
+      },
+      // The link makes the row reachable from the keyboard.
+      el("td", {}, el("a", { class: "id", href: hrefOf(item) }, highlight(item.id, terms))),
       el("td", {}, highlight(item.domain, terms)),
       el("td", {}, el("span", { class: "pill", "data-area": item.function }, highlight(item.function, terms))),
       el("td", {}, highlight(item.title, terms)),
@@ -144,22 +140,9 @@ function mount(container, data, params, saveParams) {
       el("label", { for: "query", class: "grow" }, "Search", query),
     ),
     count,
-    el(
-      "div",
-      { class: "table-scroll" },
-      el(
-        "table",
-        { class: "controls" },
-        el("thead", {}, headings),
-        rows,
-      ),
-    ),
-    dialog,
+    el("div", { class: "table-scroll" }, el("table", { class: "controls" }, el("thead", {}, headings), rows)),
   );
-
-  const linked = controls.find((item) => item.id === params.id);
   refresh();
-  if (linked) open(linked);
 }
 
 export default { id: "controls", label: "Controls", mount };
