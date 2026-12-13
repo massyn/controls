@@ -64,9 +64,9 @@ The script reads `oscal.yaml`. Each run replaces the entry for each source's `re
 
 | Screen | Shows |
 |---|---|
-| Controls | The opening screen: our controls in a table, filtered by domain, area (the `function` field) and text. `#/controls?id=VM-005` opens one |
-| Framework | One framework, by domain |
-| Map | How a requirement or control links to others |
+| Controls | The opening screen: our controls in a table, filtered by framework, domain, area (the `function` field) and text. Searching a reference such as `7.3` finds the controls that support it. `#/controls?id=VM-005` opens one |
+| Framework | One framework, by domain, including requirements no control supports. Only where `framework.json` exists |
+| Map | How a requirement or control links to others. Not in the menu: open it from a control |
 | About | The test for a control, the blanks and the downloads |
 
 Press Ctrl+F5 after a change, as the browser caches the scripts.

@@ -118,4 +118,4 @@ function mount(container, data, params) {
   );
 }
 
-export default { id: "map", label: "Map", mount };
+export default { id: "map", label: "Map", unlisted: true, mount };

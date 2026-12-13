@@ -13,7 +13,10 @@ export const OURS = "Our controls";
 
 export async function loadData() {
   const { controls, parameters } = await loadControls();
-  const framework = (await loadFrameworks()) ?? referenced(controls);
+  const local = await loadFrameworks();
+  // With framework.json there is wording to read, and requirements with no control to find.
+  const full = Boolean(local);
+  const framework = local ?? referenced(controls);
 
   // Our controls are browsed like any other framework, and listed first.
   const entries = Object.entries(framework);
@@ -42,7 +45,7 @@ export async function loadData() {
   const links = linkUp(controls, OURS, byKey);
   for (const item of requirements) item.links = links.get(item.key)?.size ?? 0;
 
-  return { frameworks, requirements, byKey, links, parameters };
+  return { frameworks, requirements, byKey, links, parameters, full };
 }
 
 async function loadControls() {
@@ -89,6 +92,13 @@ export function mapHref(item, hide = "") {
   const params = new URLSearchParams({ ref: item.ref, id: item.id });
   if (hide) params.set("hide", hide);
   return `#/map?${params}`;
+}
+
+/** Where a link to a control or requirement leads. */
+export function itemHref(data, item) {
+  if (item.ref === OURS) return `#/controls?${new URLSearchParams({ id: item.id })}`;
+  if (data.full) return `#/framework?${new URLSearchParams({ ref: item.ref, id: item.id })}`;
+  return `#/controls?${new URLSearchParams({ framework: item.ref, q: item.id })}`;
 }
 
 /** Split a query into words; text in double quotes stays together as a phrase. */
