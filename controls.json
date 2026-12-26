@@ -2,7 +2,7 @@
   "parameters": {
     "component": ["applications", "operating systems", "drivers", "firmware"],
     "severity": ["critical", "high", "medium", "low"],
-    "scope": ["internet-facing", "workstations", "servers", "network devices", "printers", "remote access services", "databases", "removable media"],
+    "scope": ["internet-facing", "workstations", "servers", "network devices", "printers", "remote access services", "databases", "removable media", "groups", "suppliers"],
     "account": ["user", "privileged", "service", "third-party"],
     "authentication": ["strong password", "mfa", "phishing-resistant mfa"],
     "credential": ["passwords", "api keys", "certificates", "tokens"],
@@ -134,9 +134,10 @@
       "text": "Assign a named owner to every asset in {scope}.",
       "measure": "% of inventoried assets in {scope} with a named owner",
       "supports": {
+        "CSF-2.0": {"GV.SC-02": {"scope": "suppliers"}},
         "ISO27001:2022": {"A.5.9": {}},
         "SP800-53-R5": {"CM-8(4)": {}, "CM-8(9)": {}},
-        "CIS-8.1": {"1.1": {}},
+        "CIS-8.1": {"1.1": {}, "15.1": {"scope": "suppliers"}},
         "SCF": {"AST-07.1": {}, "AST-07.2": {}}
       }
     },
@@ -148,10 +149,11 @@
       "text": "Assign a criticality rating to every asset in {scope}.",
       "measure": "% of inventoried assets in {scope} with a criticality rating",
       "supports": {
+        "CIS-8.1": {"15.1": {"scope": "suppliers"}, "15.3": {"scope": "suppliers"}},
         "ISO27001:2022": {"A.5.12": {}},
-        "CSF-2.0": {"ID.AM-05": {}},
-        "SP800-53-R5": {"RA-2": {}, "CP-2(8)": {}, "RA-9": {}, "RA-2(1)": {}},
-        "SCF": {"AST-05": {}, "AST-15": {}, "DCH-04": {}, "AST-05.1": {}, "AST-15.1": {}, "AST-15.2": {}, "DCH-04.1": {}, "DCH-04.2": {}, "RSK-07": {}, "RSK-07.1": {}, "AAT-07.2": {}}
+        "CSF-2.0": {"ID.AM-05": {}, "GV.SC-04": {"scope": "suppliers"}},
+        "SP800-53-R5": {"RA-2": {}, "CP-2(8)": {}, "RA-9": {}, "RA-2(1)": {}, "PM-30(1)": {"scope": "suppliers"}},
+        "SCF": {"AST-05": {}, "AST-15": {}, "DCH-04": {}, "AST-05.1": {}, "AST-15.1": {}, "AST-15.2": {}, "DCH-04.1": {}, "DCH-04.2": {}, "RSK-07": {}, "RSK-07.1": {}, "AAT-07.2": {}, "TPM-09": {"scope": "suppliers"}}
       }
     },
     {
@@ -382,6 +384,19 @@
       }
     },
     {
+      "id": "IAM-012",
+      "domain": "Identity and Access Management",
+      "function": "Respond",
+      "title": "Compromised credential response",
+      "text": "Reset {credential} for {account} accounts found in a breach within {timeframe}.",
+      "measure": "% of {account} accounts with no breached {credential} left unchanged for longer than {timeframe}",
+      "supports": {
+        "ISO27001:2022": {"A.5.17": {}},
+        "CSF-2.0": {"PR.AA-01": {}},
+        "SP800-53-R5": {"IA-5": {}, "IA-5(1)": {"credential": "passwords"}}
+      }
+    },
+    {
       "id": "NS-001",
       "domain": "Network Security",
       "function": "Protect",
@@ -571,6 +586,17 @@
         "CIS-8.1": {"9.5": {}},
         "SCF": {"NET-39": {}, "NET-39.1": {}, "NET-39.2": {}},
         "PCI-DSS-4.0.1": {"5.4.1": {}}
+      }
+    },
+    {
+      "id": "NS-014",
+      "domain": "Network Security",
+      "function": "Protect",
+      "title": "Domain registration renewal",
+      "text": "Renew every registered domain before it expires.",
+      "measure": "% of registered domains that renew automatically or are not close to expiry",
+      "supports": {
+        "SCF": {"NET-13.3": {}}
       }
     },
     {
@@ -852,6 +878,19 @@
         "CSF-2.0": {"PR.IR-03": {}},
         "SP800-53-R5": {"CP-7": {}, "SC-36": {}, "CP-8": {}, "CP-8(2)": {}, "CP-8(5)": {}, "CP-9(6)": {}, "SI-13(5)": {}, "SC-22": {}},
         "SCF": {"BCD-21": {}, "BCD-22": {}, "BCD-08.1": {}, "BCD-13": {}, "BCD-13.1": {}, "SEA-25": {}, "NET-13.1": {}}
+      }
+    },
+    {
+      "id": "RR-006",
+      "domain": "Redundancy and Recovery",
+      "function": "Detect",
+      "title": "Service availability monitoring",
+      "text": "Monitor the availability of every service in {scope}, and act on failures.",
+      "measure": "% of services in {scope} with an active availability monitor",
+      "supports": {
+        "ISO27001:2022": {"A.8.6": {}},
+        "CSF-2.0": {"PR.IR-04": {}},
+        "SCF": {"CAP-02": {}}
       }
     },
     {
