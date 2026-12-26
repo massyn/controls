@@ -88,7 +88,7 @@ The script reads `oscal.yaml`. Each run replaces the entry for each source's `re
 | Controls | The opening screen: our controls grouped by domain, filtered by framework, domain, area (the `function` field) and the search box in the top bar. Searching a reference such as `7.3` finds the controls that support it |
 | One control | Its statement and measure beside the requirements it supports, listed under a heading for each framework. `#/controls?id=VM-005` |
 | Framework | One framework, by domain, including requirements no control supports. Only where `framework.json` exists |
-| About | The test for a control, the blanks, the addresses of the data files and the downloads |
+| About | The test for a control, the blanks, and the addresses of the data files |
 
 Press Ctrl+F5 after a change, as the browser caches the scripts.
 

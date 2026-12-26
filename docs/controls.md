@@ -26,7 +26,7 @@ For anyone adding or changing a control in `controls.json`. Read [the test for a
       "id": "VM-005",
       "domain": "Vulnerability Management",
       "function": "Protect",
-      "title": "Patch your systems",
+      "title": "Vulnerability patching",
       "text": "Patch vulnerabilities in {component} on {scope} within {timeframe}.",
       "measure": "% of vulnerabilities in {component} on {scope} patched within {timeframe}",
       "supports": {

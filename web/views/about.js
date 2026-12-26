@@ -2,15 +2,12 @@
 import { dataUrl, OURS } from "../data.js";
 import { el } from "../dom.js";
 
-// For tools: each is listed with its full address.
-const DATA = [
-  ["controls.json", "The controls, their mappings and parameters"],
-  ["references.json", "The valid requirement ids of each framework"],
-];
-
-const DOWNLOADS = [
-  ["controls.csv", "The controls, as a spreadsheet"],
-  ["mappings.csv", "The requirements each control supports, as a spreadsheet"],
+// Each is listed with its full address. JSON opens in the browser; CSV downloads.
+const FILES = [
+  ["controls.json", "Controls, with their mappings and parameters"],
+  ["references.json", "Valid requirement ids for each framework"],
+  ["controls.csv", "Controls"],
+  ["mappings.csv", "Requirements that each control supports"],
 ];
 
 const SOURCE = "https://github.com/massyn/controls";
@@ -69,20 +66,34 @@ function mount(container, data) {
       el("h3", {}, "Blanks"),
       el("p", {}, "A control names what you choose for yourself in braces."),
       el("ul", {}, parameters),
-      el("h3", {}, "Data"),
+      el("h3", {}, "Data files"),
+      el("p", {}, "Use the JSON files to load the library into a tool, and the CSV files to open it in a spreadsheet."),
       el(
-        "ul",
+        "table",
         {},
-        DATA.map(([name, what]) =>
-          el("li", {}, `${what}: `, el("a", { class: "url", href: dataUrl(name) }, dataUrl(name))),
-        ),
-      ),
-      el("h3", {}, "Downloads"),
-      el(
-        "ul",
-        {},
-        DOWNLOADS.map(([name, what]) =>
-          el("li", {}, el("a", { href: dataUrl(name), download: name }, name), `: ${what}`),
+        el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Contents"), el("th", { scope: "col" }, "Address"))),
+        el(
+          "tbody",
+          {},
+          FILES.map(([name, what]) =>
+            el(
+              "tr",
+              {},
+              el("td", {}, what),
+              el(
+                "td",
+                {},
+                el(
+                  "a",
+                  { class: "url", href: dataUrl(name), download: name.endsWith(".csv") ? name : null },
+                  // Long addresses wrap before the file name.
+                  dataUrl(name).slice(0, -name.length),
+                  el("wbr"),
+                  name,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
       el("h3", {}, "Documentation"),
