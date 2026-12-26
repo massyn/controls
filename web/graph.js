@@ -1,5 +1,12 @@
 // Which requirements each of our controls supports, and what that connects.
 
+/** What a control supports, as [framework, requirement id, values]. */
+export function supportList({ supports }) {
+  return Object.entries(supports).flatMap(([ref, requirements]) =>
+    Object.entries(requirements).map(([id, values]) => [ref, id, values]),
+  );
+}
+
 /**
  * Return key -> (linked key -> { values }), readable from either end. `values`
  * holds the blanks that the requirement fills in on the control.
@@ -12,8 +19,8 @@ export function linkUp(controls, ours, byKey) {
   };
   for (const control of controls) {
     const from = `${ours}|${control.id}`;
-    for (const { requirement, with: values = {} } of control.supports) {
-      const to = requirement.join("|");
+    for (const [ref, id, values] of supportList(control)) {
+      const to = `${ref}|${id}`;
       // Not in framework.json: check_controls.py says why.
       if (!byKey.has(to)) {
         console.warn("Link skipped, requirement not found:", control.id, to);

@@ -1,6 +1,6 @@
 // Menu and routing. The URL is #/<view id>?<params>, so every screen can be linked to.
 import { itemHref, loadData } from "./data.js";
-import { el } from "./dom.js";
+import { debounce, el } from "./dom.js";
 import aboutView from "./views/about.js";
 import controlsView from "./views/controls.js";
 import frameworkView from "./views/framework.js";
@@ -12,11 +12,18 @@ const VIEWS = [controlsView, frameworkView, aboutView];
 
 const menu = document.getElementById("menu");
 const container = document.getElementById("view");
+const searchBox = document.getElementById("q");
+
+// Where the list was scrolled to, so that coming back from a control lands there.
+let listScroll = 0;
+let onList = false;
+
+const paramsOf = (query) => Object.fromEntries(new URLSearchParams(query));
 
 function route(data) {
   const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
   const usable = VIEWS.filter((candidate) => data.full || !candidate.localOnly);
-  const params = Object.fromEntries(new URLSearchParams(query));
+  const params = paramsOf(query);
 
   // Old links: to the Map screen, or to a framework where there is no Framework screen.
   if (path === "map" || (path === "framework" && !data.full)) {
@@ -39,20 +46,42 @@ function route(data) {
     history.replaceState(null, "", `#/${view.id}${search ? `?${search}` : ""}`);
   };
 
+  // The search in the top bar is for our controls; the Framework screen has its own.
+  searchBox.parentElement.hidden = view.id === "framework";
+  if (document.activeElement !== searchBox) searchBox.value = params.id ? "" : (params.q ?? "");
+  onList = view === controlsView && !params.id;
+
   container.replaceChildren();
   view.mount(container, data, params, saveParams);
 }
 
+function search(data) {
+  const params = paramsOf(location.hash.split("?")[1]);
+  delete params.id;
+  delete params.only;
+  params.q = searchBox.value;
+  const kept = Object.entries(params).filter(([, value]) => value);
+  history.replaceState(null, "", `#/controls?${new URLSearchParams(kept)}`);
+  route(data);
+  window.scrollTo(0, 0);
+}
+
 try {
   const data = await loadData();
-  window.addEventListener("hashchange", () => route(data));
+  window.addEventListener("hashchange", () => {
+    const wasList = onList;
+    if (wasList) listScroll = window.scrollY;
+    route(data);
+    window.scrollTo(0, onList && !wasList ? listScroll : 0);
+  });
+  searchBox.addEventListener("input", debounce(() => search(data)));
   route(data);
 } catch (error) {
   console.error(error);
   container.replaceChildren(
     el(
       "p",
-      { class: "notice" },
+      { class: "note" },
       `Could not load the data (${error.message}).`,
     ),
   );

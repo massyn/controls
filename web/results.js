@@ -7,7 +7,7 @@ const PAGE_SIZE = 200;
 export function createResults({ data, groupByDomain, onSelect }) {
   const count = el("p", { class: "count", "aria-live": "polite" });
   const list = el("ul", { class: "list" });
-  const more = el("button", { type: "button", class: "more" }, "Show more");
+  const more = el("button", { type: "button", class: "btn more-rows" }, "Show more");
   const detail = el("div", { class: "pane" });
   const element = el("div", { class: "results" }, el("div", {}, count, list, more), detail);
 

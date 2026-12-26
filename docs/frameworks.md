@@ -4,7 +4,7 @@ For anyone adding a framework, or changing the browser or the published site.
 
 ## `framework.json`
 
-Every framework is reduced to the same shape: some metadata and a flat list of requirements.
+Every framework is reduced to the same shape: some metadata, then domains, holding controls, holding requirements. A requirement is the smallest item, and the one our controls point at.
 
 ```json
 {
@@ -16,14 +16,20 @@ Every framework is reduced to the same shape: some metadata and a flat list of r
         "version": "2.0",
         "year_published": 2024
       },
-      "requirements": [
-        {
-          "id": "PR.AA-03",
-          "domain": "PROTECT",
-          "title": "",
-          "text": "Users, services, and hardware are authenticated."
+      "domains": {
+        "PR": {
+          "title": "PROTECT",
+          "controls": {
+            "PR.AA": {
+              "title": "Identity Management, Authentication, and Access Control",
+              "text": "...",
+              "requirements": {
+                "PR.AA-03": {"title": "Users, services, and hardware are authenticated."}
+              }
+            }
+          }
         }
-      ]
+      }
     }
   }
 }
@@ -37,18 +43,33 @@ Every framework is reduced to the same shape: some metadata and a flat list of r
 | `meta.publisher` | string | Organisation that publishes it |
 | `meta.version` | string | Version of the framework |
 | `meta.year_published` | integer | Year this version was published |
-| `requirements` | array | Every requirement, control or other item the framework has |
-| `requirements[].id` | string | The publisher's own identifier |
-| `requirements[].domain` | string | The publisher's top-level grouping. `""` if there is none |
-| `requirements[].title` | string | Short name. `""` if the framework has none |
-| `requirements[].text` | string | The statement, as the source words it |
+| `domains` | object | The publisher's top-level grouping, keyed by domain id |
+| `controls` | object | In a domain: the next grouping down, keyed by control id |
+| `requirements` | object | In a control: its requirements, keyed by requirement id |
+| `title` | string | On every domain, control and requirement. Required |
+| `text` | string | On any of them. Left out where there is nothing to add to the title |
 
-- `id` is unique within its framework. The reference and `id` together identify a requirement across the file.
+- A requirement id is unique within its framework. The reference and the id together identify a requirement across the file. A control id is unique within its framework too.
+- Where a framework has no short name for a requirement (CSF, ASD), `title` is the statement and there is no `text`.
+- Where a framework has no level between a domain and a requirement (CIS, ISO 27001), each requirement is also its own control, with the same id and title.
+- A requirement that has its own sub-requirements (NIST 800-53 `AC-2`, SCF `GOV-03`) is a control, and the first requirement in it.
+- A fourth level is not kept: PCI DSS `3.3.1.1` sits beside `3.3.1` under control `3.3`.
 - Keep the publisher's numbering. Do not renumber or invent ids for published items.
-- Each entry needs a `title` or a `text` that is not empty.
 - A new version of a framework is a new reference. Do not overwrite the old one.
 - `id` and `version` are always strings.
 - Licensed wording is copied as it is, so `framework.json` is never committed.
+
+## `references.json`
+
+The valid requirement ids, as a list under each framework reference. It holds no framework wording, so it is committed, and `check_controls.py` validates `controls.json` against it. `build_framework.py` writes it; commit it when it changes.
+
+```json
+{
+  "CIS-8.1": ["1.1", "1.2"]
+}
+```
+
+The published site serves it beside `controls.json`, at <https://controls.massyn.net/references.json> and <https://controls.massyn.net/controls.json>.
 
 ## Build it
 
@@ -64,10 +85,10 @@ The script reads `oscal.yaml`. Each run replaces the entry for each source's `re
 
 | Screen | Shows |
 |---|---|
-| Controls | The opening screen: our controls in a table, filtered by framework, domain, area (the `function` field) and text. Searching a reference such as `7.3` finds the controls that support it |
-| One control | Its wording and a map of the requirements it supports, with a list to switch control. `#/controls?id=VM-005` |
+| Controls | The opening screen: our controls grouped by domain, filtered by framework, domain, area (the `function` field) and the search box in the top bar. Searching a reference such as `7.3` finds the controls that support it |
+| One control | Its statement and measure beside the requirements it supports, listed under a heading for each framework. `#/controls?id=VM-005` |
 | Framework | One framework, by domain, including requirements no control supports. Only where `framework.json` exists |
-| About | The test for a control, the blanks and the downloads |
+| About | The test for a control, the blanks, the addresses of the data files and the downloads |
 
 Press Ctrl+F5 after a change, as the browser caches the scripts.
 
@@ -75,7 +96,7 @@ Press Ctrl+F5 after a change, as the browser caches the scripts.
 
 `.github/workflows/pages.yml` publishes to GitHub Pages on every push to `main`. The repository's Pages source must be set to **GitHub Actions**.
 
-The site is built from `web/` and `controls.json` alone. It fetches nothing from a publisher and holds no framework wording.
+The site is built from `web/`, `controls.json` and `references.json` alone. It fetches nothing from a publisher and holds no framework wording.
 
 To build and look at the same site locally:
 

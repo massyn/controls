@@ -17,17 +17,14 @@
       "title": "Cover every asset with an agent",
       "text": "Install the vulnerability management agent on every asset in {scope}.",
       "measure": "% of assets in {scope} with the agent installed",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.8"]},
-        {"requirement": ["CSF-2.0", "ID.RA-01"]},
-        {"requirement": ["SP800-53-R5", "RA-5"]},
-        {"requirement": ["CIS-8.1", "7.5"]},
-        {"requirement": ["CIS-8.1", "7.6"], "with": {"scope": "internet-facing"}},
-        {"requirement": ["SCF-2026.4", "VPM-12"]},
-        {"requirement": ["SCF-2026.4", "VPM-12.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.1"]},
-        {"requirement": ["SP800-53-R5", "RA-5(3)"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.8": {}},
+        "CSF-2.0": {"ID.RA-01": {}},
+        "SP800-53-R5": {"RA-5": {}, "RA-5(3)": {}},
+        "CIS-8.1": {"7.5": {}, "7.6": {"scope": "internet-facing"}},
+        "SCF": {"VPM-12": {}, "VPM-12.2": {}},
+        "ASD-E4EIT": {"IT.PRO-06.1": {}}
+      }
     },
     {
       "id": "VM-002",
@@ -36,16 +33,13 @@
       "title": "Keep the agent healthy",
       "text": "Keep the vulnerability management agent on assets in {scope} on the latest version and reporting at least every {timeframe}.",
       "measure": "% of agents on {scope} on the latest version that have reported within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.8"]},
-        {"requirement": ["SP800-53-R5", "RA-5"]},
-        {"requirement": ["SP800-53-R5", "RA-5(2)"]},
-        {"requirement": ["CIS-8.1", "7.5"], "with": {"timeframe": "3m"}},
-        {"requirement": ["CIS-8.1", "7.6"], "with": {"scope": "internet-facing", "timeframe": "1m"}},
-        {"requirement": ["SCF-2026.4", "VPM-12"]},
-        {"requirement": ["SCF-2026.4", "VPM-12.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.8": {}},
+        "SP800-53-R5": {"RA-5": {}, "RA-5(2)": {}},
+        "CIS-8.1": {"7.5": {"timeframe": "3m"}, "7.6": {"scope": "internet-facing", "timeframe": "1m"}},
+        "SCF": {"VPM-12": {}, "VPM-12.1": {}},
+        "ASD-E4EIT": {"IT.PRO-06.1": {}}
+      }
     },
     {
       "id": "VM-003",
@@ -54,27 +48,15 @@
       "title": "Scan every asset for vulnerabilities",
       "text": "Scan every asset in {scope} for vulnerabilities at least every {timeframe}.",
       "measure": "% of assets in {scope} scanned within {timeframe}",
-      "metrics": [
-        "application_webapp_scanned_qualys",
-        "asset_inventory_hosts_freshness_qualys",
-        "asset_inventory_hosts_freshness_tenable",
-        "vulnerability_scan_authenticated_qualys"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.8"]},
-        {"requirement": ["CSF-2.0", "ID.RA-01"]},
-        {"requirement": ["SP800-53-R5", "RA-5"]},
-        {"requirement": ["SP800-53-R5", "RA-5(2)"]},
-        {"requirement": ["CIS-8.1", "7.5"], "with": {"timeframe": "3m"}},
-        {"requirement": ["CIS-8.1", "7.6"], "with": {"scope": "internet-facing", "timeframe": "1m"}},
-        {"requirement": ["SCF-2026.4", "VPM-06"]},
-        {"requirement": ["SCF-2026.4", "VPM-14"], "with": {"scope": "internet-facing", "timeframe": "3m"}},
-        {"requirement": ["SCF-2026.4", "VPM-15"], "with": {"timeframe": "3m"}},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.2"], "with": {"scope": "internet-facing"}},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.8": {}},
+        "CSF-2.0": {"ID.RA-01": {}},
+        "SP800-53-R5": {"RA-5": {}, "RA-5(2)": {}},
+        "CIS-8.1": {"7.5": {"timeframe": "3m"}, "7.6": {"scope": "internet-facing", "timeframe": "1m"}},
+        "SCF": {"VPM-06": {}, "VPM-14": {"scope": "internet-facing", "timeframe": "3m"}, "VPM-15": {"timeframe": "3m"}},
+        "PCI-DSS-4.0.1": {"11.3.1": {}, "11.3.1.2": {}, "11.3.2": {"scope": "internet-facing"}},
+        "ASD-E4EIT": {"IT.PRO-06.1": {}}
+      }
     },
     {
       "id": "VM-004",
@@ -83,40 +65,15 @@
       "title": "Know which hosts are exploitable",
       "text": "Keep assets in {scope} free of exploitable {severity} vulnerabilities in {component}.",
       "measure": "% of assets in {scope} with no exploitable {severity} vulnerabilities in {component}",
-      "metrics": [
-        "endpoint_risk_low_mde",
-        "vulnerability_exploitable_mde",
-        "vulnerability_exploitable_notpatchable_app_crowdstrike",
-        "vulnerability_exploitable_notpatchable_os_crowdstrike",
-        "vulnerability_exploitable_patchable_app_crowdstrike",
-        "vulnerability_exploitable_patchable_os_crowdstrike",
-        "vulnerability_kev_crowdstrike",
-        "vulnerability_notexploitable_notpatchable_app_crowdstrike",
-        "vulnerability_notexploitable_notpatchable_os_crowdstrike"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.8"]},
-        {"requirement": ["CSF-2.0", "ID.RA-01"]},
-        {"requirement": ["SP800-53-R5", "RA-5"]},
-        {"requirement": ["CIS-8.1", "7.7"]},
-        {"requirement": ["SCF-2026.4", "VPM-04"]},
-        {"requirement": ["SCF-2026.4", "VPM-06.3"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.1.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-16.2"]},
-        {"requirement": ["SCF-2026.4", "TDA-13"]},
-        {"requirement": ["SCF-2026.4", "VPM-05"]},
-        {"requirement": ["SCF-2026.4", "VPM-06.2"]},
-        {"requirement": ["SCF-2026.4", "VPM-06.4"]},
-        {"requirement": ["SCF-2026.4", "VPM-14"], "with": {"scope": "internet-facing"}},
-        {"requirement": ["SCF-2026.4", "VPM-15"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.8": {}},
+        "CSF-2.0": {"ID.RA-01": {}},
+        "SP800-53-R5": {"RA-5": {}},
+        "CIS-8.1": {"7.7": {}},
+        "SCF": {"VPM-04": {}, "VPM-06.3": {}, "TDA-13": {}, "VPM-05": {}, "VPM-06.2": {}, "VPM-06.4": {}, "VPM-14": {"scope": "internet-facing"}, "VPM-15": {}},
+        "ASD-E4EIT": {"IT.PRO-06.1": {}, "IT.PRO-06.3": {}, "IT.PRO-16.2": {}},
+        "PCI-DSS-4.0.1": {"6.3.1": {}, "11.3.1.2": {}, "11.3.1.3": {}, "11.3.2.1": {}, "11.3.1": {}, "11.3.2": {}}
+      }
     },
     {
       "id": "VM-005",
@@ -125,47 +82,15 @@
       "title": "Patch your systems",
       "text": "Patch {severity} vulnerabilities in {component} on {scope} within {timeframe}.",
       "measure": "% of {severity} vulnerabilities in {component} on {scope} patched within {timeframe}",
-      "metrics": [
-        "software_os_patched_macos_jamf",
-        "software_os_patched_macos_kandji",
-        "software_os_patched_macos_okta",
-        "vulnerability_critical_aged_crowdstrike",
-        "vulnerability_critical_aged_mde",
-        "vulnerability_critical_aged_qualys",
-        "vulnerability_critical_aged_tenableio",
-        "vulnerability_critical_aged_wiz",
-        "vulnerability_notexploitable_patchable_app_crowdstrike",
-        "vulnerability_notexploitable_patchable_os_crowdstrike",
-        "vulnerability_patches_overdue_bigfix"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.8"]},
-        {"requirement": ["CSF-2.0", "PR.PS-02"]},
-        {"requirement": ["SP800-53-R5", "SI-2"]},
-        {"requirement": ["SP800-53-R5", "SI-2(3)"]},
-        {"requirement": ["CIS-8.1", "7.3"], "with": {"component": "operating systems", "timeframe": "1m"}},
-        {"requirement": ["CIS-8.1", "7.4"], "with": {"component": "applications", "timeframe": "1m"}},
-        {"requirement": ["CIS-8.1", "7.7"], "with": {"component": ["applications", "operating systems"], "timeframe": "1m"}},
-        {"requirement": ["SCF-2026.4", "VPM-06"]},
-        {"requirement": ["SCF-2026.4", "VPM-07"]},
-        {"requirement": ["SCF-2026.4", "VPM-08"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.3.3"], "with": {"severity": "critical", "timeframe": "1m"}},
-        {"requirement": ["PCI-DSS-4.0.1", "11.3.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.4.4"]},
-        {"requirement": ["CIS-8.1", "18.3"]},
-        {"requirement": ["SP800-53-R5", "SI-2(2)"]},
-        {"requirement": ["SP800-53-R5", "SI-2(4)"]},
-        {"requirement": ["SP800-53-R5", "SI-2(5)"]},
-        {"requirement": ["SP800-53-R5", "MA-3(6)"]},
-        {"requirement": ["SCF-2026.4", "AST-37.1"]},
-        {"requirement": ["SCF-2026.4", "VPM-06.1"]},
-        {"requirement": ["SCF-2026.4", "VPM-08.1"]},
-        {"requirement": ["SCF-2026.4", "VPM-08.3"]},
-        {"requirement": ["SCF-2026.4", "VPM-11"]},
-        {"requirement": ["SCF-2026.4", "EMB-10"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.8": {}},
+        "CSF-2.0": {"PR.PS-02": {}},
+        "SP800-53-R5": {"SI-2": {}, "SI-2(3)": {}, "SI-2(2)": {}, "SI-2(4)": {}, "SI-2(5)": {}, "MA-3(6)": {}},
+        "CIS-8.1": {"7.3": {"component": "operating systems", "timeframe": "1m"}, "7.4": {"component": "applications", "timeframe": "1m"}, "7.7": {"component": ["applications", "operating systems"], "timeframe": "1m"}, "18.3": {}},
+        "SCF": {"VPM-06": {}, "VPM-07": {}, "VPM-08": {}, "AST-37.1": {}, "VPM-06.1": {}, "VPM-08.1": {}, "VPM-08.3": {}, "VPM-11": {}, "EMB-10": {}},
+        "ASD-E4EIT": {"IT.PRO-06.2": {}, "IT.PRO-06.3": {}},
+        "PCI-DSS-4.0.1": {"6.3.3": {"severity": "critical", "timeframe": "1m"}, "11.3.1.1": {}, "11.4.4": {}}
+      }
     },
     {
       "id": "VM-006",
@@ -174,27 +99,15 @@
       "title": "Fix flaws in our own code",
       "text": "Fix {severity} flaws in our own code and its dependencies within {timeframe}.",
       "measure": "% of projects with no {severity} flaw open longer than {timeframe}",
-      "metrics": [
-        "application_code_scanning_github",
-        "application_code_vulnerabilities_sonarcloud",
-        "application_dependencies_vulnerable_dependency_track",
-        "application_dependencies_vulnerable_github",
-        "application_dependencies_vulnerable_snyk"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.8"]},
-        {"requirement": ["CSF-2.0", "PR.PS-06"]},
-        {"requirement": ["SP800-53-R5", "SI-2"]},
-        {"requirement": ["SP800-53-R5", "SA-11"]},
-        {"requirement": ["SP800-53-R5", "SA-15(7)"]},
-        {"requirement": ["CIS-8.1", "16.2"]},
-        {"requirement": ["SCF-2026.4", "VPM-06"]},
-        {"requirement": ["SCF-2026.4", "TDA-17.1"]},
-        {"requirement": ["SCF-2026.4", "TDA-17.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.4.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-06.3"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.8": {}},
+        "CSF-2.0": {"PR.PS-06": {}},
+        "SP800-53-R5": {"SI-2": {}, "SA-11": {}, "SA-15(7)": {}},
+        "CIS-8.1": {"16.2": {}},
+        "SCF": {"VPM-06": {}, "TDA-17.1": {}, "TDA-17.2": {}},
+        "PCI-DSS-4.0.1": {"6.3.1": {}, "6.4.1": {}},
+        "ASD-E4EIT": {"IT.PRO-06.3": {}}
+      }
     },
     {
       "id": "AM-001",
@@ -203,50 +116,15 @@
       "title": "Know every asset",
       "text": "Keep every asset in {scope} recorded in the asset inventory.",
       "measure": "% of discovered assets in {scope} that are recorded in the inventory",
-      "metrics": [
-        "application_sbom_current_dependency_track",
-        "asset_inventory_hosts_freshness_runzero",
-        "asset_inventory_hosts_freshness_tenable",
-        "asset_inventory_register_computers"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.9"]},
-        {"requirement": ["CSF-2.0", "ID.AM-01"]},
-        {"requirement": ["CSF-2.0", "ID.AM-02"]},
-        {"requirement": ["SP800-53-R5", "CM-8"]},
-        {"requirement": ["CIS-8.1", "1.1"]},
-        {"requirement": ["CIS-8.1", "2.1"]},
-        {"requirement": ["SCF-2026.4", "AST-04"]},
-        {"requirement": ["SCF-2026.4", "AST-08"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.IDE-01.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.IDE-01.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "9.5.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.5.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "9.4.5"]},
-        {"requirement": ["CIS-8.1", "1.3"]},
-        {"requirement": ["CIS-8.1", "1.4"]},
-        {"requirement": ["CIS-8.1", "1.5"]},
-        {"requirement": ["CIS-8.1", "2.4"]},
-        {"requirement": ["CIS-8.1", "6.6"]},
-        {"requirement": ["CIS-8.1", "16.4"]},
-        {"requirement": ["SP800-53-R5", "CM-8(1)"]},
-        {"requirement": ["SP800-53-R5", "CM-8(2)"]},
-        {"requirement": ["SP800-53-R5", "CM-8(7)"]},
-        {"requirement": ["SP800-53-R5", "PM-5"]},
-        {"requirement": ["SCF-2026.4", "AST-04.1"]},
-        {"requirement": ["SCF-2026.4", "AST-04.2"]},
-        {"requirement": ["SCF-2026.4", "AST-08.1"]},
-        {"requirement": ["SCF-2026.4", "AST-08.2"]},
-        {"requirement": ["SCF-2026.4", "AST-09"]},
-        {"requirement": ["SCF-2026.4", "AST-09.1"]},
-        {"requirement": ["SCF-2026.4", "AST-09.2"]},
-        {"requirement": ["SCF-2026.4", "AST-16.1"]},
-        {"requirement": ["SCF-2026.4", "AAT-07"]},
-        {"requirement": ["SCF-2026.4", "AAT-07.1"]},
-        {"requirement": ["SCF-2026.4", "EMB-04"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.9": {}},
+        "CSF-2.0": {"ID.AM-01": {}, "ID.AM-02": {}},
+        "SP800-53-R5": {"CM-8": {}, "CM-8(1)": {}, "CM-8(2)": {}, "CM-8(7)": {}, "PM-5": {}},
+        "CIS-8.1": {"1.1": {}, "2.1": {}, "1.3": {}, "1.4": {}, "1.5": {}, "2.4": {}, "6.6": {}, "16.4": {}},
+        "SCF": {"AST-04": {}, "AST-08": {}, "AST-04.1": {}, "AST-04.2": {}, "AST-08.1": {}, "AST-08.2": {}, "AST-09": {}, "AST-09.1": {}, "AST-09.2": {}, "AST-16.1": {}, "AAT-07": {}, "AAT-07.1": {}, "EMB-04": {}},
+        "ASD-E4EIT": {"IT.IDE-01.1": {}, "IT.IDE-01.2": {}},
+        "PCI-DSS-4.0.1": {"6.3.2": {}, "9.5.1.1": {}, "11.2.2": {}, "12.5.1": {}, "9.4.5": {}}
+      }
     },
     {
       "id": "AM-002",
@@ -255,17 +133,12 @@
       "title": "Give every asset an owner",
       "text": "Name an owner for every asset in {scope}.",
       "measure": "% of inventoried assets in {scope} with a named owner",
-      "metrics": [
-        "asset_ownership_staff_salesforce"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.9"]},
-        {"requirement": ["SP800-53-R5", "CM-8(4)"]},
-        {"requirement": ["CIS-8.1", "1.1"]},
-        {"requirement": ["SCF-2026.4", "AST-07.1"]},
-        {"requirement": ["SCF-2026.4", "AST-07.2"]},
-        {"requirement": ["SP800-53-R5", "CM-8(9)"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.9": {}},
+        "SP800-53-R5": {"CM-8(4)": {}, "CM-8(9)": {}},
+        "CIS-8.1": {"1.1": {}},
+        "SCF": {"AST-07.1": {}, "AST-07.2": {}}
+      }
     },
     {
       "id": "AM-003",
@@ -274,25 +147,12 @@
       "title": "Classify every asset",
       "text": "Give every asset in {scope} a criticality rating.",
       "measure": "% of inventoried assets in {scope} with a criticality rating",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.12"]},
-        {"requirement": ["CSF-2.0", "ID.AM-05"]},
-        {"requirement": ["SP800-53-R5", "RA-2"]},
-        {"requirement": ["SCF-2026.4", "AST-05"]},
-        {"requirement": ["SCF-2026.4", "AST-15"]},
-        {"requirement": ["SCF-2026.4", "DCH-04"]},
-        {"requirement": ["SP800-53-R5", "CP-2(8)"]},
-        {"requirement": ["SP800-53-R5", "RA-9"]},
-        {"requirement": ["SP800-53-R5", "RA-2(1)"]},
-        {"requirement": ["SCF-2026.4", "AST-05.1"]},
-        {"requirement": ["SCF-2026.4", "AST-15.1"]},
-        {"requirement": ["SCF-2026.4", "AST-15.2"]},
-        {"requirement": ["SCF-2026.4", "DCH-04.1"]},
-        {"requirement": ["SCF-2026.4", "DCH-04.2"]},
-        {"requirement": ["SCF-2026.4", "RSK-07"]},
-        {"requirement": ["SCF-2026.4", "RSK-07.1"]},
-        {"requirement": ["SCF-2026.4", "AAT-07.2"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.12": {}},
+        "CSF-2.0": {"ID.AM-05": {}},
+        "SP800-53-R5": {"RA-2": {}, "CP-2(8)": {}, "RA-9": {}, "RA-2(1)": {}},
+        "SCF": {"AST-05": {}, "AST-15": {}, "DCH-04": {}, "AST-05.1": {}, "AST-15.1": {}, "AST-15.2": {}, "DCH-04.1": {}, "DCH-04.2": {}, "RSK-07": {}, "RSK-07.1": {}, "AAT-07.2": {}}
+      }
     },
     {
       "id": "AM-004",
@@ -301,23 +161,12 @@
       "title": "Manage every device",
       "text": "Enrol every device in {scope} in device management, checking in at least every {timeframe}.",
       "measure": "% of devices in {scope} that are managed and checked in within {timeframe}",
-      "metrics": [
-        "asset_inventory_checkin_intune",
-        "asset_inventory_checkin_jamf",
-        "asset_inventory_checkin_kandji",
-        "asset_inventory_checkin_okta",
-        "asset_inventory_checkin_workspaceone",
-        "asset_inventory_enrolled_crowdstrike",
-        "endpoint_mdm_managed_okta"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.1"]},
-        {"requirement": ["SP800-53-R5", "AC-19"]},
-        {"requirement": ["CIS-8.1", "4.11"]},
-        {"requirement": ["SCF-2026.4", "END-02"]},
-        {"requirement": ["SCF-2026.4", "END-08"]},
-        {"requirement": ["SCF-2026.4", "MDM-02"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.1": {}},
+        "SP800-53-R5": {"AC-19": {}},
+        "CIS-8.1": {"4.11": {}},
+        "SCF": {"END-02": {}, "END-08": {}, "MDM-02": {}}
+      }
     },
     {
       "id": "AM-005",
@@ -326,52 +175,15 @@
       "title": "Allow only authorised technology",
       "text": "Allow only authorised assets and {component} in {scope}, and deal with anything else within {timeframe}.",
       "measure": "% of assets in {scope} that are authorised and have no unauthorised {component}",
-      "supports": [
-        {"requirement": ["CSF-2.0", "PR.PS-05"]},
-        {"requirement": ["SP800-53-R5", "CM-7(4)"]},
-        {"requirement": ["SP800-53-R5", "CM-7(5)"]},
-        {"requirement": ["SP800-53-R5", "CM-7(9)"]},
-        {"requirement": ["SP800-53-R5", "CM-8(3)"]},
-        {"requirement": ["SP800-53-R5", "CM-11"]},
-        {"requirement": ["CIS-8.1", "1.2"], "with": {"timeframe": "7d"}},
-        {"requirement": ["CIS-8.1", "2.3"], "with": {"component": "applications", "timeframe": "1m"}},
-        {"requirement": ["CIS-8.1", "2.5"], "with": {"component": "applications"}},
-        {"requirement": ["SCF-2026.4", "AST-10"]},
-        {"requirement": ["SCF-2026.4", "AST-10.1"]},
-        {"requirement": ["SCF-2026.4", "AST-11"]},
-        {"requirement": ["SCF-2026.4", "CFG-14"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-07.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.2.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-07.2"]},
-        {"requirement": ["CIS-8.1", "2.6"]},
-        {"requirement": ["CIS-8.1", "2.7"]},
-        {"requirement": ["CIS-8.1", "9.4"]},
-        {"requirement": ["ISO27001:2022", "A.8.18"]},
-        {"requirement": ["ISO27001:2022", "A.8.19"]},
-        {"requirement": ["SP800-53-R5", "CM-7(2)"]},
-        {"requirement": ["SP800-53-R5", "CM-11(2)"]},
-        {"requirement": ["SP800-53-R5", "CM-11(3)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(22)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.4.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "9.2.2"]},
-        {"requirement": ["SCF-2026.4", "AST-12"]},
-        {"requirement": ["SCF-2026.4", "AST-26"]},
-        {"requirement": ["SCF-2026.4", "AST-27"]},
-        {"requirement": ["SCF-2026.4", "CFG-12"]},
-        {"requirement": ["SCF-2026.4", "CFG-14.1"]},
-        {"requirement": ["SCF-2026.4", "CFG-15"]},
-        {"requirement": ["SCF-2026.4", "CHG-12"]},
-        {"requirement": ["SCF-2026.4", "MON-21"]},
-        {"requirement": ["SCF-2026.4", "NET-16"]},
-        {"requirement": ["SCF-2026.4", "NET-25"]},
-        {"requirement": ["SCF-2026.4", "OPS-09"]},
-        {"requirement": ["SCF-2026.4", "MDM-03"]},
-        {"requirement": ["SCF-2026.4", "MDM-06"]},
-        {"requirement": ["SCF-2026.4", "MDM-07"]},
-        {"requirement": ["SCF-2026.4", "CLD-13"]},
-        {"requirement": ["SCF-2026.4", "DCH-22.3"]},
-        {"requirement": ["SCF-2026.4", "EMB-09"]}
-      ]
+      "supports": {
+        "CSF-2.0": {"PR.PS-05": {}},
+        "SP800-53-R5": {"CM-7(4)": {}, "CM-7(5)": {}, "CM-7(9)": {}, "CM-8(3)": {}, "CM-11": {}, "CM-7(2)": {}, "CM-11(2)": {}, "CM-11(3)": {}, "SI-4(22)": {}},
+        "CIS-8.1": {"1.2": {"timeframe": "7d"}, "2.3": {"component": "applications", "timeframe": "1m"}, "2.5": {"component": "applications"}, "2.6": {}, "2.7": {}, "9.4": {}},
+        "SCF": {"AST-10": {}, "AST-10.1": {}, "AST-11": {}, "CFG-14": {}, "AST-12": {}, "AST-26": {}, "AST-27": {}, "CFG-12": {}, "CFG-14.1": {}, "CFG-15": {}, "CHG-12": {}, "MON-21": {}, "NET-16": {}, "NET-25": {}, "OPS-09": {}, "MDM-03": {}, "MDM-06": {}, "MDM-07": {}, "CLD-13": {}, "DCH-22.3": {}, "EMB-09": {}},
+        "ASD-E4EIT": {"IT.PRO-07.1": {}, "IT.PRO-07.2": {}},
+        "PCI-DSS-4.0.1": {"11.2.1": {}, "6.4.3": {}, "9.2.2": {}},
+        "ISO27001:2022": {"A.8.18": {}, "A.8.19": {}}
+      }
     },
     {
       "id": "AM-006",
@@ -380,25 +192,14 @@
       "title": "Run only supported technology",
       "text": "Run only {component} that the vendor still supports on assets in {scope}.",
       "measure": "% of assets in {scope} with no unsupported {component}",
-      "metrics": [
-        "software_os_supported_macos_jamf",
-        "software_os_supported_macos_kandji",
-        "software_os_supported_macos_okta"
-      ],
-      "supports": [
-        {"requirement": ["CSF-2.0", "PR.PS-02"]},
-        {"requirement": ["CSF-2.0", "PR.PS-03"]},
-        {"requirement": ["SP800-53-R5", "SA-22"]},
-        {"requirement": ["CIS-8.1", "2.2"], "with": {"component": ["applications", "operating systems"]}},
-        {"requirement": ["CIS-8.1", "12.1"], "with": {"scope": "network devices"}},
-        {"requirement": ["SCF-2026.4", "AST-39"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.GOV-14.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-07.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.3.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.3.2"]},
-        {"requirement": ["CIS-8.1", "9.1"]},
-        {"requirement": ["SCF-2026.4", "AST-38"]}
-      ]
+      "supports": {
+        "CSF-2.0": {"PR.PS-02": {}, "PR.PS-03": {}},
+        "SP800-53-R5": {"SA-22": {}},
+        "CIS-8.1": {"2.2": {"component": ["applications", "operating systems"]}, "12.1": {"scope": "network devices"}, "9.1": {}},
+        "SCF": {"AST-39": {}, "AST-38": {}},
+        "ASD-E4EIT": {"IT.GOV-14.1": {}, "IT.PRO-07.1": {}},
+        "PCI-DSS-4.0.1": {"12.3.4": {}, "A3.3.2": {}}
+      }
     },
     {
       "id": "AM-007",
@@ -407,12 +208,11 @@
       "title": "Recover assets from leavers",
       "text": "Recover every asset from people who leave within {timeframe}.",
       "measure": "% of leavers who returned all their assets within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.11"]},
-        {"requirement": ["SP800-53-R5", "PS-4"]},
-        {"requirement": ["SCF-2026.4", "AST-23"]},
-        {"requirement": ["SCF-2026.4", "HRS-12.2"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.11": {}},
+        "SP800-53-R5": {"PS-4": {}},
+        "SCF": {"AST-23": {}, "HRS-12.2": {}}
+      }
     },
     {
       "id": "IAM-001",
@@ -421,25 +221,12 @@
       "title": "Sign in through the central identity provider",
       "text": "Sign in to every application and system through the central identity provider.",
       "measure": "% of applications that use the central identity provider",
-      "metrics": [
-        "identity_sso_enforced_slack"
-      ],
-      "supports": [
-        {"requirement": ["CSF-2.0", "PR.AA-01"]},
-        {"requirement": ["CSF-2.0", "PR.AA-04"]},
-        {"requirement": ["SP800-53-R5", "AC-2(1)"]},
-        {"requirement": ["SP800-53-R5", "IA-2(10)"]},
-        {"requirement": ["SP800-53-R5", "IA-13"]},
-        {"requirement": ["CIS-8.1", "5.6"]},
-        {"requirement": ["CIS-8.1", "6.7"]},
-        {"requirement": ["CIS-8.1", "12.5"]},
-        {"requirement": ["SCF-2026.4", "IAC-03"]},
-        {"requirement": ["SCF-2026.4", "IAC-03.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-08.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-32"]},
-        {"requirement": ["SCF-2026.4", "IAC-33"]},
-        {"requirement": ["SCF-2026.4", "IAC-40"]}
-      ]
+      "supports": {
+        "CSF-2.0": {"PR.AA-01": {}, "PR.AA-04": {}},
+        "SP800-53-R5": {"AC-2(1)": {}, "IA-2(10)": {}, "IA-13": {}},
+        "CIS-8.1": {"5.6": {}, "6.7": {}, "12.5": {}},
+        "SCF": {"IAC-03": {}, "IAC-03.3": {}, "IAC-08.1": {}, "IAC-32": {}, "IAC-33": {}, "IAC-40": {}}
+      }
     },
     {
       "id": "IAM-002",
@@ -448,68 +235,15 @@
       "title": "Authenticate strongly",
       "text": "Require {authentication} for {account} accounts on {scope}.",
       "measure": "% of {account} accounts on {scope} that require {authentication}",
-      "metrics": [
-        "identity_mfa_admin_enrolled_google_workspace",
-        "identity_mfa_admin_enrolled_okta",
-        "identity_mfa_admin_enrolled_slack",
-        "identity_mfa_enforced_google_workspace",
-        "identity_mfa_enrolled_duo",
-        "identity_mfa_enrolled_google_workspace",
-        "identity_mfa_enrolled_okta",
-        "identity_mfa_enrolled_slack",
-        "identity_mfa_phishing_resistant_okta"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.17"]},
-        {"requirement": ["ISO27001:2022", "A.8.5"]},
-        {"requirement": ["CSF-2.0", "PR.AA-03"]},
-        {"requirement": ["SP800-53-R5", "IA-2(1)"], "with": {"authentication": "mfa", "account": "privileged"}},
-        {"requirement": ["SP800-53-R5", "IA-2(2)"], "with": {"authentication": "mfa", "account": "user"}},
-        {"requirement": ["SP800-53-R5", "IA-5(1)"], "with": {"authentication": "strong password"}},
-        {"requirement": ["CIS-8.1", "5.2"], "with": {"authentication": "strong password"}},
-        {"requirement": ["CIS-8.1", "6.3"], "with": {"authentication": "mfa", "scope": "internet-facing"}},
-        {"requirement": ["CIS-8.1", "6.4"], "with": {"authentication": "mfa", "scope": "remote access services"}},
-        {"requirement": ["CIS-8.1", "6.5"], "with": {"authentication": "mfa", "account": "privileged"}},
-        {"requirement": ["SCF-2026.4", "IAC-15"], "with": {"authentication": "strong password"}},
-        {"requirement": ["SCF-2026.4", "IAC-37"], "with": {"authentication": "mfa"}},
-        {"requirement": ["SCF-2026.4", "IAC-37.2"], "with": {"authentication": "phishing-resistant mfa"}},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-13.4"], "with": {"authentication": "phishing-resistant mfa"}},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-13.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.6"], "with": {"authentication": "strong password"}},
-        {"requirement": ["PCI-DSS-4.0.1", "8.4.1"], "with": {"authentication": "mfa", "account": "privileged"}},
-        {"requirement": ["PCI-DSS-4.0.1", "8.4.2"], "with": {"authentication": "mfa"}},
-        {"requirement": ["PCI-DSS-4.0.1", "8.4.3"], "with": {"authentication": "mfa", "scope": "remote access services"}},
-        {"requirement": ["PCI-DSS-4.0.1", "8.5.1"]},
-        {"requirement": ["SP800-53-R5", "IA-2"]},
-        {"requirement": ["SP800-53-R5", "IA-2(6)"]},
-        {"requirement": ["SP800-53-R5", "IA-2(8)"]},
-        {"requirement": ["SP800-53-R5", "IA-2(13)"]},
-        {"requirement": ["SP800-53-R5", "IA-8"]},
-        {"requirement": ["SP800-53-R5", "IA-9"]},
-        {"requirement": ["SP800-53-R5", "IA-10"]},
-        {"requirement": ["SP800-53-R5", "MA-4(4)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.7"]},
-        {"requirement": ["SCF-2026.4", "IAC-03.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-14"]},
-        {"requirement": ["SCF-2026.4", "IAC-15.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-16"]},
-        {"requirement": ["SCF-2026.4", "IAC-18"]},
-        {"requirement": ["SCF-2026.4", "IAC-19"]},
-        {"requirement": ["SCF-2026.4", "IAC-32.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-37.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-37.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-37.5"], "with": {"authentication": "mfa", "account": "privileged"}},
-        {"requirement": ["SCF-2026.4", "IAC-37.6"], "with": {"authentication": "mfa", "account": "user"}},
-        {"requirement": ["SCF-2026.4", "IAC-37.7"], "with": {"authentication": "mfa", "account": "privileged"}},
-        {"requirement": ["SCF-2026.4", "IAC-44"]},
-        {"requirement": ["SCF-2026.4", "NET-14"]},
-        {"requirement": ["SCF-2026.4", "WEB-07"]},
-        {"requirement": ["SCF-2026.4", "EMB-20"]},
-        {"requirement": ["SCF-2026.4", "MNT-13.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-43"]},
-        {"requirement": ["SCF-2026.4", "IAC-42"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.17": {}, "A.8.5": {}},
+        "CSF-2.0": {"PR.AA-03": {}},
+        "SP800-53-R5": {"IA-2(1)": {"authentication": "mfa", "account": "privileged"}, "IA-2(2)": {"authentication": "mfa", "account": "user"}, "IA-5(1)": {"authentication": "strong password"}, "IA-2": {}, "IA-2(6)": {}, "IA-2(8)": {}, "IA-2(13)": {}, "IA-8": {}, "IA-9": {}, "IA-10": {}, "MA-4(4)": {}},
+        "CIS-8.1": {"5.2": {"authentication": "strong password"}, "6.3": {"authentication": "mfa", "scope": "internet-facing"}, "6.4": {"authentication": "mfa", "scope": "remote access services"}, "6.5": {"authentication": "mfa", "account": "privileged"}},
+        "SCF": {"IAC-15": {"authentication": "strong password"}, "IAC-37": {"authentication": "mfa"}, "IAC-37.2": {"authentication": "phishing-resistant mfa"}, "IAC-03.1": {}, "IAC-14": {}, "IAC-15.1": {}, "IAC-16": {}, "IAC-18": {}, "IAC-19": {}, "IAC-32.1": {}, "IAC-37.1": {}, "IAC-37.3": {}, "IAC-37.5": {"authentication": "mfa", "account": "privileged"}, "IAC-37.6": {"authentication": "mfa", "account": "user"}, "IAC-37.7": {"authentication": "mfa", "account": "privileged"}, "IAC-44": {}, "NET-14": {}, "WEB-07": {}, "EMB-20": {}, "MNT-13.1": {}, "IAC-43": {}, "IAC-42": {}},
+        "ASD-E4EIT": {"IT.PRO-13.4": {"authentication": "phishing-resistant mfa"}, "IT.PRO-13.5": {}},
+        "PCI-DSS-4.0.1": {"8.3.1": {}, "8.3.6": {"authentication": "strong password"}, "8.4.1": {"authentication": "mfa", "account": "privileged"}, "8.4.2": {"authentication": "mfa"}, "8.4.3": {"authentication": "mfa", "scope": "remote access services"}, "8.5.1": {}, "8.3.7": {}}
+      }
     },
     {
       "id": "IAM-003",
@@ -518,20 +252,11 @@
       "title": "Admit only trusted devices",
       "text": "Allow access only from managed devices that meet their baseline.",
       "measure": "% of sign-ins from managed, compliant devices",
-      "metrics": [
-        "endpoint_trusted_duo"
-      ],
-      "supports": [
-        {"requirement": ["CSF-2.0", "PR.AA-03"]},
-        {"requirement": ["SP800-53-R5", "IA-3"]},
-        {"requirement": ["SP800-53-R5", "IA-3(1)"]},
-        {"requirement": ["SP800-53-R5", "IA-3(4)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(19)"]},
-        {"requirement": ["SP800-53-R5", "AC-20(3)"]},
-        {"requirement": ["SP800-53-R5", "CA-9(1)"]},
-        {"requirement": ["CIS-8.1", "13.5"]},
-        {"requirement": ["CIS-8.1", "13.9"]}
-      ]
+      "supports": {
+        "CSF-2.0": {"PR.AA-03": {}},
+        "SP800-53-R5": {"IA-3": {}, "IA-3(1)": {}, "IA-3(4)": {}, "SC-7(19)": {}, "AC-20(3)": {}, "CA-9(1)": {}},
+        "CIS-8.1": {"13.5": {}, "13.9": {}}
+      }
     },
     {
       "id": "IAM-004",
@@ -540,96 +265,15 @@
       "title": "Keep access to what is needed",
       "text": "Give {account} accounts only the access their role needs, and review it every {timeframe}.",
       "measure": "% of {account} accounts whose access has been reviewed within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.15"]},
-        {"requirement": ["ISO27001:2022", "A.5.18"]},
-        {"requirement": ["ISO27001:2022", "A.8.2"], "with": {"account": "privileged"}},
-        {"requirement": ["CSF-2.0", "PR.AA-05"]},
-        {"requirement": ["SP800-53-R5", "AC-6"]},
-        {"requirement": ["SP800-53-R5", "AC-6(5)"], "with": {"account": "privileged"}},
-        {"requirement": ["SP800-53-R5", "AC-6(7)"]},
-        {"requirement": ["CIS-8.1", "5.4"], "with": {"account": "privileged"}},
-        {"requirement": ["CIS-8.1", "6.8"], "with": {"timeframe": "12m"}},
-        {"requirement": ["SCF-2026.4", "IAC-06"]},
-        {"requirement": ["SCF-2026.4", "IAC-12"], "with": {"account": ["user", "service"]}},
-        {"requirement": ["SCF-2026.4", "IAC-30"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-12.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-12.2"], "with": {"account": "privileged"}},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-12.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "7.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "7.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "7.2.4"], "with": {"account": ["user", "third-party"], "timeframe": "6m"}},
-        {"requirement": ["PCI-DSS-4.0.1", "7.2.5.1"], "with": {"account": "service"}},
-        {"requirement": ["PCI-DSS-4.0.1", "7.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.4.1"], "with": {"timeframe": "6m"}},
-        {"requirement": ["PCI-DSS-4.0.1", "7.2.5"], "with": {"account": "service"}},
-        {"requirement": ["CIS-8.1", "3.3"]},
-        {"requirement": ["CIS-8.1", "5.5"]},
-        {"requirement": ["CIS-8.1", "6.1"]},
-        {"requirement": ["ISO27001:2022", "A.8.3"]},
-        {"requirement": ["ISO27001:2022", "A.8.4"]},
-        {"requirement": ["SP800-53-R5", "AC-2"]},
-        {"requirement": ["SP800-53-R5", "AC-2(7)"]},
-        {"requirement": ["SP800-53-R5", "AC-3"]},
-        {"requirement": ["SP800-53-R5", "AC-3(3)"]},
-        {"requirement": ["SP800-53-R5", "AC-3(4)"]},
-        {"requirement": ["SP800-53-R5", "AC-3(7)"]},
-        {"requirement": ["SP800-53-R5", "AC-3(8)"]},
-        {"requirement": ["SP800-53-R5", "AC-3(11)"]},
-        {"requirement": ["SP800-53-R5", "AC-3(13)"]},
-        {"requirement": ["SP800-53-R5", "AC-3(15)"]},
-        {"requirement": ["SP800-53-R5", "AC-5"]},
-        {"requirement": ["SP800-53-R5", "AC-6(1)"]},
-        {"requirement": ["SP800-53-R5", "AC-6(6)"]},
-        {"requirement": ["SP800-53-R5", "AC-6(10)"]},
-        {"requirement": ["SP800-53-R5", "AC-24"]},
-        {"requirement": ["SP800-53-R5", "CM-5"]},
-        {"requirement": ["SP800-53-R5", "CM-5(1)"]},
-        {"requirement": ["SP800-53-R5", "CM-5(5)"]},
-        {"requirement": ["SP800-53-R5", "CM-5(6)"]},
-        {"requirement": ["SP800-53-R5", "PS-5"]},
-        {"requirement": ["SP800-53-R5", "CA-3(6)"]},
-        {"requirement": ["SP800-53-R5", "MA-3(4)"]},
-        {"requirement": ["SP800-53-R5", "AU-9(4)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "7.2.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "7.2.6"]},
-        {"requirement": ["PCI-DSS-4.0.1", "7.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "7.3.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A1.1.2"]},
-        {"requirement": ["SCF-2026.4", "AAT-39.2"]},
-        {"requirement": ["SCF-2026.4", "AAT-39.6"]},
-        {"requirement": ["SCF-2026.4", "AAT-39.7"]},
-        {"requirement": ["SCF-2026.4", "CFG-20"]},
-        {"requirement": ["SCF-2026.4", "CFG-21"]},
-        {"requirement": ["SCF-2026.4", "CHG-04.1"]},
-        {"requirement": ["SCF-2026.4", "CHG-04.2"]},
-        {"requirement": ["SCF-2026.4", "DCH-06.1"]},
-        {"requirement": ["SCF-2026.4", "DCH-07.1"]},
-        {"requirement": ["SCF-2026.4", "DCH-08.2"]},
-        {"requirement": ["SCF-2026.4", "HRS-11"]},
-        {"requirement": ["SCF-2026.4", "HRS-14"]},
-        {"requirement": ["SCF-2026.4", "HRS-15"]},
-        {"requirement": ["SCF-2026.4", "IAC-04.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-07"]},
-        {"requirement": ["SCF-2026.4", "IAC-10.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-10.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-25"]},
-        {"requirement": ["SCF-2026.4", "IAC-25.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-25.2"]},
-        {"requirement": ["SCF-2026.4", "IAC-26"]},
-        {"requirement": ["SCF-2026.4", "IAC-30.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-30.2"]},
-        {"requirement": ["SCF-2026.4", "IAC-30.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-36.2"]},
-        {"requirement": ["SCF-2026.4", "IAC-48"]},
-        {"requirement": ["SCF-2026.4", "IAC-49"]},
-        {"requirement": ["SCF-2026.4", "IAC-51"]},
-        {"requirement": ["SCF-2026.4", "MNT-11.3"]},
-        {"requirement": ["SCF-2026.4", "TDA-16"]},
-        {"requirement": ["SCF-2026.4", "TDA-16.1"]},
-        {"requirement": ["SCF-2026.4", "CLD-12.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.15": {}, "A.5.18": {}, "A.8.2": {"account": "privileged"}, "A.8.3": {}, "A.8.4": {}},
+        "CSF-2.0": {"PR.AA-05": {}},
+        "SP800-53-R5": {"AC-6": {}, "AC-6(5)": {"account": "privileged"}, "AC-6(7)": {}, "AC-2": {}, "AC-2(7)": {}, "AC-3": {}, "AC-3(3)": {}, "AC-3(4)": {}, "AC-3(7)": {}, "AC-3(8)": {}, "AC-3(11)": {}, "AC-3(13)": {}, "AC-3(15)": {}, "AC-5": {}, "AC-6(1)": {}, "AC-6(6)": {}, "AC-6(10)": {}, "AC-24": {}, "CM-5": {}, "CM-5(1)": {}, "CM-5(5)": {}, "CM-5(6)": {}, "PS-5": {}, "CA-3(6)": {}, "MA-3(4)": {}, "AU-9(4)": {}},
+        "CIS-8.1": {"5.4": {"account": "privileged"}, "6.8": {"timeframe": "12m"}, "3.3": {}, "5.5": {}, "6.1": {}},
+        "SCF": {"IAC-06": {}, "IAC-12": {"account": ["user", "service"]}, "IAC-30": {}, "AAT-39.2": {}, "AAT-39.6": {}, "AAT-39.7": {}, "CFG-20": {}, "CFG-21": {}, "CHG-04.1": {}, "CHG-04.2": {}, "DCH-06.1": {}, "DCH-07.1": {}, "DCH-08.2": {}, "HRS-11": {}, "HRS-14": {}, "HRS-15": {}, "IAC-04.1": {}, "IAC-07": {}, "IAC-10.1": {}, "IAC-10.3": {}, "IAC-25": {}, "IAC-25.1": {}, "IAC-25.2": {}, "IAC-26": {}, "IAC-30.1": {}, "IAC-30.2": {}, "IAC-30.3": {}, "IAC-36.2": {}, "IAC-48": {}, "IAC-49": {}, "IAC-51": {}, "MNT-11.3": {}, "TDA-16": {}, "TDA-16.1": {}, "CLD-12.1": {}},
+        "ASD-E4EIT": {"IT.PRO-12.1": {}, "IT.PRO-12.2": {"account": "privileged"}, "IT.PRO-12.3": {}},
+        "PCI-DSS-4.0.1": {"7.2.1": {}, "7.2.2": {}, "7.2.4": {"account": ["user", "third-party"], "timeframe": "6m"}, "7.2.5.1": {"account": "service"}, "7.3.1": {}, "A3.4.1": {"timeframe": "6m"}, "7.2.5": {"account": "service"}, "7.2.3": {}, "7.2.6": {}, "7.3.2": {}, "7.3.3": {}, "8.2.4": {}, "A1.1.2": {}}
+      }
     },
     {
       "id": "IAM-005",
@@ -638,25 +282,13 @@
       "title": "Expire old credentials",
       "text": "Replace or revoke {credential} for {account} accounts within {timeframe}.",
       "measure": "% of {credential} for {account} accounts issued within the last {timeframe}",
-      "metrics": [
-        "identity_account_managed_cyberark",
-        "identity_account_password_age_entra",
-        "identity_account_password_age_okta"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.17"]},
-        {"requirement": ["CSF-2.0", "PR.AA-01"]},
-        {"requirement": ["SP800-53-R5", "IA-5"]},
-        {"requirement": ["SCF-2026.4", "IAC-14.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-15"], "with": {"credential": "passwords"}},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.9"], "with": {"credential": "passwords", "account": "user", "timeframe": "90d"}},
-        {"requirement": ["PCI-DSS-4.0.1", "8.6.3"], "with": {"credential": "passwords", "account": "service"}},
-        {"requirement": ["SP800-53-R5", "IA-5(13)"]},
-        {"requirement": ["SP800-53-R5", "IA-13(3)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.10.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-03.4"]},
-        {"requirement": ["SCF-2026.4", "IAC-52"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.17": {}},
+        "CSF-2.0": {"PR.AA-01": {}},
+        "SP800-53-R5": {"IA-5": {}, "IA-5(13)": {}, "IA-13(3)": {}},
+        "SCF": {"IAC-14.1": {}, "IAC-15": {"credential": "passwords"}, "IAC-03.4": {}, "IAC-52": {}},
+        "PCI-DSS-4.0.1": {"8.3.9": {"credential": "passwords", "account": "user", "timeframe": "90d"}, "8.6.3": {"credential": "passwords", "account": "service"}, "8.3.10.1": {}}
+      }
     },
     {
       "id": "IAM-006",
@@ -665,45 +297,15 @@
       "title": "Remove dormant and orphaned accounts",
       "text": "Disable {account} accounts that are unused for {timeframe} or whose owner has left.",
       "measure": "% of {account} accounts that have an owner and were used within {timeframe}",
-      "metrics": [
-        "identity_account_active_duo",
-        "identity_account_active_entra",
-        "identity_account_active_google_workspace",
-        "identity_account_active_okta",
-        "identity_account_correlated_sailpoint",
-        "identity_account_leavers_disabled_duo",
-        "identity_account_leavers_disabled_entra",
-        "identity_account_leavers_disabled_google_workspace",
-        "identity_account_leavers_disabled_okta",
-        "identity_account_leavers_disabled_slack"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.16"]},
-        {"requirement": ["ISO27001:2022", "A.5.18"]},
-        {"requirement": ["CSF-2.0", "PR.AA-01"]},
-        {"requirement": ["SP800-53-R5", "AC-2(3)"]},
-        {"requirement": ["SP800-53-R5", "PS-4"]},
-        {"requirement": ["CIS-8.1", "5.3"], "with": {"timeframe": "45d"}},
-        {"requirement": ["CIS-8.1", "6.2"]},
-        {"requirement": ["SCF-2026.4", "IAC-04.2"]},
-        {"requirement": ["SCF-2026.4", "IAC-08.4"]},
-        {"requirement": ["SCF-2026.4", "IAC-12.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-13.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.6"], "with": {"account": "user", "timeframe": "90d"}},
-        {"requirement": ["CIS-8.1", "5.1"]},
-        {"requirement": ["CIS-8.1", "5.5"]},
-        {"requirement": ["CIS-8.1", "15.7"]},
-        {"requirement": ["SP800-53-R5", "PS-4(2)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.7"]},
-        {"requirement": ["SCF-2026.4", "HRS-12"]},
-        {"requirement": ["SCF-2026.4", "HRS-12.1"]},
-        {"requirement": ["SCF-2026.4", "HRS-12.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-08.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-29"]},
-        {"requirement": ["SCF-2026.4", "TPM-24.4"]},
-        {"requirement": ["SCF-2026.4", "MON-17.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.16": {}, "A.5.18": {}},
+        "CSF-2.0": {"PR.AA-01": {}},
+        "SP800-53-R5": {"AC-2(3)": {}, "PS-4": {}, "PS-4(2)": {}},
+        "CIS-8.1": {"5.3": {"timeframe": "45d"}, "6.2": {}, "5.1": {}, "5.5": {}, "15.7": {}},
+        "SCF": {"IAC-04.2": {}, "IAC-08.4": {}, "IAC-12.1": {}, "HRS-12": {}, "HRS-12.1": {}, "HRS-12.3": {}, "IAC-08.3": {}, "IAC-29": {}, "TPM-24.4": {}, "MON-17.1": {}},
+        "ASD-E4EIT": {"IT.PRO-13.1": {}},
+        "PCI-DSS-4.0.1": {"8.2.5": {}, "8.2.6": {"account": "user", "timeframe": "90d"}, "8.2.7": {}}
+      }
     },
     {
       "id": "IAM-007",
@@ -712,30 +314,13 @@
       "title": "Keep secrets in a vault",
       "text": "Store {credential} only in an approved secrets repository with access controls.",
       "measure": "% of {credential} held in an approved repository",
-      "metrics": [
-        "identity_account_managed_cyberark"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.17"]},
-        {"requirement": ["SP800-53-R5", "IA-5(7)"]},
-        {"requirement": ["SP800-53-R5", "IA-5(18)"]},
-        {"requirement": ["SCF-2026.4", "IAC-14.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-15.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.6.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-13.2"]},
-        {"requirement": ["SP800-53-R5", "IA-5(2)"]},
-        {"requirement": ["SP800-53-R5", "IA-5(6)"]},
-        {"requirement": ["SP800-53-R5", "SC-28(3)"]},
-        {"requirement": ["SP800-53-R5", "IA-13(1)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.6.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.6.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.6.1.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.7.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-14.2"]},
-        {"requirement": ["SCF-2026.4", "IAC-39"]},
-        {"requirement": ["SCF-2026.4", "IAC-53"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.17": {}},
+        "SP800-53-R5": {"IA-5(7)": {}, "IA-5(18)": {}, "IA-5(2)": {}, "IA-5(6)": {}, "SC-28(3)": {}, "IA-13(1)": {}},
+        "SCF": {"IAC-14.3": {}, "IAC-15.2": {}, "IAC-14.2": {}, "IAC-39": {}, "IAC-53": {}},
+        "PCI-DSS-4.0.1": {"8.3.2": {}, "8.6.2": {}, "3.6.1": {}, "3.6.1.2": {}, "3.6.1.3": {}, "3.7.3": {}},
+        "ASD-E4EIT": {"IT.PRO-13.2": {}}
+      }
     },
     {
       "id": "IAM-008",
@@ -744,12 +329,12 @@
       "title": "Find exposed secrets",
       "text": "Scan code, configuration, file shares and collaboration tools for exposed secrets every {timeframe}.",
       "measure": "% of repositories and shares scanned within {timeframe}",
-      "supports": [
-        {"requirement": ["SP800-53-R5", "IA-5(7)"]},
-        {"requirement": ["SCF-2026.4", "IAC-14.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.6.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-13.3"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"IA-5(7)": {}},
+        "SCF": {"IAC-14.3": {}},
+        "PCI-DSS-4.0.1": {"8.6.2": {}},
+        "ASD-E4EIT": {"IT.PRO-13.3": {}}
+      }
     },
     {
       "id": "IAM-009",
@@ -758,25 +343,13 @@
       "title": "Use unique credentials",
       "text": "Give every {account} account its own credential, shared with no other account or system.",
       "measure": "% of {account} accounts with a unique credential",
-      "supports": [
-        {"requirement": ["CIS-8.1", "5.2"]},
-        {"requirement": ["SCF-2026.4", "IAC-23"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-13.6"]},
-        {"requirement": ["SP800-53-R5", "AC-2(9)"]},
-        {"requirement": ["SP800-53-R5", "IA-2(5)"]},
-        {"requirement": ["SP800-53-R5", "IA-4"]},
-        {"requirement": ["SP800-53-R5", "IA-5(5)"]},
-        {"requirement": ["SP800-53-R5", "IA-5(8)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.11"]},
-        {"requirement": ["SCF-2026.4", "IAC-14.4"]},
-        {"requirement": ["SCF-2026.4", "IAC-21"]},
-        {"requirement": ["SCF-2026.4", "IAC-21.1"]},
-        {"requirement": ["SCF-2026.4", "TPM-12.3"]},
-        {"requirement": ["SCF-2026.4", "IAC-34.2"]}
-      ]
+      "supports": {
+        "CIS-8.1": {"5.2": {}},
+        "SCF": {"IAC-23": {}, "IAC-14.4": {}, "IAC-21": {}, "IAC-21.1": {}, "TPM-12.3": {}, "IAC-34.2": {}},
+        "PCI-DSS-4.0.1": {"8.2.1": {}, "8.2.2": {}, "8.2.3": {}, "8.3.11": {}},
+        "ASD-E4EIT": {"IT.PRO-13.6": {}},
+        "SP800-53-R5": {"AC-2(9)": {}, "IA-2(5)": {}, "IA-4": {}, "IA-5(5)": {}, "IA-5(8)": {}}
+      }
     },
     {
       "id": "IAM-010",
@@ -785,20 +358,13 @@
       "title": "Administer from hardened environments",
       "text": "Perform administration only from dedicated, hardened environments.",
       "measure": "% of administrative access that comes from a dedicated, hardened environment",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.2"]},
-        {"requirement": ["SP800-53-R5", "AC-6(2)"]},
-        {"requirement": ["CIS-8.1", "5.4"]},
-        {"requirement": ["CIS-8.1", "12.8"]},
-        {"requirement": ["SCF-2026.4", "IAC-27"]},
-        {"requirement": ["SCF-2026.4", "AST-34"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-05.1"]},
-        {"requirement": ["SP800-53-R5", "MA-4(3)"]},
-        {"requirement": ["SP800-53-R5", "SC-2"]},
-        {"requirement": ["SP800-53-R5", "SC-7(15)"]},
-        {"requirement": ["SCF-2026.4", "NET-18.2"]},
-        {"requirement": ["SCF-2026.4", "SEA-32"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.2": {}},
+        "SP800-53-R5": {"AC-6(2)": {}, "MA-4(3)": {}, "SC-2": {}, "SC-7(15)": {}},
+        "CIS-8.1": {"5.4": {}, "12.8": {}},
+        "SCF": {"IAC-27": {}, "AST-34": {}, "NET-18.2": {}, "SEA-32": {}},
+        "ASD-E4EIT": {"IT.PRO-05.1": {}}
+      }
     },
     {
       "id": "IAM-011",
@@ -807,19 +373,13 @@
       "title": "Grant privilege only when needed",
       "text": "Grant privileged access only for an approved session that expires within {timeframe}.",
       "measure": "% of privileged access grants that expire within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.2"]},
-        {"requirement": ["SP800-53-R5", "AC-2(2)"]},
-        {"requirement": ["SP800-53-R5", "AC-2(6)"]},
-        {"requirement": ["SCF-2026.4", "IAC-10"]},
-        {"requirement": ["SCF-2026.4", "IAC-11.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-05.2"]},
-        {"requirement": ["SP800-53-R5", "AC-2(8)"]},
-        {"requirement": ["SP800-53-R5", "MA-4(5)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.7"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.6.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-11"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.2": {}},
+        "SP800-53-R5": {"AC-2(2)": {}, "AC-2(6)": {}, "AC-2(8)": {}, "MA-4(5)": {}},
+        "SCF": {"IAC-10": {}, "IAC-11.1": {}, "IAC-11": {}},
+        "ASD-E4EIT": {"IT.PRO-05.2": {}},
+        "PCI-DSS-4.0.1": {"8.2.7": {}, "8.6.1": {}}
+      }
     },
     {
       "id": "NS-001",
@@ -828,50 +388,15 @@
       "title": "Segment the network",
       "text": "Place every asset in {scope} in a network zone that matches its trust level.",
       "measure": "% of assets in {scope} that are in an assigned zone",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.22"]},
-        {"requirement": ["CSF-2.0", "PR.IR-01"]},
-        {"requirement": ["SP800-53-R5", "SC-7"]},
-        {"requirement": ["CIS-8.1", "12.2"]},
-        {"requirement": ["CIS-8.1", "13.4"]},
-        {"requirement": ["SCF-2026.4", "NET-06"]},
-        {"requirement": ["SCF-2026.4", "NET-08"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-18.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-18.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.3.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.4.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.4.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.5.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A1.1.1"]},
-        {"requirement": ["CIS-8.1", "3.12"]},
-        {"requirement": ["CIS-8.1", "16.8"]},
-        {"requirement": ["ISO27001:2022", "A.8.31"]},
-        {"requirement": ["SP800-53-R5", "AC-4(21)"]},
-        {"requirement": ["SP800-53-R5", "SC-32"]},
-        {"requirement": ["SP800-53-R5", "SC-7(13)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(21)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(22)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(29)"]},
-        {"requirement": ["SCF-2026.4", "AAT-39.1"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.17"]},
-        {"requirement": ["SCF-2026.4", "CLD-06"]},
-        {"requirement": ["SCF-2026.4", "CLD-07"]},
-        {"requirement": ["SCF-2026.4", "EMB-03"]},
-        {"requirement": ["SCF-2026.4", "NET-06.1"]},
-        {"requirement": ["SCF-2026.4", "NET-08.1"]},
-        {"requirement": ["SCF-2026.4", "NET-08.2"]},
-        {"requirement": ["SCF-2026.4", "NET-09"]},
-        {"requirement": ["SCF-2026.4", "NET-10"]},
-        {"requirement": ["SCF-2026.4", "NET-11"]},
-        {"requirement": ["SCF-2026.4", "NET-12"]},
-        {"requirement": ["SCF-2026.4", "NET-22"]},
-        {"requirement": ["SCF-2026.4", "NET-33"]},
-        {"requirement": ["SCF-2026.4", "NET-42.1"]},
-        {"requirement": ["SCF-2026.4", "NET-42.2"]},
-        {"requirement": ["SCF-2026.4", "SEA-07"]},
-        {"requirement": ["SCF-2026.4", "TDA-15"]},
-        {"requirement": ["SCF-2026.4", "TDA-15.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.22": {}, "A.8.31": {}},
+        "CSF-2.0": {"PR.IR-01": {}},
+        "SP800-53-R5": {"SC-7": {}, "AC-4(21)": {}, "SC-32": {}, "SC-7(13)": {}, "SC-7(21)": {}, "SC-7(22)": {}, "SC-7(29)": {}},
+        "CIS-8.1": {"12.2": {}, "13.4": {}, "3.12": {}, "16.8": {}},
+        "SCF": {"NET-06": {}, "NET-08": {}, "AAT-39.1": {}, "CFG-04.17": {}, "CLD-06": {}, "CLD-07": {}, "EMB-03": {}, "NET-06.1": {}, "NET-08.1": {}, "NET-08.2": {}, "NET-09": {}, "NET-10": {}, "NET-11": {}, "NET-12": {}, "NET-22": {}, "NET-33": {}, "NET-42.1": {}, "NET-42.2": {}, "SEA-07": {}, "TDA-15": {}, "TDA-15.1": {}},
+        "ASD-E4EIT": {"IT.PRO-18.1": {}, "IT.PRO-18.2": {}},
+        "PCI-DSS-4.0.1": {"1.3.3": {}, "1.4.1": {}, "1.4.4": {}, "6.5.3": {}, "A1.1.1": {}}
+      }
     },
     {
       "id": "NS-002",
@@ -880,39 +405,14 @@
       "title": "Deny network traffic by default",
       "text": "Configure every firewall protecting {scope} to deny traffic unless it is explicitly allowed.",
       "measure": "% of firewalls protecting {scope} that deny by default",
-      "metrics": [
-        "endpoint_firewall_crowdstrike",
-        "endpoint_firewall_duo",
-        "endpoint_firewall_jamf"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.20"]},
-        {"requirement": ["SP800-53-R5", "SC-7(5)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(12)"]},
-        {"requirement": ["CIS-8.1", "4.4"], "with": {"scope": "servers"}},
-        {"requirement": ["CIS-8.1", "4.5"], "with": {"scope": "workstations"}},
-        {"requirement": ["SCF-2026.4", "NET-04.1"]},
-        {"requirement": ["SCF-2026.4", "END-07"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-18.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.2.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.4.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.4.3"]},
-        {"requirement": ["SP800-53-R5", "SC-7(3)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(4)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(11)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(28)"]},
-        {"requirement": ["SP800-53-R5", "AC-4(3)"]},
-        {"requirement": ["SCF-2026.4", "NET-03"]},
-        {"requirement": ["SCF-2026.4", "NET-03.4"]},
-        {"requirement": ["SCF-2026.4", "NET-04"]},
-        {"requirement": ["SCF-2026.4", "NET-05.1"]},
-        {"requirement": ["SCF-2026.4", "NET-47"]},
-        {"requirement": ["SCF-2026.4", "EMB-16"]},
-        {"requirement": ["SCF-2026.4", "EMB-17"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.20": {}},
+        "SP800-53-R5": {"SC-7(5)": {}, "SC-7(12)": {}, "SC-7(3)": {}, "SC-7(4)": {}, "SC-7(11)": {}, "SC-7(28)": {}, "AC-4(3)": {}},
+        "CIS-8.1": {"4.4": {"scope": "servers"}, "4.5": {"scope": "workstations"}},
+        "SCF": {"NET-04.1": {}, "END-07": {}, "NET-03": {}, "NET-03.4": {}, "NET-04": {}, "NET-05.1": {}, "NET-47": {}, "EMB-16": {}, "EMB-17": {}},
+        "ASD-E4EIT": {"IT.PRO-18.1": {}},
+        "PCI-DSS-4.0.1": {"1.2.1": {}, "1.2.5": {}, "1.3.1": {}, "1.3.2": {}, "1.4.2": {}, "1.4.3": {}}
+      }
     },
     {
       "id": "NS-003",
@@ -921,27 +421,12 @@
       "title": "Secure remote access",
       "text": "Route all remote access through managed, encrypted gateways.",
       "measure": "% of remote access paths that go through a managed, encrypted gateway",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.6.7"]},
-        {"requirement": ["SP800-53-R5", "AC-17"]},
-        {"requirement": ["SP800-53-R5", "AC-17(2)"]},
-        {"requirement": ["SP800-53-R5", "AC-17(3)"]},
-        {"requirement": ["CIS-8.1", "12.7"]},
-        {"requirement": ["SCF-2026.4", "NET-26"]},
-        {"requirement": ["SCF-2026.4", "NET-26.1"]},
-        {"requirement": ["SCF-2026.4", "NET-26.5"]},
-        {"requirement": ["SP800-53-R5", "AC-17(1)"]},
-        {"requirement": ["SP800-53-R5", "MA-4"]},
-        {"requirement": ["SP800-53-R5", "SC-7(7)"]},
-        {"requirement": ["SCF-2026.4", "MNT-12"]},
-        {"requirement": ["SCF-2026.4", "MNT-12.4"]},
-        {"requirement": ["SCF-2026.4", "NET-03.13"]},
-        {"requirement": ["SCF-2026.4", "NET-26.3"]},
-        {"requirement": ["SCF-2026.4", "NET-26.4"]},
-        {"requirement": ["SCF-2026.4", "NET-30"]},
-        {"requirement": ["SCF-2026.4", "EMB-15"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.7"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.6.7": {}},
+        "SP800-53-R5": {"AC-17": {}, "AC-17(2)": {}, "AC-17(3)": {}, "AC-17(1)": {}, "MA-4": {}, "SC-7(7)": {}},
+        "CIS-8.1": {"12.7": {}},
+        "SCF": {"NET-26": {}, "NET-26.1": {}, "NET-26.5": {}, "MNT-12": {}, "MNT-12.4": {}, "NET-03.13": {}, "NET-26.3": {}, "NET-26.4": {}, "NET-30": {}, "EMB-15": {}, "CFG-04.7": {}}
+      }
     },
     {
       "id": "NS-004",
@@ -950,17 +435,12 @@
       "title": "Secure wireless networks",
       "text": "Require authentication and strong encryption on every wireless network.",
       "measure": "% of wireless networks that require authentication and strong encryption",
-      "supports": [
-        {"requirement": ["SP800-53-R5", "AC-18"]},
-        {"requirement": ["SP800-53-R5", "AC-18(1)"]},
-        {"requirement": ["CIS-8.1", "12.6"]},
-        {"requirement": ["SCF-2026.4", "NET-24.1"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.8"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "4.2.1.2"]},
-        {"requirement": ["SCF-2026.4", "NET-24"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"AC-18": {}, "AC-18(1)": {}},
+        "CIS-8.1": {"12.6": {}},
+        "SCF": {"NET-24.1": {}, "CFG-04.8": {}, "NET-24": {}},
+        "PCI-DSS-4.0.1": {"2.3.1": {}, "2.3.2": {}, "4.2.1.2": {}}
+      }
     },
     {
       "id": "NS-005",
@@ -969,42 +449,14 @@
       "title": "Encrypt traffic in transit",
       "text": "Accept only {protocol} or stronger on services in {scope}.",
       "measure": "% of services in {scope} that accept only {protocol} or stronger",
-      "metrics": [
-        "encryption_transit_hsts_http"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.24"]},
-        {"requirement": ["CSF-2.0", "PR.DS-02"]},
-        {"requirement": ["SP800-53-R5", "SC-8"]},
-        {"requirement": ["SP800-53-R5", "SC-8(1)"]},
-        {"requirement": ["CIS-8.1", "3.10"]},
-        {"requirement": ["SCF-2026.4", "CRY-05"]},
-        {"requirement": ["SCF-2026.4", "NET-37"]},
-        {"requirement": ["SCF-2026.4", "WEB-09"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.2.7"]},
-        {"requirement": ["PCI-DSS-4.0.1", "4.2.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "4.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.3.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A2.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "4.2.1"]},
-        {"requirement": ["ISO27001:2022", "A.5.14"]},
-        {"requirement": ["SP800-53-R5", "SC-8(2)"]},
-        {"requirement": ["SP800-53-R5", "SC-23"]},
-        {"requirement": ["SP800-53-R5", "MA-4(6)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A2.1.3"]},
-        {"requirement": ["SCF-2026.4", "CRY-03.2"]},
-        {"requirement": ["SCF-2026.4", "CRY-06"]},
-        {"requirement": ["SCF-2026.4", "CRY-04"]},
-        {"requirement": ["SCF-2026.4", "CLD-08"]},
-        {"requirement": ["SCF-2026.4", "DCH-25"]},
-        {"requirement": ["SCF-2026.4", "NET-03.2"]},
-        {"requirement": ["SCF-2026.4", "NET-29"]},
-        {"requirement": ["SCF-2026.4", "NET-40.1"]},
-        {"requirement": ["SCF-2026.4", "NET-40.7"]},
-        {"requirement": ["SCF-2026.4", "QTS-09.5"]},
-        {"requirement": ["SCF-2026.4", "EMB-14"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.24": {}, "A.5.14": {}},
+        "CSF-2.0": {"PR.DS-02": {}},
+        "SP800-53-R5": {"SC-8": {}, "SC-8(1)": {}, "SC-8(2)": {}, "SC-23": {}, "MA-4(6)": {}},
+        "CIS-8.1": {"3.10": {}},
+        "SCF": {"CRY-05": {}, "NET-37": {}, "WEB-09": {}, "CRY-03.2": {}, "CRY-06": {}, "CRY-04": {}, "CLD-08": {}, "DCH-25": {}, "NET-03.2": {}, "NET-29": {}, "NET-40.1": {}, "NET-40.7": {}, "QTS-09.5": {}, "EMB-14": {}},
+        "PCI-DSS-4.0.1": {"2.2.7": {}, "4.2.1.2": {}, "4.2.2": {}, "8.3.2": {}, "12.3.3": {}, "A2.1.1": {}, "4.2.1": {}, "A2.1.3": {}}
+      }
     },
     {
       "id": "NS-006",
@@ -1013,19 +465,11 @@
       "title": "Keep certificates valid",
       "text": "Present only unexpired certificates from an approved authority on services in {scope}.",
       "measure": "% of certificates on services in {scope} that are unexpired and from an approved authority",
-      "metrics": [
-        "encryption_transit_tls_http"
-      ],
-      "supports": [
-        {"requirement": ["SP800-53-R5", "SC-17"]},
-        {"requirement": ["SP800-53-R5", "SC-23(5)"]},
-        {"requirement": ["SCF-2026.4", "CRY-12"]},
-        {"requirement": ["PCI-DSS-4.0.1", "4.2.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "4.2.1"]},
-        {"requirement": ["SP800-53-R5", "IA-5(14)"]},
-        {"requirement": ["SCF-2026.4", "CRY-09"]},
-        {"requirement": ["SCF-2026.4", "IAC-18"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"SC-17": {}, "SC-23(5)": {}, "IA-5(14)": {}},
+        "SCF": {"CRY-12": {}, "CRY-09": {}, "IAC-18": {}},
+        "PCI-DSS-4.0.1": {"4.2.1.1": {}, "4.2.1": {}}
+      }
     },
     {
       "id": "NS-007",
@@ -1034,20 +478,14 @@
       "title": "Filter web and DNS traffic",
       "text": "Block assets in {scope} from reaching malicious or unapproved domains and websites.",
       "measure": "% of assets in {scope} behind web and DNS filtering",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.23"]},
-        {"requirement": ["CIS-8.1", "4.9"]},
-        {"requirement": ["CIS-8.1", "9.2"], "with": {"scope": "workstations"}},
-        {"requirement": ["CIS-8.1", "9.3"]},
-        {"requirement": ["SCF-2026.4", "NET-17"]},
-        {"requirement": ["SCF-2026.4", "NET-03.9"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-09.2"]},
-        {"requirement": ["SP800-53-R5", "SC-7(8)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(9)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.5.1"]},
-        {"requirement": ["SCF-2026.4", "CLD-11"]},
-        {"requirement": ["SCF-2026.4", "NET-18.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.23": {}},
+        "CIS-8.1": {"4.9": {}, "9.2": {"scope": "workstations"}, "9.3": {}},
+        "SCF": {"NET-17": {}, "NET-03.9": {}, "CLD-11": {}, "NET-18.1": {}},
+        "ASD-E4EIT": {"IT.PRO-09.2": {}},
+        "SP800-53-R5": {"SC-7(8)": {}, "SC-7(9)": {}},
+        "PCI-DSS-4.0.1": {"1.5.1": {}}
+      }
     },
     {
       "id": "NS-008",
@@ -1056,16 +494,11 @@
       "title": "Protect web applications with a WAF",
       "text": "Put every internet-facing web application behind a web application firewall in blocking mode.",
       "measure": "% of internet-facing web applications behind a web application firewall in blocking mode",
-      "metrics": [
-        "network_waf_endpoints_cloudflare"
-      ],
-      "supports": [
-        {"requirement": ["CIS-8.1", "13.10"]},
-        {"requirement": ["SCF-2026.4", "NET-34"]},
-        {"requirement": ["SCF-2026.4", "NET-19"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.4.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.4.2"]}
-      ]
+      "supports": {
+        "CIS-8.1": {"13.10": {}},
+        "SCF": {"NET-34": {}, "NET-19": {}},
+        "PCI-DSS-4.0.1": {"6.4.1": {}, "6.4.2": {}}
+      }
     },
     {
       "id": "NS-009",
@@ -1074,17 +507,10 @@
       "title": "Withstand denial of service",
       "text": "Protect every internet-facing service against denial of service.",
       "measure": "% of internet-facing services with denial of service protection",
-      "metrics": [
-        "network_waf_endpoints_cloudflare"
-      ],
-      "supports": [
-        {"requirement": ["SP800-53-R5", "SC-5"]},
-        {"requirement": ["SP800-53-R5", "SC-5(2)"]},
-        {"requirement": ["SCF-2026.4", "NET-21"]},
-        {"requirement": ["SCF-2026.4", "CAP-04"]},
-        {"requirement": ["SP800-53-R5", "SC-5(3)"]},
-        {"requirement": ["SCF-2026.4", "AAT-38.3"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"SC-5": {}, "SC-5(2)": {}, "SC-5(3)": {}},
+        "SCF": {"NET-21": {}, "CAP-04": {}, "AAT-38.3": {}}
+      }
     },
     {
       "id": "NS-010",
@@ -1093,34 +519,14 @@
       "title": "Detect network intrusions",
       "text": "Monitor every network zone for intrusions and unusual traffic.",
       "measure": "% of network zones monitored for intrusions",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.16"]},
-        {"requirement": ["CSF-2.0", "DE.CM-01"]},
-        {"requirement": ["SP800-53-R5", "SI-4"]},
-        {"requirement": ["SP800-53-R5", "SI-4(4)"]},
-        {"requirement": ["CIS-8.1", "13.3"]},
-        {"requirement": ["CIS-8.1", "13.8"]},
-        {"requirement": ["SCF-2026.4", "NET-31"]},
-        {"requirement": ["SCF-2026.4", "MON-23"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.5.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.5.1"]},
-        {"requirement": ["CIS-8.1", "13.6"]},
-        {"requirement": ["SP800-53-R5", "SI-4(1)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(11)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(13)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(14)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(15)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(18)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(22)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(25)"]},
-        {"requirement": ["SCF-2026.4", "MON-20.1"]},
-        {"requirement": ["SCF-2026.4", "MON-22"]},
-        {"requirement": ["SCF-2026.4", "MON-25"]},
-        {"requirement": ["SCF-2026.4", "MON-26"]},
-        {"requirement": ["SCF-2026.4", "NET-32"]},
-        {"requirement": ["SCF-2026.4", "NET-38"]},
-        {"requirement": ["SCF-2026.4", "MON-21.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.16": {}},
+        "CSF-2.0": {"DE.CM-01": {}},
+        "SP800-53-R5": {"SI-4": {}, "SI-4(4)": {}, "SI-4(1)": {}, "SI-4(11)": {}, "SI-4(13)": {}, "SI-4(14)": {}, "SI-4(15)": {}, "SI-4(18)": {}, "SI-4(22)": {}, "SI-4(25)": {}},
+        "CIS-8.1": {"13.3": {}, "13.8": {}, "13.6": {}},
+        "SCF": {"NET-31": {}, "MON-23": {}, "MON-20.1": {}, "MON-22": {}, "MON-25": {}, "MON-26": {}, "NET-32": {}, "NET-38": {}, "MON-21.1": {}},
+        "PCI-DSS-4.0.1": {"11.5.1.1": {}, "11.5.1": {}}
+      }
     },
     {
       "id": "NS-011",
@@ -1129,30 +535,14 @@
       "title": "Inspect inbound content",
       "text": "Inspect all content arriving from outside the organisation for malicious or unsafe payloads.",
       "measure": "% of inbound content channels that are inspected",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.7"]},
-        {"requirement": ["SP800-53-R5", "SI-3"]},
-        {"requirement": ["SP800-53-R5", "SI-8"]},
-        {"requirement": ["CIS-8.1", "9.6"]},
-        {"requirement": ["CIS-8.1", "9.7"]},
-        {"requirement": ["SCF-2026.4", "END-14.5"]},
-        {"requirement": ["SCF-2026.4", "NET-03.11"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.4.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-09.3"]},
-        {"requirement": ["SP800-53-R5", "SC-44"]},
-        {"requirement": ["SP800-53-R5", "SC-35"]},
-        {"requirement": ["SP800-53-R5", "SI-8(2)"]},
-        {"requirement": ["SP800-53-R5", "SC-18"]},
-        {"requirement": ["SP800-53-R5", "SC-18(1)"]},
-        {"requirement": ["SP800-53-R5", "SC-18(3)"]},
-        {"requirement": ["SP800-53-R5", "SC-18(4)"]},
-        {"requirement": ["SCF-2026.4", "IRO-21"]},
-        {"requirement": ["SCF-2026.4", "NET-40.2"]},
-        {"requirement": ["SCF-2026.4", "NET-40.3"]},
-        {"requirement": ["SCF-2026.4", "NET-40.4"]},
-        {"requirement": ["SCF-2026.4", "NET-39.4"]},
-        {"requirement": ["SCF-2026.4", "NET-20.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.7": {}},
+        "SP800-53-R5": {"SI-3": {}, "SI-8": {}, "SC-44": {}, "SC-35": {}, "SI-8(2)": {}, "SC-18": {}, "SC-18(1)": {}, "SC-18(3)": {}, "SC-18(4)": {}},
+        "CIS-8.1": {"9.6": {}, "9.7": {}},
+        "SCF": {"END-14.5": {}, "NET-03.11": {}, "IRO-21": {}, "NET-40.2": {}, "NET-40.3": {}, "NET-40.4": {}, "NET-39.4": {}, "NET-20.1": {}},
+        "PCI-DSS-4.0.1": {"5.4.1": {}},
+        "ASD-E4EIT": {"IT.PRO-09.3": {}}
+      }
     },
     {
       "id": "NS-012",
@@ -1161,26 +551,14 @@
       "title": "Stop sensitive data leaving",
       "text": "Inspect outbound content for unauthorised transfer of sensitive data.",
       "measure": "% of outbound content channels that are inspected",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.12"]},
-        {"requirement": ["SP800-53-R5", "AC-4"]},
-        {"requirement": ["SP800-53-R5", "SC-7(10)"]},
-        {"requirement": ["CIS-8.1", "3.13"]},
-        {"requirement": ["SCF-2026.4", "DCH-40"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.2.6"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-09.1"]},
-        {"requirement": ["ISO27001:2022", "A.5.14"]},
-        {"requirement": ["SP800-53-R5", "AC-4(4)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(10)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.4.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.2.6.1"]},
-        {"requirement": ["SCF-2026.4", "MON-19"]},
-        {"requirement": ["SCF-2026.4", "MON-19.1"]},
-        {"requirement": ["SCF-2026.4", "NET-03.5"]},
-        {"requirement": ["SCF-2026.4", "NET-20"]},
-        {"requirement": ["SCF-2026.4", "NET-40"]},
-        {"requirement": ["SCF-2026.4", "MON-28"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.12": {}, "A.5.14": {}},
+        "SP800-53-R5": {"AC-4": {}, "SC-7(10)": {}, "AC-4(4)": {}, "SI-4(10)": {}},
+        "CIS-8.1": {"3.13": {}},
+        "SCF": {"DCH-40": {}, "MON-19": {}, "MON-19.1": {}, "NET-03.5": {}, "NET-20": {}, "NET-40": {}, "MON-28": {}},
+        "PCI-DSS-4.0.1": {"A3.2.6": {}, "3.4.2": {}, "A3.2.6.1": {}},
+        "ASD-E4EIT": {"IT.PRO-09.1": {}}
+      }
     },
     {
       "id": "NS-013",
@@ -1189,23 +567,11 @@
       "title": "Protect email domains from spoofing",
       "text": "Enforce sender authentication on every email domain.",
       "measure": "% of email domains that enforce DMARC",
-      "metrics": [
-        "email_authentication_dkim_cloudflare",
-        "email_authentication_dkim_dnsimple",
-        "email_authentication_dmarc_cloudflare",
-        "email_authentication_dmarc_dnsimple",
-        "email_authentication_dmarc_enforced_cloudflare",
-        "email_authentication_dmarc_enforced_dnsimple",
-        "email_authentication_spf_cloudflare",
-        "email_authentication_spf_dnsimple"
-      ],
-      "supports": [
-        {"requirement": ["CIS-8.1", "9.5"]},
-        {"requirement": ["SCF-2026.4", "NET-39"]},
-        {"requirement": ["SCF-2026.4", "NET-39.1"]},
-        {"requirement": ["SCF-2026.4", "NET-39.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.4.1"]}
-      ]
+      "supports": {
+        "CIS-8.1": {"9.5": {}},
+        "SCF": {"NET-39": {}, "NET-39.1": {}, "NET-39.2": {}},
+        "PCI-DSS-4.0.1": {"5.4.1": {}}
+      }
     },
     {
       "id": "EP-001",
@@ -1214,49 +580,15 @@
       "title": "Protect every asset against malware",
       "text": "Protect every asset in {scope} against malware.",
       "measure": "% of assets in {scope} with current, active protection",
-      "metrics": [
-        "asset_inventory_checkin_crowdstrike",
-        "asset_inventory_checkin_mde",
-        "asset_inventory_checkin_sentinelone",
-        "endpoint_antivirus_drata",
-        "endpoint_antivirus_signatures_mde",
-        "endpoint_edr_sensor_crowdstrike",
-        "endpoint_edr_sensor_mde",
-        "endpoint_edr_sensor_sentinelone",
-        "endpoint_prevention_exploit_crowdstrike",
-        "endpoint_prevention_malware_crowdstrike",
-        "endpoint_prevention_ransomware_crowdstrike"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.7"]},
-        {"requirement": ["CSF-2.0", "DE.CM-09"]},
-        {"requirement": ["SP800-53-R5", "SI-3"]},
-        {"requirement": ["SP800-53-R5", "SI-3(8)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(23)"]},
-        {"requirement": ["CIS-8.1", "10.1"]},
-        {"requirement": ["CIS-8.1", "10.2"]},
-        {"requirement": ["CIS-8.1", "10.4"]},
-        {"requirement": ["CIS-8.1", "10.6"]},
-        {"requirement": ["CIS-8.1", "10.7"]},
-        {"requirement": ["CIS-8.1", "13.2"]},
-        {"requirement": ["CIS-8.1", "13.7"]},
-        {"requirement": ["SCF-2026.4", "END-04"]},
-        {"requirement": ["SCF-2026.4", "END-04.1"]},
-        {"requirement": ["SCF-2026.4", "END-04.2"]},
-        {"requirement": ["SCF-2026.4", "END-03.1"]},
-        {"requirement": ["SCF-2026.4", "END-03.2"]},
-        {"requirement": ["SCF-2026.4", "END-09"]},
-        {"requirement": ["SCF-2026.4", "END-10"]},
-        {"requirement": ["SCF-2026.4", "END-12"]},
-        {"requirement": ["SCF-2026.4", "MON-24"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.3.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.3.5"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-04.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.7": {}},
+        "CSF-2.0": {"DE.CM-09": {}},
+        "SP800-53-R5": {"SI-3": {}, "SI-3(8)": {}, "SI-4(23)": {}},
+        "CIS-8.1": {"10.1": {}, "10.2": {}, "10.4": {}, "10.6": {}, "10.7": {}, "13.2": {}, "13.7": {}},
+        "SCF": {"END-04": {}, "END-04.1": {}, "END-04.2": {}, "END-03.1": {}, "END-03.2": {}, "END-09": {}, "END-10": {}, "END-12": {}, "MON-24": {}},
+        "PCI-DSS-4.0.1": {"5.2.1": {}, "5.2.2": {}, "5.3.1": {}, "5.3.2": {}, "5.3.3": {}, "5.3.5": {}},
+        "ASD-E4EIT": {"IT.DET-04.1": {}}
+      }
     },
     {
       "id": "DP-001",
@@ -1265,28 +597,14 @@
       "title": "Find where sensitive data is held",
       "text": "Scan every data store for sensitive data every {timeframe}.",
       "measure": "% of data stores scanned within {timeframe}",
-      "supports": [
-        {"requirement": ["CSF-2.0", "ID.AM-07"]},
-        {"requirement": ["SP800-53-R5", "CM-12"]},
-        {"requirement": ["SP800-53-R5", "CM-12(1)"]},
-        {"requirement": ["SP800-53-R5", "PM-5(1)"]},
-        {"requirement": ["CIS-8.1", "3.2"]},
-        {"requirement": ["SCF-2026.4", "DCH-03.1"]},
-        {"requirement": ["SCF-2026.4", "DCH-05.1"]},
-        {"requirement": ["SCF-2026.4", "DCH-29"]},
-        {"requirement": ["SCF-2026.4", "DCH-29.1"]},
-        {"requirement": ["SCF-2026.4", "PRI-30.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.2.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.2.5.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.2.5.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.10.7"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.3.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.3.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.3.1.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.5.5"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.IDE-01.2"]}
-      ]
+      "supports": {
+        "CSF-2.0": {"ID.AM-07": {}},
+        "SP800-53-R5": {"CM-12": {}, "CM-12(1)": {}, "PM-5(1)": {}},
+        "CIS-8.1": {"3.2": {}},
+        "SCF": {"DCH-03.1": {}, "DCH-05.1": {}, "DCH-29": {}, "DCH-29.1": {}, "PRI-30.2": {}},
+        "PCI-DSS-4.0.1": {"A3.2.5": {}, "A3.2.5.1": {}, "A3.2.5.2": {}, "12.10.7": {}, "3.3.1": {}, "3.3.1.1": {}, "3.3.1.2": {}, "3.3.1.3": {}, "6.5.5": {}},
+        "ASD-E4EIT": {"IT.IDE-01.2": {}}
+      }
     },
     {
       "id": "DP-002",
@@ -1295,37 +613,14 @@
       "title": "Encrypt stored data",
       "text": "Encrypt stored data on {scope}.",
       "measure": "% of data stores and devices in {scope} that are encrypted",
-      "metrics": [
-        "encryption_disk_crowdstrike",
-        "encryption_disk_drata",
-        "encryption_disk_duo",
-        "encryption_disk_intune",
-        "encryption_disk_jamf",
-        "encryption_disk_kandji_okta",
-        "encryption_disk_okta"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.24"]},
-        {"requirement": ["ISO27001:2022", "A.7.10"]},
-        {"requirement": ["ISO27001:2022", "A.8.1"]},
-        {"requirement": ["CSF-2.0", "PR.DS-01"]},
-        {"requirement": ["SP800-53-R5", "SC-28"]},
-        {"requirement": ["SP800-53-R5", "SC-28(1)"]},
-        {"requirement": ["SP800-53-R5", "AC-19(5)"]},
-        {"requirement": ["CIS-8.1", "3.6"], "with": {"scope": "workstations"}},
-        {"requirement": ["CIS-8.1", "3.9"], "with": {"scope": "removable media"}},
-        {"requirement": ["CIS-8.1", "3.11"], "with": {"scope": ["servers", "databases"]}},
-        {"requirement": ["SCF-2026.4", "CRY-07"]},
-        {"requirement": ["SCF-2026.4", "CRY-07.1"]},
-        {"requirement": ["SCF-2026.4", "CRY-08"], "with": {"scope": "databases"}},
-        {"requirement": ["SCF-2026.4", "DCH-12.1"]},
-        {"requirement": ["SCF-2026.4", "MDM-04"]},
-        {"requirement": ["SCF-2026.4", "BCD-24.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.5.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.5.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.5.1.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.3.2"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.24": {}, "A.7.10": {}, "A.8.1": {}},
+        "CSF-2.0": {"PR.DS-01": {}},
+        "SP800-53-R5": {"SC-28": {}, "SC-28(1)": {}, "AC-19(5)": {}},
+        "CIS-8.1": {"3.6": {"scope": "workstations"}, "3.9": {"scope": "removable media"}, "3.11": {"scope": ["servers", "databases"]}},
+        "SCF": {"CRY-07": {}, "CRY-07.1": {}, "CRY-08": {"scope": "databases"}, "DCH-12.1": {}, "MDM-04": {}, "BCD-24.3": {}},
+        "PCI-DSS-4.0.1": {"3.5.1": {}, "3.5.1.2": {}, "3.5.1.3": {}, "3.3.2": {}}
+      }
     },
     {
       "id": "DP-003",
@@ -1334,17 +629,13 @@
       "title": "Block public and unapproved sharing",
       "text": "Block public and unapproved sharing of data.",
       "measure": "% of data stores and shares that are not exposed",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.3"]},
-        {"requirement": ["SP800-53-R5", "AC-21"]},
-        {"requirement": ["SP800-53-R5", "AC-21(1)"]},
-        {"requirement": ["SP800-53-R5", "AC-22"]},
-        {"requirement": ["CIS-8.1", "3.3"]},
-        {"requirement": ["SCF-2026.4", "DCH-24"]},
-        {"requirement": ["SCF-2026.4", "DCH-08.1"]},
-        {"requirement": ["SCF-2026.4", "CLD-10"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.4.4"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.3": {}},
+        "SP800-53-R5": {"AC-21": {}, "AC-21(1)": {}, "AC-22": {}},
+        "CIS-8.1": {"3.3": {}},
+        "SCF": {"DCH-24": {}, "DCH-08.1": {}, "CLD-10": {}},
+        "PCI-DSS-4.0.1": {"1.4.4": {}}
+      }
     },
     {
       "id": "DP-004",
@@ -1353,17 +644,13 @@
       "title": "Delete data when its retention ends",
       "text": "Delete data automatically when its retention period ends.",
       "measure": "% of data stores with an enforced retention rule",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.10"]},
-        {"requirement": ["SP800-53-R5", "SI-12"]},
-        {"requirement": ["SP800-53-R5", "SI-12(3)"]},
-        {"requirement": ["CIS-8.1", "3.4"]},
-        {"requirement": ["SCF-2026.4", "DCH-27"]},
-        {"requirement": ["SCF-2026.4", "PRI-30"]},
-        {"requirement": ["SCF-2026.4", "PRI-30.1"]},
-        {"requirement": ["SCF-2026.4", "SEA-17.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "3.2.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.10": {}},
+        "SP800-53-R5": {"SI-12": {}, "SI-12(3)": {}},
+        "CIS-8.1": {"3.4": {}},
+        "SCF": {"DCH-27": {}, "PRI-30": {}, "PRI-30.1": {}, "SEA-17.1": {}},
+        "PCI-DSS-4.0.1": {"3.2.1": {}}
+      }
     },
     {
       "id": "LM-001",
@@ -1372,67 +659,15 @@
       "title": "Log security events",
       "text": "Record security events on every asset in {scope}.",
       "measure": "% of assets in {scope} that log the required events",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.15"]},
-        {"requirement": ["CSF-2.0", "PR.PS-04"]},
-        {"requirement": ["SP800-53-R5", "AU-2"]},
-        {"requirement": ["SP800-53-R5", "AU-3"]},
-        {"requirement": ["SP800-53-R5", "AU-12"]},
-        {"requirement": ["CIS-8.1", "8.2"]},
-        {"requirement": ["CIS-8.1", "8.5"]},
-        {"requirement": ["CIS-8.1", "8.8"]},
-        {"requirement": ["SCF-2026.4", "MON-09"]},
-        {"requirement": ["SCF-2026.4", "MON-14"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1.6"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1.7"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A1.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.2.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-05.3"]},
-        {"requirement": ["CIS-8.1", "3.14"]},
-        {"requirement": ["CIS-8.1", "8.6"]},
-        {"requirement": ["CIS-8.1", "8.7"]},
-        {"requirement": ["CIS-8.1", "13.6"]},
-        {"requirement": ["CSF-2.0", "DE.CM-03"]},
-        {"requirement": ["CSF-2.0", "DE.CM-06"]},
-        {"requirement": ["SP800-53-R5", "AC-2(4)"]},
-        {"requirement": ["SP800-53-R5", "AC-6(9)"]},
-        {"requirement": ["SP800-53-R5", "AU-3(1)"]},
-        {"requirement": ["SP800-53-R5", "AU-12(1)"]},
-        {"requirement": ["SP800-53-R5", "AU-12(2)"]},
-        {"requirement": ["SP800-53-R5", "AU-12(3)"]},
-        {"requirement": ["SP800-53-R5", "AU-14"]},
-        {"requirement": ["SP800-53-R5", "AU-14(1)"]},
-        {"requirement": ["SP800-53-R5", "MA-4(1)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.3.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A1.2.2"]},
-        {"requirement": ["SCF-2026.4", "AAT-36.8"]},
-        {"requirement": ["SCF-2026.4", "AAT-39.20"]},
-        {"requirement": ["SCF-2026.4", "AAT-40"]},
-        {"requirement": ["SCF-2026.4", "AAT-40.1"]},
-        {"requirement": ["SCF-2026.4", "AAT-18.4"]},
-        {"requirement": ["SCF-2026.4", "AAT-39.15"]},
-        {"requirement": ["SCF-2026.4", "CLD-07.1"]},
-        {"requirement": ["SCF-2026.4", "CPL-24.3"]},
-        {"requirement": ["SCF-2026.4", "EMB-08"]},
-        {"requirement": ["SCF-2026.4", "IAC-30.4"]},
-        {"requirement": ["SCF-2026.4", "IAC-49.1"]},
-        {"requirement": ["SCF-2026.4", "IAC-08.6"]},
-        {"requirement": ["SCF-2026.4", "MNT-12.5"]},
-        {"requirement": ["SCF-2026.4", "MON-09.1"]},
-        {"requirement": ["SCF-2026.4", "MON-14.1"]},
-        {"requirement": ["SCF-2026.4", "MON-18.1"]},
-        {"requirement": ["SCF-2026.4", "MON-22.1"]},
-        {"requirement": ["SCF-2026.4", "MON-32"]},
-        {"requirement": ["SCF-2026.4", "MON-34"]},
-        {"requirement": ["SCF-2026.4", "PES-09.1"]},
-        {"requirement": ["SCF-2026.4", "TDA-11.6"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.15": {}},
+        "CSF-2.0": {"PR.PS-04": {}, "DE.CM-03": {}, "DE.CM-06": {}},
+        "SP800-53-R5": {"AU-2": {}, "AU-3": {}, "AU-12": {}, "AC-2(4)": {}, "AC-6(9)": {}, "AU-3(1)": {}, "AU-12(1)": {}, "AU-12(2)": {}, "AU-12(3)": {}, "AU-14": {}, "AU-14(1)": {}, "MA-4(1)": {}},
+        "CIS-8.1": {"8.2": {}, "8.5": {}, "8.8": {}, "3.14": {}, "8.6": {}, "8.7": {}, "13.6": {}},
+        "SCF": {"MON-09": {}, "MON-14": {}, "AAT-36.8": {}, "AAT-39.20": {}, "AAT-40": {}, "AAT-40.1": {}, "AAT-18.4": {}, "AAT-39.15": {}, "CLD-07.1": {}, "CPL-24.3": {}, "EMB-08": {}, "IAC-30.4": {}, "IAC-49.1": {}, "IAC-08.6": {}, "MNT-12.5": {}, "MON-09.1": {}, "MON-14.1": {}, "MON-18.1": {}, "MON-22.1": {}, "MON-32": {}, "MON-34": {}, "PES-09.1": {}, "TDA-11.6": {}},
+        "PCI-DSS-4.0.1": {"10.2.1.1": {}, "10.2.1.2": {}, "10.2.1.3": {}, "10.2.1.4": {}, "10.2.1.5": {}, "10.2.1.6": {}, "10.2.1.7": {}, "10.2.2": {}, "A1.2.1": {}, "10.2.1": {}, "5.3.4": {}, "A1.2.2": {}},
+        "ASD-E4EIT": {"IT.PRO-05.3": {}}
+      }
     },
     {
       "id": "LM-002",
@@ -1441,22 +676,14 @@
       "title": "Synchronise clocks",
       "text": "Synchronise the clock of every asset in {scope} to an approved time source.",
       "measure": "% of assets in {scope} synchronised to an approved time source",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.17"]},
-        {"requirement": ["SP800-53-R5", "AU-8"]},
-        {"requirement": ["CIS-8.1", "8.4"]},
-        {"requirement": ["SCF-2026.4", "MON-11"]},
-        {"requirement": ["SCF-2026.4", "MON-11.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-02.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.6.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.6.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.6.3"]},
-        {"requirement": ["SP800-53-R5", "SC-45"]},
-        {"requirement": ["SP800-53-R5", "SC-45(1)"]},
-        {"requirement": ["SP800-53-R5", "SC-45(2)"]},
-        {"requirement": ["SP800-53-R5", "AU-12(1)"]},
-        {"requirement": ["SCF-2026.4", "SEA-30"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.17": {}},
+        "SP800-53-R5": {"AU-8": {}, "SC-45": {}, "SC-45(1)": {}, "SC-45(2)": {}, "AU-12(1)": {}},
+        "CIS-8.1": {"8.4": {}},
+        "SCF": {"MON-11": {}, "MON-11.1": {}, "SEA-30": {}},
+        "ASD-E4EIT": {"IT.DET-02.1": {}},
+        "PCI-DSS-4.0.1": {"10.6.1": {}, "10.6.2": {}, "10.6.3": {}}
+      }
     },
     {
       "id": "LM-003",
@@ -1465,30 +692,14 @@
       "title": "Collect logs centrally",
       "text": "Send the logs of every asset in {scope} to a central log store.",
       "measure": "% of assets in {scope} sending logs to the central store",
-      "supports": [
-        {"requirement": ["SP800-53-R5", "AU-6(3)"]},
-        {"requirement": ["SP800-53-R5", "AU-6(4)"]},
-        {"requirement": ["CIS-8.1", "8.9"]},
-        {"requirement": ["SCF-2026.4", "MON-05"]},
-        {"requirement": ["SCF-2026.4", "MON-05.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-01.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.3.3"]},
-        {"requirement": ["CIS-8.1", "8.12"]},
-        {"requirement": ["CSF-2.0", "DE.AE-06"]},
-        {"requirement": ["CSF-2.0", "DE.CM-06"]},
-        {"requirement": ["CSF-2.0", "RS.AN-07"]},
-        {"requirement": ["SP800-53-R5", "AU-6(1)"]},
-        {"requirement": ["SP800-53-R5", "AU-6(5)"]},
-        {"requirement": ["SP800-53-R5", "AU-7"]},
-        {"requirement": ["SP800-53-R5", "AU-7(1)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(16)"]},
-        {"requirement": ["SP800-53-R5", "AU-4(1)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A1.2.2"]},
-        {"requirement": ["SCF-2026.4", "MON-02"]},
-        {"requirement": ["SCF-2026.4", "MON-04.1"]},
-        {"requirement": ["SCF-2026.4", "MON-08"]},
-        {"requirement": ["SCF-2026.4", "MON-08.1"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"AU-6(3)": {}, "AU-6(4)": {}, "AU-6(1)": {}, "AU-6(5)": {}, "AU-7": {}, "AU-7(1)": {}, "SI-4(16)": {}, "AU-4(1)": {}},
+        "CIS-8.1": {"8.9": {}, "8.12": {}},
+        "SCF": {"MON-05": {}, "MON-05.1": {}, "MON-02": {}, "MON-04.1": {}, "MON-08": {}, "MON-08.1": {}},
+        "ASD-E4EIT": {"IT.DET-01.2": {}},
+        "PCI-DSS-4.0.1": {"10.3.3": {}, "A1.2.2": {}},
+        "CSF-2.0": {"DE.AE-06": {}, "DE.CM-06": {}, "RS.AN-07": {}}
+      }
     },
     {
       "id": "LM-004",
@@ -1497,22 +708,11 @@
       "title": "Notice when logging stops",
       "text": "Raise an alert when a log source has sent nothing for {timeframe}.",
       "measure": "% of log sources heard from within {timeframe}",
-      "metrics": [
-        "logging_audit_current_entra",
-        "logging_audit_current_miro",
-        "logging_signin_current_entra"
-      ],
-      "supports": [
-        {"requirement": ["SP800-53-R5", "AU-5"]},
-        {"requirement": ["SCF-2026.4", "MON-33"]},
-        {"requirement": ["SCF-2026.4", "MON-33.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.7.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.7.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.3.1.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.3.1"]},
-        {"requirement": ["SP800-53-R5", "AU-5(2)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.7.3"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"AU-5": {}, "AU-5(2)": {}},
+        "SCF": {"MON-33": {}, "MON-33.1": {}},
+        "PCI-DSS-4.0.1": {"10.7.1": {}, "10.7.2": {}, "A3.3.1.2": {}, "A3.3.1": {}, "10.7.3": {}}
+      }
     },
     {
       "id": "LM-005",
@@ -1521,32 +721,14 @@
       "title": "Protect the logs",
       "text": "Store logs so that they cannot be changed or deleted without authority.",
       "measure": "% of log stores protected from unauthorised change and deletion",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.15"]},
-        {"requirement": ["SP800-53-R5", "AU-9"]},
-        {"requirement": ["SCF-2026.4", "MON-12"]},
-        {"requirement": ["SCF-2026.4", "MON-12.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-01.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-01.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.3.4"]},
-        {"requirement": ["CSF-2.0", "RS.AN-07"]},
-        {"requirement": ["ISO27001:2022", "A.5.28"]},
-        {"requirement": ["ISO27001:2022", "A.5.33"]},
-        {"requirement": ["SP800-53-R5", "AU-4(1)"]},
-        {"requirement": ["SP800-53-R5", "AU-9(1)"]},
-        {"requirement": ["SP800-53-R5", "AU-9(2)"]},
-        {"requirement": ["SP800-53-R5", "AU-9(3)"]},
-        {"requirement": ["SP800-53-R5", "AU-9(4)"]},
-        {"requirement": ["SP800-53-R5", "AU-9(6)"]},
-        {"requirement": ["SP800-53-R5", "AU-9(7)"]},
-        {"requirement": ["SCF-2026.4", "CPL-30"]},
-        {"requirement": ["SCF-2026.4", "MON-12.1"]},
-        {"requirement": ["SCF-2026.4", "MON-12.3"]},
-        {"requirement": ["SCF-2026.4", "MON-12.4"]},
-        {"requirement": ["SCF-2026.4", "MON-12.5"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.15": {}, "A.5.28": {}, "A.5.33": {}},
+        "SP800-53-R5": {"AU-9": {}, "AU-4(1)": {}, "AU-9(1)": {}, "AU-9(2)": {}, "AU-9(3)": {}, "AU-9(4)": {}, "AU-9(6)": {}, "AU-9(7)": {}},
+        "SCF": {"MON-12": {}, "MON-12.2": {}, "CPL-30": {}, "MON-12.1": {}, "MON-12.3": {}, "MON-12.4": {}, "MON-12.5": {}},
+        "ASD-E4EIT": {"IT.DET-01.1": {}, "IT.DET-01.3": {}},
+        "PCI-DSS-4.0.1": {"10.3.1": {}, "10.3.2": {}, "10.3.4": {}},
+        "CSF-2.0": {"RS.AN-07": {}}
+      }
     },
     {
       "id": "LM-006",
@@ -1555,18 +737,12 @@
       "title": "Keep logs long enough",
       "text": "Retain logs for at least {timeframe}.",
       "measure": "% of log sources retained for at least {timeframe}",
-      "supports": [
-        {"requirement": ["SP800-53-R5", "AU-11"]},
-        {"requirement": ["CIS-8.1", "8.10"], "with": {"timeframe": "90d"}},
-        {"requirement": ["CIS-8.1", "8.3"]},
-        {"requirement": ["SCF-2026.4", "MON-10"]},
-        {"requirement": ["SCF-2026.4", "MON-13"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.5.1"], "with": {"timeframe": "12m"}},
-        {"requirement": ["SP800-53-R5", "AU-4"]},
-        {"requirement": ["SP800-53-R5", "AU-5(1)"]},
-        {"requirement": ["SP800-53-R5", "AU-11(1)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "5.3.4"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"AU-11": {}, "AU-4": {}, "AU-5(1)": {}, "AU-11(1)": {}},
+        "CIS-8.1": {"8.10": {"timeframe": "90d"}, "8.3": {}},
+        "SCF": {"MON-10": {}, "MON-13": {}},
+        "PCI-DSS-4.0.1": {"10.5.1": {"timeframe": "12m"}, "5.3.4": {}}
+      }
     },
     {
       "id": "LM-007",
@@ -1575,36 +751,15 @@
       "title": "Triage alerts in time",
       "text": "Triage {severity} alerts within {timeframe}.",
       "measure": "% of {severity} alerts triaged within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.16"]},
-        {"requirement": ["CSF-2.0", "DE.AE-02"]},
-        {"requirement": ["SP800-53-R5", "AU-6"]},
-        {"requirement": ["CIS-8.1", "8.11"], "with": {"timeframe": "7d"}},
-        {"requirement": ["SCF-2026.4", "MON-03"]},
-        {"requirement": ["SCF-2026.4", "MON-05.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-03.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.4.1.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.4.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.10.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "10.4.1"], "with": {"timeframe": "1d"}},
-        {"requirement": ["PCI-DSS-4.0.1", "10.4.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-03.2"]},
-        {"requirement": ["CSF-2.0", "DE.AE-04"]},
-        {"requirement": ["CSF-2.0", "DE.AE-06"]},
-        {"requirement": ["CSF-2.0", "DE.AE-08"]},
-        {"requirement": ["CSF-2.0", "RS.MA-02"]},
-        {"requirement": ["CSF-2.0", "RS.MA-03"]},
-        {"requirement": ["CSF-2.0", "RS.MA-04"]},
-        {"requirement": ["ISO27001:2022", "A.5.25"]},
-        {"requirement": ["SP800-53-R5", "SI-4(2)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(5)"]},
-        {"requirement": ["SP800-53-R5", "IR-4(1)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(12)"]},
-        {"requirement": ["SCF-2026.4", "MON-05.4"]},
-        {"requirement": ["SCF-2026.4", "MON-05.5"]},
-        {"requirement": ["SCF-2026.4", "OPS-07"]},
-        {"requirement": ["SCF-2026.4", "OPS-08"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.16": {}, "A.5.25": {}},
+        "CSF-2.0": {"DE.AE-02": {}, "DE.AE-04": {}, "DE.AE-06": {}, "DE.AE-08": {}, "RS.MA-02": {}, "RS.MA-03": {}, "RS.MA-04": {}},
+        "SP800-53-R5": {"AU-6": {}, "SI-4(2)": {}, "SI-4(5)": {}, "IR-4(1)": {}, "SI-4(12)": {}},
+        "CIS-8.1": {"8.11": {"timeframe": "7d"}},
+        "SCF": {"MON-03": {}, "MON-05.2": {}, "MON-05.4": {}, "MON-05.5": {}, "OPS-07": {}, "OPS-08": {}},
+        "ASD-E4EIT": {"IT.DET-03.1": {}, "IT.DET-03.2": {}},
+        "PCI-DSS-4.0.1": {"10.4.1.1": {}, "10.4.3": {}, "12.10.5": {}, "10.4.1": {"timeframe": "1d"}, "10.4.2": {}}
+      }
     },
     {
       "id": "LM-008",
@@ -1613,45 +768,14 @@
       "title": "Detect what matters",
       "text": "Keep a tested detection rule for every priority attack scenario, and review coverage every {timeframe}.",
       "measure": "% of priority attack scenarios with a tested detection rule",
-      "supports": [
-        {"requirement": ["CSF-2.0", "DE.CM-09"]},
-        {"requirement": ["CSF-2.0", "DE.AE-03"]},
-        {"requirement": ["SP800-53-R5", "SI-4"]},
-        {"requirement": ["CIS-8.1", "13.1"]},
-        {"requirement": ["SCF-2026.4", "MON-04"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-02.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-04.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.DET-05.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.5.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.6.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.5.1"]},
-        {"requirement": ["CIS-8.1", "13.11"]},
-        {"requirement": ["CIS-8.1", "18.4"]},
-        {"requirement": ["CSF-2.0", "DE.CM-03"]},
-        {"requirement": ["CSF-2.0", "DE.CM-06"]},
-        {"requirement": ["SP800-53-R5", "AC-2(12)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(12)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(19)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(20)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(21)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(24)"]},
-        {"requirement": ["SP800-53-R5", "SI-4(9)"]},
-        {"requirement": ["SP800-53-R5", "IR-4(13)"]},
-        {"requirement": ["SCF-2026.4", "AAT-39.18"]},
-        {"requirement": ["SCF-2026.4", "MON-03.1"]},
-        {"requirement": ["SCF-2026.4", "MON-07"]},
-        {"requirement": ["SCF-2026.4", "MON-14.2"]},
-        {"requirement": ["SCF-2026.4", "MON-16"]},
-        {"requirement": ["SCF-2026.4", "MON-16.1"]},
-        {"requirement": ["SCF-2026.4", "MON-17"]},
-        {"requirement": ["SCF-2026.4", "MON-17.3"]},
-        {"requirement": ["SCF-2026.4", "MON-17.4"]},
-        {"requirement": ["SCF-2026.4", "MON-18"]},
-        {"requirement": ["SCF-2026.4", "SEA-20"]},
-        {"requirement": ["SCF-2026.4", "THR-09"]},
-        {"requirement": ["SCF-2026.4", "IRO-05"]},
-        {"requirement": ["SCF-2026.4", "END-11.2"]}
-      ]
+      "supports": {
+        "CSF-2.0": {"DE.CM-09": {}, "DE.AE-03": {}, "DE.CM-03": {}, "DE.CM-06": {}},
+        "SP800-53-R5": {"SI-4": {}, "AC-2(12)": {}, "SI-4(12)": {}, "SI-4(19)": {}, "SI-4(20)": {}, "SI-4(21)": {}, "SI-4(24)": {}, "SI-4(9)": {}, "IR-4(13)": {}},
+        "CIS-8.1": {"13.1": {}, "13.11": {}, "18.4": {}},
+        "SCF": {"MON-04": {}, "AAT-39.18": {}, "MON-03.1": {}, "MON-07": {}, "MON-14.2": {}, "MON-16": {}, "MON-16.1": {}, "MON-17": {}, "MON-17.3": {}, "MON-17.4": {}, "MON-18": {}, "SEA-20": {}, "THR-09": {}, "IRO-05": {}, "END-11.2": {}},
+        "ASD-E4EIT": {"IT.DET-02.2": {}, "IT.DET-04.1": {}, "IT.DET-05.1": {}},
+        "PCI-DSS-4.0.1": {"11.5.2": {}, "11.6.1": {}, "A3.5.1": {}}
+      }
     },
     {
       "id": "RR-001",
@@ -1660,22 +784,14 @@
       "title": "Back up every system",
       "text": "Back up every asset in {scope} at least every {timeframe}.",
       "measure": "% of assets in {scope} backed up successfully within {timeframe}",
-      "metrics": [
-        "backup_jobs_healthy_healthchecks"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.13"]},
-        {"requirement": ["CSF-2.0", "PR.DS-11"]},
-        {"requirement": ["SP800-53-R5", "CP-9"]},
-        {"requirement": ["CIS-8.1", "11.2"], "with": {"timeframe": "1w"}},
-        {"requirement": ["SCF-2026.4", "BCD-24"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-10.1"]},
-        {"requirement": ["SCF-2026.4", "BCD-24.1"]},
-        {"requirement": ["SCF-2026.4", "BCD-25"]},
-        {"requirement": ["SCF-2026.4", "BCD-27"]},
-        {"requirement": ["SCF-2026.4", "BCD-29"]},
-        {"requirement": ["SCF-2026.4", "BCD-26"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.13": {}},
+        "CSF-2.0": {"PR.DS-11": {}},
+        "SP800-53-R5": {"CP-9": {}},
+        "CIS-8.1": {"11.2": {"timeframe": "1w"}},
+        "SCF": {"BCD-24": {}, "BCD-24.1": {}, "BCD-25": {}, "BCD-27": {}, "BCD-29": {}, "BCD-26": {}},
+        "ASD-E4EIT": {"IT.PRO-10.1": {}}
+      }
     },
     {
       "id": "RR-002",
@@ -1684,29 +800,14 @@
       "title": "Isolate and protect backups",
       "text": "Keep a copy of every backup that cannot be changed or reached from production.",
       "measure": "% of backups that are immutable or isolated",
-      "supports": [
-        {"requirement": ["SP800-53-R5", "CP-9(8)"]},
-        {"requirement": ["CIS-8.1", "11.3"]},
-        {"requirement": ["CIS-8.1", "11.4"]},
-        {"requirement": ["SCF-2026.4", "BCD-23"]},
-        {"requirement": ["SCF-2026.4", "BCD-30"]},
-        {"requirement": ["SCF-2026.4", "BCD-33"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-10.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-10.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "9.4.1.1"]},
-        {"requirement": ["ISO27001:2022", "A.5.33"]},
-        {"requirement": ["SP800-53-R5", "CP-6"]},
-        {"requirement": ["SP800-53-R5", "CP-6(1)"]},
-        {"requirement": ["SP800-53-R5", "CP-9(3)"]},
-        {"requirement": ["SP800-53-R5", "CP-9(5)"]},
-        {"requirement": ["SP800-53-R5", "CP-10(6)"]},
-        {"requirement": ["SCF-2026.4", "BCD-12"]},
-        {"requirement": ["SCF-2026.4", "BCD-12.1"]},
-        {"requirement": ["SCF-2026.4", "BCD-19"]},
-        {"requirement": ["SCF-2026.4", "BCD-31"]},
-        {"requirement": ["SCF-2026.4", "BCD-33.1"]},
-        {"requirement": ["SCF-2026.4", "BCD-24.2"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"CP-9(8)": {}, "CP-6": {}, "CP-6(1)": {}, "CP-9(3)": {}, "CP-9(5)": {}, "CP-10(6)": {}},
+        "CIS-8.1": {"11.3": {}, "11.4": {}},
+        "SCF": {"BCD-23": {}, "BCD-30": {}, "BCD-33": {}, "BCD-12": {}, "BCD-12.1": {}, "BCD-19": {}, "BCD-31": {}, "BCD-33.1": {}, "BCD-24.2": {}},
+        "ASD-E4EIT": {"IT.PRO-10.1": {}, "IT.PRO-10.2": {}},
+        "PCI-DSS-4.0.1": {"9.4.1.1": {}},
+        "ISO27001:2022": {"A.5.33": {}}
+      }
     },
     {
       "id": "RR-003",
@@ -1715,21 +816,14 @@
       "title": "Test restores",
       "text": "Restore every critical system from backup at least every {timeframe}.",
       "measure": "% of critical systems restore-tested within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.13"]},
-        {"requirement": ["CSF-2.0", "PR.DS-11"]},
-        {"requirement": ["CSF-2.0", "RC.RP-03"]},
-        {"requirement": ["SP800-53-R5", "CP-9(1)"]},
-        {"requirement": ["CIS-8.1", "11.5"], "with": {"timeframe": "3m"}},
-        {"requirement": ["SCF-2026.4", "BCD-32"]},
-        {"requirement": ["SCF-2026.4", "BCD-32.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-10.3"]},
-        {"requirement": ["CSF-2.0", "RC.RP-05"]},
-        {"requirement": ["ISO27001:2022", "A.5.30"]},
-        {"requirement": ["SP800-53-R5", "CP-9(2)"]},
-        {"requirement": ["SP800-53-R5", "CP-4(4)"]},
-        {"requirement": ["SCF-2026.4", "BCD-31.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.13": {}, "A.5.30": {}},
+        "CSF-2.0": {"PR.DS-11": {}, "RC.RP-03": {}, "RC.RP-05": {}},
+        "SP800-53-R5": {"CP-9(1)": {}, "CP-9(2)": {}, "CP-4(4)": {}},
+        "CIS-8.1": {"11.5": {"timeframe": "3m"}},
+        "SCF": {"BCD-32": {}, "BCD-32.1": {}, "BCD-31.1": {}},
+        "ASD-E4EIT": {"IT.PRO-10.3": {}}
+      }
     },
     {
       "id": "RR-004",
@@ -1738,20 +832,13 @@
       "title": "Restore within objectives",
       "text": "Recover every critical system within its recovery time and recovery point objectives.",
       "measure": "% of restore tests that met the recovery time and recovery point objectives",
-      "supports": [
-        {"requirement": ["SP800-53-R5", "CP-10"]},
-        {"requirement": ["SCF-2026.4", "BCD-18.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-10.3"]},
-        {"requirement": ["CSF-2.0", "RC.RP-01"]},
-        {"requirement": ["ISO27001:2022", "A.5.30"]},
-        {"requirement": ["SP800-53-R5", "CP-6(2)"]},
-        {"requirement": ["SP800-53-R5", "CP-10(4)"]},
-        {"requirement": ["SCF-2026.4", "BCD-04.1"]},
-        {"requirement": ["SCF-2026.4", "BCD-08"]},
-        {"requirement": ["SCF-2026.4", "BCD-08.2"]},
-        {"requirement": ["SCF-2026.4", "BCD-18"]},
-        {"requirement": ["SCF-2026.4", "BCD-18.2"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"CP-10": {}, "CP-6(2)": {}, "CP-10(4)": {}},
+        "SCF": {"BCD-18.1": {}, "BCD-04.1": {}, "BCD-08": {}, "BCD-08.2": {}, "BCD-18": {}, "BCD-18.2": {}},
+        "ASD-E4EIT": {"IT.PRO-10.3": {}},
+        "CSF-2.0": {"RC.RP-01": {}},
+        "ISO27001:2022": {"A.5.30": {}}
+      }
     },
     {
       "id": "RR-005",
@@ -1760,26 +847,12 @@
       "title": "Build in redundancy",
       "text": "Give every critical system a failover, and test it every {timeframe}.",
       "measure": "% of critical systems with a failover tested within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.14"]},
-        {"requirement": ["CSF-2.0", "PR.IR-03"]},
-        {"requirement": ["SP800-53-R5", "CP-7"]},
-        {"requirement": ["SP800-53-R5", "SC-36"]},
-        {"requirement": ["SCF-2026.4", "BCD-21"]},
-        {"requirement": ["SCF-2026.4", "BCD-22"]},
-        {"requirement": ["ISO27001:2022", "A.5.30"]},
-        {"requirement": ["SP800-53-R5", "CP-8"]},
-        {"requirement": ["SP800-53-R5", "CP-8(2)"]},
-        {"requirement": ["SP800-53-R5", "CP-8(5)"]},
-        {"requirement": ["SP800-53-R5", "CP-9(6)"]},
-        {"requirement": ["SP800-53-R5", "SI-13(5)"]},
-        {"requirement": ["SP800-53-R5", "SC-22"]},
-        {"requirement": ["SCF-2026.4", "BCD-08.1"]},
-        {"requirement": ["SCF-2026.4", "BCD-13"]},
-        {"requirement": ["SCF-2026.4", "BCD-13.1"]},
-        {"requirement": ["SCF-2026.4", "SEA-25"]},
-        {"requirement": ["SCF-2026.4", "NET-13.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.14": {}, "A.5.30": {}},
+        "CSF-2.0": {"PR.IR-03": {}},
+        "SP800-53-R5": {"CP-7": {}, "SC-36": {}, "CP-8": {}, "CP-8(2)": {}, "CP-8(5)": {}, "CP-9(6)": {}, "SI-13(5)": {}, "SC-22": {}},
+        "SCF": {"BCD-21": {}, "BCD-22": {}, "BCD-08.1": {}, "BCD-13": {}, "BCD-13.1": {}, "SEA-25": {}, "NET-13.1": {}}
+      }
     },
     {
       "id": "TPR-001",
@@ -1788,30 +861,15 @@
       "title": "Keep supplier assurance current",
       "text": "Confirm every {timeframe} that each supplier still meets its security commitments, and act when it does not.",
       "measure": "% of suppliers with assurance obtained within {timeframe}",
-      "metrics": [
-        "vendor_assessment_freshness_upguard",
-        "vendor_assessment_freshness_whistic",
-        "vendor_assessment_security_review_drata",
-        "vendor_questionnaire_aging_upguard",
-        "vendor_questionnaire_critical_risks_upguard",
-        "vendor_questionnaire_remediation_upguard",
-        "vendor_risk_residual_high_whistic"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.22"]},
-        {"requirement": ["CSF-2.0", "GV.SC-04"]},
-        {"requirement": ["CSF-2.0", "GV.SC-07"]},
-        {"requirement": ["SP800-53-R5", "SR-6"]},
-        {"requirement": ["SP800-53-R5", "SA-9"]},
-        {"requirement": ["CIS-8.1", "15.1"]},
-        {"requirement": ["CIS-8.1", "15.6"]},
-        {"requirement": ["SCF-2026.4", "TPM-08"]},
-        {"requirement": ["SCF-2026.4", "TPM-15"]},
-        {"requirement": ["SCF-2026.4", "TPM-18"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.8.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.8.4"], "with": {"timeframe": "12m"}},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.GOV-11.2"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.22": {}},
+        "CSF-2.0": {"GV.SC-04": {}, "GV.SC-07": {}},
+        "SP800-53-R5": {"SR-6": {}, "SA-9": {}},
+        "CIS-8.1": {"15.1": {}, "15.6": {}},
+        "SCF": {"TPM-08": {}, "TPM-15": {}, "TPM-18": {}},
+        "PCI-DSS-4.0.1": {"12.8.1": {}, "12.8.4": {"timeframe": "12m"}},
+        "ASD-E4EIT": {"IT.GOV-11.2": {}}
+      }
     },
     {
       "id": "TPR-002",
@@ -1820,21 +878,14 @@
       "title": "Monitor suppliers' security posture",
       "text": "Monitor the external security posture of every supplier.",
       "measure": "% of suppliers under continuous monitoring",
-      "metrics": [
-        "vendor_monitoring_enabled_upguard",
-        "vendor_rating_grade_securityscorecard",
-        "vendor_risk_critical_upguard",
-        "vendor_risk_dual_source_critical_upguard"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.22"]},
-        {"requirement": ["CSF-2.0", "GV.SC-07"]},
-        {"requirement": ["SP800-53-R5", "SR-6"]},
-        {"requirement": ["SP800-53-R5", "SA-9"]},
-        {"requirement": ["CIS-8.1", "15.6"]},
-        {"requirement": ["SCF-2026.4", "TPM-15"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.GOV-11.2"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.22": {}},
+        "CSF-2.0": {"GV.SC-07": {}},
+        "SP800-53-R5": {"SR-6": {}, "SA-9": {}},
+        "CIS-8.1": {"15.6": {}},
+        "SCF": {"TPM-15": {}},
+        "ASD-E4EIT": {"IT.GOV-11.2": {}}
+      }
     },
     {
       "id": "TPR-003",
@@ -1843,38 +894,15 @@
       "title": "Verify software before use",
       "text": "Check the integrity and origin of software, components and updates before they are used.",
       "measure": "% of software sources with integrity checks",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.21"]},
-        {"requirement": ["CSF-2.0", "ID.RA-09"]},
-        {"requirement": ["SP800-53-R5", "SI-7"]},
-        {"requirement": ["SP800-53-R5", "SR-4(3)"]},
-        {"requirement": ["SP800-53-R5", "SR-11"]},
-        {"requirement": ["SP800-53-R5", "CM-14"]},
-        {"requirement": ["CIS-8.1", "16.5"]},
-        {"requirement": ["SCF-2026.4", "TDA-20.3"]},
-        {"requirement": ["SCF-2026.4", "TDA-06.5"]},
-        {"requirement": ["SCF-2026.4", "CHG-13"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-16.1"]},
-        {"requirement": ["SP800-53-R5", "SA-10(1)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(1)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(6)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(9)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(10)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(12)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(15)"]},
-        {"requirement": ["SP800-53-R5", "SI-14(1)"]},
-        {"requirement": ["SP800-53-R5", "SR-4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.4.3"]},
-        {"requirement": ["SCF-2026.4", "CFG-17"]},
-        {"requirement": ["SCF-2026.4", "CFG-17.1"]},
-        {"requirement": ["SCF-2026.4", "CFG-17.2"]},
-        {"requirement": ["SCF-2026.4", "CFG-19"]},
-        {"requirement": ["SCF-2026.4", "CRY-14"]},
-        {"requirement": ["SCF-2026.4", "SEA-23.1"]},
-        {"requirement": ["SCF-2026.4", "TDA-06.4"]},
-        {"requirement": ["SCF-2026.4", "VPM-08.2"]},
-        {"requirement": ["SCF-2026.4", "AAT-36.7"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.21": {}},
+        "CSF-2.0": {"ID.RA-09": {}},
+        "SP800-53-R5": {"SI-7": {}, "SR-4(3)": {}, "SR-11": {}, "CM-14": {}, "SA-10(1)": {}, "SI-7(1)": {}, "SI-7(6)": {}, "SI-7(9)": {}, "SI-7(10)": {}, "SI-7(12)": {}, "SI-7(15)": {}, "SI-14(1)": {}, "SR-4": {}},
+        "CIS-8.1": {"16.5": {}},
+        "SCF": {"TDA-20.3": {}, "TDA-06.5": {}, "CHG-13": {}, "CFG-17": {}, "CFG-17.1": {}, "CFG-17.2": {}, "CFG-19": {}, "CRY-14": {}, "SEA-23.1": {}, "TDA-06.4": {}, "VPM-08.2": {}, "AAT-36.7": {}},
+        "ASD-E4EIT": {"IT.PRO-16.1": {}},
+        "PCI-DSS-4.0.1": {"6.4.3": {}}
+      }
     },
     {
       "id": "CFG-001",
@@ -1883,26 +911,15 @@
       "title": "Define configuration baselines",
       "text": "Keep an approved secure configuration baseline for every type of technology in use.",
       "measure": "% of technology types with an approved baseline",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.9"]},
-        {"requirement": ["CSF-2.0", "PR.PS-01"]},
-        {"requirement": ["SP800-53-R5", "CM-2"]},
-        {"requirement": ["SP800-53-R5", "CM-6"]},
-        {"requirement": ["SP800-53-R5", "CM-7"]},
-        {"requirement": ["CIS-8.1", "4.1"]},
-        {"requirement": ["CIS-8.1", "4.2"]},
-        {"requirement": ["CIS-8.1", "16.7"]},
-        {"requirement": ["SCF-2026.4", "CFG-02"]},
-        {"requirement": ["SCF-2026.4", "CFG-04"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.2.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-04.1"]},
-        {"requirement": ["SP800-53-R5", "CM-2(3)"]},
-        {"requirement": ["SP800-53-R5", "CM-8(6)"]},
-        {"requirement": ["SCF-2026.4", "CFG-03.1"]},
-        {"requirement": ["SCF-2026.4", "CFG-03.2"]},
-        {"requirement": ["SCF-2026.4", "CFG-09"]},
-        {"requirement": ["SCF-2026.4", "TDA-03.2"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.9": {}},
+        "CSF-2.0": {"PR.PS-01": {}},
+        "SP800-53-R5": {"CM-2": {}, "CM-6": {}, "CM-7": {}, "CM-2(3)": {}, "CM-8(6)": {}},
+        "CIS-8.1": {"4.1": {}, "4.2": {}, "16.7": {}},
+        "SCF": {"CFG-02": {}, "CFG-04": {}, "CFG-03.1": {}, "CFG-03.2": {}, "CFG-09": {}, "TDA-03.2": {}},
+        "PCI-DSS-4.0.1": {"2.2.1": {}},
+        "ASD-E4EIT": {"IT.PRO-04.1": {}}
+      }
     },
     {
       "id": "CFG-002",
@@ -1911,92 +928,14 @@
       "title": "Apply the baselines",
       "text": "Configure every asset in {scope} to its approved baseline.",
       "measure": "% of assets in {scope} that meet their baseline",
-      "metrics": [
-        "cloud_issues_aged_cortex",
-        "cloud_issues_aged_wiz",
-        "cloud_misconfiguration_defender_for_cloud",
-        "endpoint_hardening_os_crowdstrike",
-        "endpoint_integrity_jailbreak_okta",
-        "endpoint_mdm_enrolment_compliance_workspaceone",
-        "endpoint_mdm_policy_enabled_jamf",
-        "endpoint_passcode_duo",
-        "endpoint_screenlock_drata",
-        "endpoint_screenlock_okta",
-        "endpoint_services_unnecessary_crowdstrike",
-        "endpoint_services_unnecessary_kandji",
-        "endpoint_zta_score_crowdstrike"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.9"]},
-        {"requirement": ["SP800-53-R5", "CM-6"]},
-        {"requirement": ["SP800-53-R5", "CM-7"]},
-        {"requirement": ["CIS-8.1", "4.1"]},
-        {"requirement": ["CIS-8.1", "4.6"]},
-        {"requirement": ["CIS-8.1", "4.8"]},
-        {"requirement": ["SCF-2026.4", "CFG-04"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.2.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.2.6"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-04.2"]},
-        {"requirement": ["CIS-8.1", "4.3"]},
-        {"requirement": ["CIS-8.1", "4.7"]},
-        {"requirement": ["CIS-8.1", "4.10"]},
-        {"requirement": ["CIS-8.1", "4.12"]},
-        {"requirement": ["CIS-8.1", "10.3"]},
-        {"requirement": ["CIS-8.1", "10.5"]},
-        {"requirement": ["CIS-8.1", "12.3"]},
-        {"requirement": ["ISO27001:2022", "A.7.7"]},
-        {"requirement": ["SP800-53-R5", "AC-8"]},
-        {"requirement": ["SP800-53-R5", "AC-10"]},
-        {"requirement": ["SP800-53-R5", "AC-18(3)"]},
-        {"requirement": ["SP800-53-R5", "AC-19"]},
-        {"requirement": ["SP800-53-R5", "CM-7(1)"]},
-        {"requirement": ["SP800-53-R5", "CM-3(3)"]},
-        {"requirement": ["SP800-53-R5", "SI-16"]},
-        {"requirement": ["SP800-53-R5", "SC-15"]},
-        {"requirement": ["SP800-53-R5", "SC-18(4)"]},
-        {"requirement": ["SP800-53-R5", "SI-3(4)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.2.6"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.4.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.5.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "2.2.5"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.2.8"]},
-        {"requirement": ["PCI-DSS-4.0.1", "8.3.4"]},
-        {"requirement": ["SCF-2026.4", "CFG-03"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.1"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.2"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.3"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.5"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.12"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.15"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.16"]},
-        {"requirement": ["SCF-2026.4", "CFG-04.18"]},
-        {"requirement": ["SCF-2026.4", "CFG-05"]},
-        {"requirement": ["SCF-2026.4", "CFG-08"]},
-        {"requirement": ["SCF-2026.4", "CFG-10"]},
-        {"requirement": ["SCF-2026.4", "CFG-16"]},
-        {"requirement": ["SCF-2026.4", "CLD-03"]},
-        {"requirement": ["SCF-2026.4", "END-02"]},
-        {"requirement": ["SCF-2026.4", "END-08"]},
-        {"requirement": ["SCF-2026.4", "END-11.4"]},
-        {"requirement": ["SCF-2026.4", "END-11.5"]},
-        {"requirement": ["SCF-2026.4", "IAC-46"]},
-        {"requirement": ["SCF-2026.4", "IAC-47"]},
-        {"requirement": ["SCF-2026.4", "MDM-02"]},
-        {"requirement": ["SCF-2026.4", "MDM-05"]},
-        {"requirement": ["SCF-2026.4", "NET-13.2"]},
-        {"requirement": ["SCF-2026.4", "NET-13.3"]},
-        {"requirement": ["SCF-2026.4", "NET-03.7"]},
-        {"requirement": ["SCF-2026.4", "NET-28"]},
-        {"requirement": ["SCF-2026.4", "PRI-25"]},
-        {"requirement": ["SCF-2026.4", "SEA-19"]},
-        {"requirement": ["SCF-2026.4", "SEA-28"]},
-        {"requirement": ["SCF-2026.4", "SEA-28.1"]},
-        {"requirement": ["SCF-2026.4", "WEB-11"]},
-        {"requirement": ["SCF-2026.4", "EMB-07"]},
-        {"requirement": ["SCF-2026.4", "TDA-11.2"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.9": {}, "A.7.7": {}},
+        "SP800-53-R5": {"CM-6": {}, "CM-7": {}, "AC-8": {}, "AC-10": {}, "AC-18(3)": {}, "AC-19": {}, "CM-7(1)": {}, "CM-3(3)": {}, "SI-16": {}, "SC-15": {}, "SC-18(4)": {}, "SI-3(4)": {}},
+        "CIS-8.1": {"4.1": {}, "4.6": {}, "4.8": {}, "4.3": {}, "4.7": {}, "4.10": {}, "4.12": {}, "10.3": {}, "10.5": {}, "12.3": {}},
+        "SCF": {"CFG-04": {}, "CFG-03": {}, "CFG-04.1": {}, "CFG-04.2": {}, "CFG-04.3": {}, "CFG-04.5": {}, "CFG-04.12": {}, "CFG-04.15": {}, "CFG-04.16": {}, "CFG-04.18": {}, "CFG-05": {}, "CFG-08": {}, "CFG-10": {}, "CFG-16": {}, "CLD-03": {}, "END-02": {}, "END-08": {}, "END-11.4": {}, "END-11.5": {}, "IAC-46": {}, "IAC-47": {}, "MDM-02": {}, "MDM-05": {}, "NET-13.2": {}, "NET-13.3": {}, "NET-03.7": {}, "NET-28": {}, "PRI-25": {}, "SEA-19": {}, "SEA-28": {}, "SEA-28.1": {}, "WEB-11": {}, "EMB-07": {}, "TDA-11.2": {}},
+        "PCI-DSS-4.0.1": {"2.2.1": {}, "2.2.4": {}, "2.2.6": {}, "1.2.6": {}, "1.4.5": {}, "1.5.1": {}, "2.2.2": {}, "2.2.5": {}, "8.2.8": {}, "8.3.4": {}},
+        "ASD-E4EIT": {"IT.PRO-04.2": {}}
+      }
     },
     {
       "id": "CFG-003",
@@ -2005,36 +944,13 @@
       "title": "Catch configuration drift",
       "text": "Check every asset in {scope} against its baseline every {timeframe}.",
       "measure": "% of assets in {scope} checked against their baseline within {timeframe}",
-      "supports": [
-        {"requirement": ["CSF-2.0", "PR.PS-01"]},
-        {"requirement": ["SP800-53-R5", "CM-2(2)"]},
-        {"requirement": ["SP800-53-R5", "CM-3"]},
-        {"requirement": ["SP800-53-R5", "CM-6(1)"]},
-        {"requirement": ["SCF-2026.4", "CFG-07"]},
-        {"requirement": ["SCF-2026.4", "CFG-07.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "11.5.2"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-04.3"]},
-        {"requirement": ["SP800-53-R5", "CM-3(5)"]},
-        {"requirement": ["SP800-53-R5", "CM-3(7)"]},
-        {"requirement": ["SP800-53-R5", "CM-6(2)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(1)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(2)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(3)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(5)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(7)"]},
-        {"requirement": ["SP800-53-R5", "SI-7(8)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.2.8"]},
-        {"requirement": ["SCF-2026.4", "AST-29.2"]},
-        {"requirement": ["SCF-2026.4", "CFG-08.1"]},
-        {"requirement": ["SCF-2026.4", "CFG-08.2"]},
-        {"requirement": ["SCF-2026.4", "CHG-11"]},
-        {"requirement": ["SCF-2026.4", "CHG-11.1"]},
-        {"requirement": ["SCF-2026.4", "END-11"]},
-        {"requirement": ["SCF-2026.4", "END-11.1"]},
-        {"requirement": ["SCF-2026.4", "END-11.3"]},
-        {"requirement": ["SCF-2026.4", "MON-27"]},
-        {"requirement": ["SCF-2026.4", "WEB-12"]}
-      ]
+      "supports": {
+        "CSF-2.0": {"PR.PS-01": {}},
+        "SP800-53-R5": {"CM-2(2)": {}, "CM-3": {}, "CM-6(1)": {}, "CM-3(5)": {}, "CM-3(7)": {}, "CM-6(2)": {}, "SI-7(1)": {}, "SI-7(2)": {}, "SI-7(3)": {}, "SI-7(5)": {}, "SI-7(7)": {}, "SI-7(8)": {}},
+        "SCF": {"CFG-07": {}, "CFG-07.1": {}, "AST-29.2": {}, "CFG-08.1": {}, "CFG-08.2": {}, "CHG-11": {}, "CHG-11.1": {}, "END-11": {}, "END-11.1": {}, "END-11.3": {}, "MON-27": {}, "WEB-12": {}},
+        "PCI-DSS-4.0.1": {"11.5.2": {}, "1.2.8": {}},
+        "ASD-E4EIT": {"IT.PRO-04.3": {}}
+      }
     },
     {
       "id": "CFG-004",
@@ -2043,22 +959,13 @@
       "title": "Approve changes before they reach production",
       "text": "Make no change to production without a recorded approval.",
       "measure": "% of production changes with an approval",
-      "metrics": [
-        "application_repository_branch_protection_github"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.32"]},
-        {"requirement": ["CSF-2.0", "ID.RA-07"]},
-        {"requirement": ["SP800-53-R5", "CM-3"]},
-        {"requirement": ["SP800-53-R5", "CM-5"]},
-        {"requirement": ["SCF-2026.4", "CHG-03"]},
-        {"requirement": ["SCF-2026.4", "CHG-04"]},
-        {"requirement": ["SCF-2026.4", "CHG-04.3"]},
-        {"requirement": ["SCF-2026.4", "TDA-16.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "1.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.5.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.5.4"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.32": {}},
+        "CSF-2.0": {"ID.RA-07": {}},
+        "SP800-53-R5": {"CM-3": {}, "CM-5": {}},
+        "SCF": {"CHG-03": {}, "CHG-04": {}, "CHG-04.3": {}, "TDA-16.2": {}},
+        "PCI-DSS-4.0.1": {"1.2.2": {}, "6.5.1": {}, "6.5.4": {}}
+      }
     },
     {
       "id": "DEV-001",
@@ -2067,40 +974,15 @@
       "title": "Secure build and deployment",
       "text": "Deploy systems only through pipelines that enforce the required security checks.",
       "measure": "% of build and deployment pipelines that enforce the required checks",
-      "metrics": [
-        "application_quality_gate_sonarcloud",
-        "application_repository_branch_protection_github"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.8.25"]},
-        {"requirement": ["ISO27001:2022", "A.8.29"]},
-        {"requirement": ["CSF-2.0", "PR.PS-06"]},
-        {"requirement": ["SP800-53-R5", "SA-10"]},
-        {"requirement": ["SP800-53-R5", "SA-11"]},
-        {"requirement": ["SP800-53-R5", "SA-15"]},
-        {"requirement": ["CIS-8.1", "16.1"]},
-        {"requirement": ["CIS-8.1", "16.12"]},
-        {"requirement": ["SCF-2026.4", "TDA-05"]},
-        {"requirement": ["SCF-2026.4", "TDA-11"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.2.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.2.3"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-01.2"]},
-        {"requirement": ["ISO27001:2022", "A.8.28"]},
-        {"requirement": ["SP800-53-R5", "CM-3(2)"]},
-        {"requirement": ["SP800-53-R5", "SA-11(1)"]},
-        {"requirement": ["SP800-53-R5", "SA-11(8)"]},
-        {"requirement": ["SP800-53-R5", "SA-11(9)"]},
-        {"requirement": ["SP800-53-R5", "SA-15(7)"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.2.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.2.3.1"]},
-        {"requirement": ["SCF-2026.4", "TDA-05.3"]},
-        {"requirement": ["SCF-2026.4", "TDA-17.1"]},
-        {"requirement": ["SCF-2026.4", "TDA-17.2"]},
-        {"requirement": ["SCF-2026.4", "TDA-13.2"]},
-        {"requirement": ["SCF-2026.4", "TDA-20.5"]},
-        {"requirement": ["SCF-2026.4", "TDA-21"]},
-        {"requirement": ["SCF-2026.4", "TDA-21.4"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.8.25": {}, "A.8.29": {}, "A.8.28": {}},
+        "CSF-2.0": {"PR.PS-06": {}},
+        "SP800-53-R5": {"SA-10": {}, "SA-11": {}, "SA-15": {}, "CM-3(2)": {}, "SA-11(1)": {}, "SA-11(8)": {}, "SA-11(9)": {}, "SA-15(7)": {}},
+        "CIS-8.1": {"16.1": {}, "16.12": {}},
+        "SCF": {"TDA-05": {}, "TDA-11": {}, "TDA-05.3": {}, "TDA-17.1": {}, "TDA-17.2": {}, "TDA-13.2": {}, "TDA-20.5": {}, "TDA-21": {}, "TDA-21.4": {}},
+        "PCI-DSS-4.0.1": {"6.2.1": {}, "6.2.3": {}, "6.2.4": {}, "6.2.3.1": {}},
+        "ASD-E4EIT": {"IT.PRO-01.2": {}}
+      }
     },
     {
       "id": "AWR-001",
@@ -2109,44 +991,15 @@
       "title": "Train people before giving access",
       "text": "Train every person for their role before giving them access to systems and data.",
       "measure": "% of new starters trained before receiving access",
-      "metrics": [
-        "awareness_training_ever"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.6.3"]},
-        {"requirement": ["CSF-2.0", "PR.AT-01"]},
-        {"requirement": ["CSF-2.0", "PR.AT-02"]},
-        {"requirement": ["SP800-53-R5", "AT-2"]},
-        {"requirement": ["SP800-53-R5", "AT-3"]},
-        {"requirement": ["CIS-8.1", "14.1"]},
-        {"requirement": ["CIS-8.1", "14.9"]},
-        {"requirement": ["SCF-2026.4", "SAT-04"]},
-        {"requirement": ["SCF-2026.4", "SAT-05"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.6.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.6.3"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-14.1"]},
-        {"requirement": ["CIS-8.1", "14.2"]},
-        {"requirement": ["CIS-8.1", "14.3"]},
-        {"requirement": ["CIS-8.1", "14.4"]},
-        {"requirement": ["CIS-8.1", "14.5"]},
-        {"requirement": ["CIS-8.1", "14.6"]},
-        {"requirement": ["CIS-8.1", "14.7"]},
-        {"requirement": ["CIS-8.1", "14.8"]},
-        {"requirement": ["CIS-8.1", "16.9"]},
-        {"requirement": ["CSF-2.0", "GV.RR-04"]},
-        {"requirement": ["SP800-53-R5", "AT-3(5)"]},
-        {"requirement": ["SP800-53-R5", "AT-4"]},
-        {"requirement": ["SP800-53-R5", "IR-2"]},
-        {"requirement": ["SP800-53-R5", "CP-3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.2.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "9.5.1.3"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.10.4"]},
-        {"requirement": ["SCF-2026.4", "SAT-05.2"]},
-        {"requirement": ["SCF-2026.4", "SAT-05.1"]},
-        {"requirement": ["SCF-2026.4", "SAT-10"]},
-        {"requirement": ["SCF-2026.4", "HRS-08.1"]},
-        {"requirement": ["SCF-2026.4", "IRO-10"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.6.3": {}},
+        "CSF-2.0": {"PR.AT-01": {}, "PR.AT-02": {}, "GV.RR-04": {}},
+        "SP800-53-R5": {"AT-2": {}, "AT-3": {}, "AT-3(5)": {}, "AT-4": {}, "IR-2": {}, "CP-3": {}},
+        "CIS-8.1": {"14.1": {}, "14.9": {}, "14.2": {}, "14.3": {}, "14.4": {}, "14.5": {}, "14.6": {}, "14.7": {}, "14.8": {}, "16.9": {}},
+        "SCF": {"SAT-04": {}, "SAT-05": {}, "SAT-05.2": {}, "SAT-05.1": {}, "SAT-10": {}, "HRS-08.1": {}, "IRO-10": {}},
+        "PCI-DSS-4.0.1": {"12.6.1": {}, "12.6.3": {}, "6.2.2": {}, "9.5.1.3": {}, "12.10.4": {}},
+        "ASD-E4EIT": {"IT.PRO-14.1": {}}
+      }
     },
     {
       "id": "AWR-002",
@@ -2155,51 +1008,15 @@
       "title": "Refresh the training",
       "text": "Retrain every person, with updated content, every {timeframe}.",
       "measure": "% of people trained within the last {timeframe}",
-      "metrics": [
-        "awareness_training_12months",
-        "awareness_training_completed_phriendly",
-        "awareness_training_overdue_knowbe4"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.6.3"]},
-        {"requirement": ["CSF-2.0", "PR.AT-01"]},
-        {"requirement": ["SP800-53-R5", "AT-2"]},
-        {"requirement": ["CIS-8.1", "14.1"], "with": {"timeframe": "12m"}},
-        {"requirement": ["SCF-2026.4", "SAT-03"]},
-        {"requirement": ["SCF-2026.4", "SAT-04"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.6.2"], "with": {"timeframe": "12m"}},
-        {"requirement": ["PCI-DSS-4.0.1", "12.6.3"], "with": {"timeframe": "12m"}},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.PRO-14.2"]},
-        {"requirement": ["CIS-8.1", "14.2"]},
-        {"requirement": ["CIS-8.1", "14.3"]},
-        {"requirement": ["CIS-8.1", "14.4"]},
-        {"requirement": ["CIS-8.1", "14.5"]},
-        {"requirement": ["CIS-8.1", "14.6"]},
-        {"requirement": ["CIS-8.1", "14.7"]},
-        {"requirement": ["CIS-8.1", "14.8"]},
-        {"requirement": ["CIS-8.1", "16.9"]},
-        {"requirement": ["SP800-53-R5", "AT-2(2)"]},
-        {"requirement": ["SP800-53-R5", "AT-2(3)"]},
-        {"requirement": ["SP800-53-R5", "AT-2(4)"]},
-        {"requirement": ["SP800-53-R5", "AT-2(5)"]},
-        {"requirement": ["SP800-53-R5", "AT-2(6)"]},
-        {"requirement": ["SP800-53-R5", "IR-2(3)"]},
-        {"requirement": ["SP800-53-R5", "AT-4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "6.2.2"], "with": {"timeframe": "12m"}},
-        {"requirement": ["PCI-DSS-4.0.1", "12.6.3.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.6.3.2"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.10.4"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.10.4.1"]},
-        {"requirement": ["PCI-DSS-4.0.1", "A3.1.4"], "with": {"timeframe": "12m"}},
-        {"requirement": ["SCF-2026.4", "SAT-04.1"]},
-        {"requirement": ["SCF-2026.4", "SAT-06"]},
-        {"requirement": ["SCF-2026.4", "SAT-06.1"]},
-        {"requirement": ["SCF-2026.4", "SAT-06.2"]},
-        {"requirement": ["SCF-2026.4", "SAT-06.5"]},
-        {"requirement": ["SCF-2026.4", "SAT-08"]},
-        {"requirement": ["SCF-2026.4", "SAT-09"]},
-        {"requirement": ["SCF-2026.4", "THR-16"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.6.3": {}},
+        "CSF-2.0": {"PR.AT-01": {}},
+        "SP800-53-R5": {"AT-2": {}, "AT-2(2)": {}, "AT-2(3)": {}, "AT-2(4)": {}, "AT-2(5)": {}, "AT-2(6)": {}, "IR-2(3)": {}, "AT-4": {}},
+        "CIS-8.1": {"14.1": {"timeframe": "12m"}, "14.2": {}, "14.3": {}, "14.4": {}, "14.5": {}, "14.6": {}, "14.7": {}, "14.8": {}, "16.9": {}},
+        "SCF": {"SAT-03": {}, "SAT-04": {}, "SAT-04.1": {}, "SAT-06": {}, "SAT-06.1": {}, "SAT-06.2": {}, "SAT-06.5": {}, "SAT-08": {}, "SAT-09": {}, "THR-16": {}},
+        "PCI-DSS-4.0.1": {"12.6.2": {"timeframe": "12m"}, "12.6.3": {"timeframe": "12m"}, "6.2.2": {"timeframe": "12m"}, "12.6.3.1": {}, "12.6.3.2": {}, "12.10.4": {}, "12.10.4.1": {}, "A3.1.4": {"timeframe": "12m"}},
+        "ASD-E4EIT": {"IT.PRO-14.2": {}}
+      }
     },
     {
       "id": "AWR-003",
@@ -2208,18 +1025,10 @@
       "title": "Test people with simulated phishing",
       "text": "Send every person a simulated phishing email at least every {timeframe}.",
       "measure": "% of simulated phishing emails not clicked, and % reported, within {timeframe}",
-      "metrics": [
-        "awareness_phishing_not_clicked_knowbe4",
-        "awareness_phishing_not_clicked_phriendly",
-        "awareness_phishing_reported_knowbe4",
-        "awareness_phishing_reported_phriendly",
-        "awareness_phishing_simulation_intune"
-      ],
-      "supports": [
-        {"requirement": ["SP800-53-R5", "AT-2(1)"]},
-        {"requirement": ["SCF-2026.4", "SAT-04.1"]},
-        {"requirement": ["SCF-2026.4", "SAT-09"]}
-      ]
+      "supports": {
+        "SP800-53-R5": {"AT-2(1)": {}},
+        "SCF": {"SAT-04.1": {}, "SAT-09": {}}
+      }
     },
     {
       "id": "IR-001",
@@ -2228,23 +1037,13 @@
       "title": "Contain incidents in time",
       "text": "Contain {severity} incidents within {timeframe}.",
       "measure": "% of {severity} incidents contained within {timeframe}",
-      "metrics": [
-        "endpoint_threats_resolved_sentinelone"
-      ],
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.26"]},
-        {"requirement": ["CSF-2.0", "RS.MI-01"]},
-        {"requirement": ["SP800-53-R5", "IR-4"]},
-        {"requirement": ["SP800-53-R5", "AC-2(13)"]},
-        {"requirement": ["SP800-53-R5", "SC-7(20)"]},
-        {"requirement": ["SP800-53-R5", "IR-4(2)"]},
-        {"requirement": ["SCF-2026.4", "IRO-06"]},
-        {"requirement": ["SCF-2026.4", "IRO-07"]},
-        {"requirement": ["SCF-2026.4", "IRO-07.3"]},
-        {"requirement": ["SCF-2026.4", "NET-43"]},
-        {"requirement": ["SCF-2026.4", "NET-44"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.10.1"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.26": {}},
+        "CSF-2.0": {"RS.MI-01": {}},
+        "SP800-53-R5": {"IR-4": {}, "AC-2(13)": {}, "SC-7(20)": {}, "IR-4(2)": {}},
+        "SCF": {"IRO-06": {}, "IRO-07": {}, "IRO-07.3": {}, "NET-43": {}, "NET-44": {}},
+        "PCI-DSS-4.0.1": {"12.10.1": {}}
+      }
     },
     {
       "id": "IR-002",
@@ -2253,25 +1052,14 @@
       "title": "Meet external reporting duties",
       "text": "Notify every authority and party that must be told about an incident within {timeframe}.",
       "measure": "% of incidents reported to external parties within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.5"]},
-        {"requirement": ["ISO27001:2022", "A.6.8"]},
-        {"requirement": ["CSF-2.0", "RS.CO-02"]},
-        {"requirement": ["SP800-53-R5", "IR-6"]},
-        {"requirement": ["CIS-8.1", "17.2"]},
-        {"requirement": ["CIS-8.1", "17.3"]},
-        {"requirement": ["SCF-2026.4", "IRO-15"]},
-        {"requirement": ["SCF-2026.4", "IRO-16"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.RES-05.1"]},
-        {"requirement": ["CSF-2.0", "RS.CO-03"]},
-        {"requirement": ["SP800-53-R5", "IR-6(1)"]},
-        {"requirement": ["SP800-53-R5", "IR-6(3)"]},
-        {"requirement": ["SCF-2026.4", "AAT-36.9"]},
-        {"requirement": ["SCF-2026.4", "IRO-07.1"]},
-        {"requirement": ["SCF-2026.4", "IRO-16.2"]},
-        {"requirement": ["SCF-2026.4", "IRO-16.3"]},
-        {"requirement": ["SCF-2026.4", "IRO-22"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.5": {}, "A.6.8": {}},
+        "CSF-2.0": {"RS.CO-02": {}, "RS.CO-03": {}},
+        "SP800-53-R5": {"IR-6": {}, "IR-6(1)": {}, "IR-6(3)": {}},
+        "CIS-8.1": {"17.2": {}, "17.3": {}},
+        "SCF": {"IRO-15": {}, "IRO-16": {}, "AAT-36.9": {}, "IRO-07.1": {}, "IRO-16.2": {}, "IRO-16.3": {}, "IRO-22": {}},
+        "ASD-E4EIT": {"IT.RES-05.1": {}}
+      }
     },
     {
       "id": "IR-003",
@@ -2280,25 +1068,15 @@
       "title": "Learn from incidents",
       "text": "Review every incident within {timeframe}, and fix the gaps that allowed it, including gaps in monitoring and response.",
       "measure": "% of incidents with a completed review within {timeframe}",
-      "supports": [
-        {"requirement": ["ISO27001:2022", "A.5.27"]},
-        {"requirement": ["CSF-2.0", "ID.IM-03"]},
-        {"requirement": ["SP800-53-R5", "IR-4"]},
-        {"requirement": ["CIS-8.1", "17.8"]},
-        {"requirement": ["SCF-2026.4", "IRO-03"]},
-        {"requirement": ["SCF-2026.4", "IRO-14"]},
-        {"requirement": ["PCI-DSS-4.0.1", "12.10.6"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.RES-04.1"]},
-        {"requirement": ["ASD-E4EIT-2026.10", "IT.RES-04.2"]},
-        {"requirement": ["CSF-2.0", "RS.AN-03"]},
-        {"requirement": ["SP800-53-R5", "IR-5"]},
-        {"requirement": ["SP800-53-R5", "IR-5(1)"]},
-        {"requirement": ["SP800-53-R5", "SI-2(7)"]},
-        {"requirement": ["SCF-2026.4", "IRO-17.1"]},
-        {"requirement": ["SCF-2026.4", "IRO-17.2"]},
-        {"requirement": ["SCF-2026.4", "IRO-08.1"]},
-        {"requirement": ["SCF-2026.4", "AAT-36.10"]}
-      ]
+      "supports": {
+        "ISO27001:2022": {"A.5.27": {}},
+        "CSF-2.0": {"ID.IM-03": {}, "RS.AN-03": {}},
+        "SP800-53-R5": {"IR-4": {}, "IR-5": {}, "IR-5(1)": {}, "SI-2(7)": {}},
+        "CIS-8.1": {"17.8": {}},
+        "SCF": {"IRO-03": {}, "IRO-14": {}, "IRO-17.1": {}, "IRO-17.2": {}, "IRO-08.1": {}, "AAT-36.10": {}},
+        "PCI-DSS-4.0.1": {"12.10.6": {}},
+        "ASD-E4EIT": {"IT.RES-04.1": {}, "IT.RES-04.2": {}}
+      }
     }
   ]
 }

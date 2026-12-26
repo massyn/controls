@@ -2,17 +2,25 @@
 <html lang="en-AU" data-root="../" data-frameworks="framework.json">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12233a">
   <title>Control library</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Control library</h1>
-    <nav id="menu" aria-label="Main"></nav>
+  <header class="bar">
+  <a class="brand" href="#/controls">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.500-1 8-4 8-9V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>
+    Control library
+  </a>
+  <div class="search">
+    <label class="sr" for="q">Search controls by words or reference</label>
+    <input id="q" type="search" placeholder="Search words or 7.3" autocomplete="off">
+  </div>
+  <nav id="menu" aria-label="Main"></nav>
   </header>
   <main id="view">
-    <p class="notice">
+    <p class="note">
       Loading. If this message stays on a local copy, serve the repository rather than opening the
       file: <code>python -m http.server 8765 --bind 127.0.0.1</code>, then browse to
       <code>http://127.0.0.1:8765/web/</code>.

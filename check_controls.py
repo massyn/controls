@@ -4,9 +4,9 @@
 values, or "duration" (a number then h, d, w or m for hours to months).
 
 A control's `text` and `measure` name blanks as {blank}. Each entry under
-`supports` links a requirement in framework.json and may fill blanks in `with`,
-using one value or a list (read as "any of these"). A blank left out means the
-requirement does not say.
+`supports` lists requirement ids from references.json under each framework. Each id
+holds the blanks the requirement fills, using one value or a list (read as "any of
+these"), or {} for none. A blank left out means the requirement does not say.
 """
 
 from __future__ import annotations
@@ -39,15 +39,19 @@ def value_problem(name: str, value: object, allowed: list | str) -> str | None:
     return None
 
 
-def check(document: dict, frameworks: dict) -> tuple[list[str], list[str]]:
-    """Return (errors, warnings) for a controls document."""
+def unique_keys(pairs: list[tuple[str, object]]) -> dict:
+    """JSON keeps the last of two identical keys without a word, so refuse them."""
+    counts = Counter(key for key, _ in pairs)
+    if repeated := [key for key, n in counts.items() if n > 1]:
+        raise ValueError(f"key used twice in one object: {', '.join(repeated)}")
+    return dict(pairs)
+
+
+def check(document: dict, references: dict) -> list[str]:
+    """Return what is wrong with a controls document."""
     errors: list[str] = []
-    unloaded: Counter[str] = Counter()
     parameters = document["parameters"]
-    known = {
-        ref: {requirement["id"] for requirement in entry["requirements"]}
-        for ref, entry in frameworks.items()
-    }
+    known = {ref: set(identifiers) for ref, identifiers in references.items()}
 
     counts = Counter(control["id"] for control in document["controls"])
     errors += [f"{key}: id used {n} times" for key, n in counts.items() if n > 1]
@@ -64,24 +68,24 @@ def check(document: dict, frameworks: dict) -> tuple[list[str], list[str]]:
             for blank in sorted(set(BLANK.findall(control["measure"])) - blanks)
         ]
 
-        for support in control["supports"]:
-            ref, identifier = support["requirement"]
+        links = [
+            (ref, identifier, values)
+            for ref, requirements in control["supports"].items()
+            for identifier, values in requirements.items()
+        ]
+        for ref, identifier, values in links:
             where = f"{name} -> {ref} {identifier}"
             if ref not in known:
-                unloaded[ref] += 1
+                errors.append(f"{where}: no such framework")
             elif identifier not in known[ref]:
                 errors.append(f"{where}: no such requirement")
-            for blank, value in support.get("with", {}).items():
+            for blank, value in values.items():
                 if blank not in blanks or blank not in parameters:
                     errors.append(f"{where}: the control has no {{{blank}}} to fill")
                 elif problem := value_problem(blank, value, parameters[blank]):
                     errors.append(f"{where}: {problem}")
 
-    warnings = [
-        f"{ref} is not in framework.json: {total} links not checked"
-        for ref, total in unloaded.items()
-    ]
-    return errors, warnings
+    return errors
 
 
 def main() -> int:
@@ -92,20 +96,14 @@ def main() -> int:
 
     try:
         with args.controls.open(encoding="utf-8") as handle:
-            document = json.load(handle)
-        # Not in git, so a fresh clone and CI have none: links are then reported
-        # as unchecked and everything else is still checked.
-        frameworks = {}
-        if (path := HERE / "framework.json").exists():
-            with path.open(encoding="utf-8") as handle:
-                frameworks = json.load(handle)["framework"]
-        errors, warnings = check(document, frameworks)
+            document = json.load(handle, object_pairs_hook=unique_keys)
+        with (HERE / "references.json").open(encoding="utf-8") as handle:
+            references = json.load(handle, object_pairs_hook=unique_keys)
+        errors = check(document, references)
     except (OSError, ValueError, KeyError):
         logger.exception("could not check %s", args.controls.name)
         return 1
 
-    for message in warnings:
-        logger.warning(message)
     for message in errors:
         logger.error(message)
     logger.info("%d controls, %d errors", len(document["controls"]), len(errors))

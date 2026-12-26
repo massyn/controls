@@ -1,6 +1,6 @@
 // Loads controls.json and, on a local copy, framework.json, and searches the requirements.
 
-import { linkUp } from "./graph.js";
+import { linkUp, supportList } from "./graph.js";
 
 // The data sits one level up in the repository, and beside index.html on the built site.
 const ROOT = new URL(document.documentElement.dataset.root ?? "../", document.baseURI);
@@ -61,16 +61,31 @@ async function loadFrameworks() {
   const response = await fetch(dataUrl(name), { cache: "no-store" });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
-  return (await response.json()).framework;
+  const { framework } = await response.json();
+  return Object.fromEntries(
+    Object.entries(framework).map(([ref, { meta, domains }]) => [ref, { meta, requirements: flatten(domains) }]),
+  );
+}
+
+/** The requirements as one list, each with the name of the domain it sits under. */
+function flatten(domains) {
+  return Object.values(domains).flatMap((domain) =>
+    Object.values(domain.controls).flatMap((control) =>
+      Object.entries(control.requirements).map(([id, { title, text = "" }]) => ({
+        id,
+        domain: domain.title,
+        title,
+        text,
+      })),
+    ),
+  );
 }
 
 /** Without framework.json: the requirements our controls support, by reference. */
 function referenced(controls) {
   const ids = new Map();
-  for (const { supports } of controls) {
-    for (const {
-      requirement: [ref, id],
-    } of supports) {
+  for (const control of controls) {
+    for (const [ref, id] of supportList(control)) {
       if (!ids.has(ref)) ids.set(ref, new Set());
       ids.get(ref).add(id);
     }
