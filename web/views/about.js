@@ -2,10 +2,15 @@
 import { dataUrl, OURS } from "../data.js";
 import { el } from "../dom.js";
 
+// For tools: each is listed with its full address.
+const DATA = [
+  ["controls.json", "The controls, their mappings and parameters"],
+  ["references.json", "The valid requirement ids of each framework"],
+];
+
 const DOWNLOADS = [
   ["controls.csv", "The controls, as a spreadsheet"],
   ["mappings.csv", "The requirements each control supports, as a spreadsheet"],
-  ["controls.json", "The controls, mappings and parameters, for tools"],
 ];
 
 const SOURCE = "https://github.com/massyn/controls";
@@ -38,7 +43,7 @@ function mount(container, data) {
   container.append(
     el(
       "article",
-      { class: "prose" },
+      { class: "prose card" },
       el("h2", {}, "About this library"),
       el("p", {}, `${count} security controls, each with a measure that can be checked by technical means.`),
       el("h3", {}, "The test for a control"),
@@ -64,6 +69,14 @@ function mount(container, data) {
       el("h3", {}, "Blanks"),
       el("p", {}, "A control names what you choose for yourself in braces."),
       el("ul", {}, parameters),
+      el("h3", {}, "Data"),
+      el(
+        "ul",
+        {},
+        DATA.map(([name, what]) =>
+          el("li", {}, `${what}: `, el("a", { class: "url", href: dataUrl(name) }, dataUrl(name))),
+        ),
+      ),
       el("h3", {}, "Downloads"),
       el(
         "ul",

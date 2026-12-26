@@ -37,11 +37,8 @@ def write_downloads(folder: Path, controls: list[dict]) -> None:
     headings = ["id", "domain", "function", "title", "text", "measure"]
     write_csv(
         folder / "controls.csv",
-        [*headings, "metrics"],
-        [
-            [*(c[key] for key in headings), "; ".join(c.get("metrics", []))]
-            for c in controls
-        ],
+        headings,
+        [[c[key] for key in headings] for c in controls],
     )
     write_csv(
         folder / "mappings.csv",
@@ -50,14 +47,16 @@ def write_downloads(folder: Path, controls: list[dict]) -> None:
             [
                 control["id"],
                 control["title"],
-                *support["requirement"],
+                ref,
+                identifier,
                 "; ".join(
                     f"{blank}={', '.join(v) if isinstance(v, list) else v}"
-                    for blank, v in support.get("with", {}).items()
+                    for blank, v in values.items()
                 ),
             ]
             for control in controls
-            for support in control["supports"]
+            for ref, requirements in control["supports"].items()
+            for identifier, values in requirements.items()
         ],
     )
 
@@ -79,7 +78,8 @@ def build(output: Path) -> None:
         page.replace(LOCAL_PAGE, SITE_PAGE), encoding="utf-8", newline="\n"
     )
 
-    shutil.copyfile(HERE / "controls.json", output / "controls.json")
+    for name in ("controls.json", "references.json"):
+        shutil.copyfile(HERE / name, output / name)
     write_downloads(output, controls)
     logger.info("built %s with %d controls", output.name, len(controls))
 

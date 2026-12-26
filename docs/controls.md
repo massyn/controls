@@ -5,7 +5,7 @@ For anyone adding or changing a control in `controls.json`. Read [the test for a
 ## Add or change controls
 
 1. Pick one domain, or one framework to compare against.
-2. List what is not covered. Apply the test before proposing anything. The metric library that `metrics` refers to shows what data can already be collected. It is kept outside this repository.
+2. List what is not covered. Apply the test before proposing anything. A metric library shows what data can already be collected. It is kept outside this repository.
 3. Propose a table: id, title, text, measure, and the system the data comes from. Agree it before editing `controls.json`.
 4. Add the agreed controls, then link each one to every framework in `framework.json`. Read the requirement's text before linking, not only its heading.
 5. Run `python check_controls.py`, then look at the result [in the browser](../README.md#work-on-it-locally).
@@ -29,10 +29,10 @@ For anyone adding or changing a control in `controls.json`. Read [the test for a
       "title": "Patch your systems",
       "text": "Patch vulnerabilities in {component} on {scope} within {timeframe}.",
       "measure": "% of vulnerabilities in {component} on {scope} patched within {timeframe}",
-      "metrics": ["vulnerability_critical_aged_mde"],
-      "supports": [
-        {"requirement": ["CIS-8.1", "7.3"], "with": {"component": "operating systems", "timeframe": "1m"}}
-      ]
+      "supports": {
+        "CIS-8.1": {"7.3": {"component": "operating systems", "timeframe": "1m"}},
+        "CSF-2.0": {"PR.PS-02": {}}
+      }
     }
   ]
 }
@@ -49,9 +49,10 @@ A `duration` is a number followed by `h`, `d`, `w` or `m`, for hours, days, week
 - Write statements in your own words. This file is public, so it must not hold licensed wording.
 - Scope, severity, component and timeframe are blanks, not reasons for a new control. A new duty (a new verb) is a new control.
 - `supports` is our own judgement that a control helps to meet a requirement. It is the only record of how requirements relate.
-- A blank left out of `with` means the requirement does not say. A list means any of its values.
-- `metrics` names the metrics that measure all or part of the control, by file name without `.sql`. Leave it out where there is none. `check_controls.py` does not check it.
-- Run `python check_controls.py` after every change. It checks the mappings only where `framework.json` exists, which `python build_framework.py` creates. The checks on GitHub do not have it, so run this before you commit.
+- `supports` is grouped by framework reference. Under it, each requirement id holds the values the requirement gives the control's blanks, or `{}` for none.
+- A blank left out means the requirement does not say. A list means any of its values.
+- Metrics are not recorded here. The metric list says which control each metric measures.
+- Run `python check_controls.py` after every change. It checks each mapping against `references.json`, here and in the checks on GitHub. `python build_framework.py` updates that file.
 
 ## Add a value to `scope`
 

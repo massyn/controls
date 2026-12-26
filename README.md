@@ -54,6 +54,7 @@ Then open <http://127.0.0.1:8765/web/>.
 | `controls.json` | The controls, written by hand |
 | `oscal.yaml` | Where each framework comes from |
 | `build_framework.py` | Builds `framework.json` from those sources |
+| `references.json` | The valid requirement ids of each framework, written by `build_framework.py` |
 | `check_controls.py` | Checks `controls.json` |
 | `build_site.py` | Builds the public site into `_site/` |
 | `web/` | The browser, in plain JavaScript with no build step |

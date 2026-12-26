@@ -73,7 +73,7 @@ function mount(container, data, params, saveParams) {
   container.append(
     el(
       "div",
-      { class: "filters" },
+      { class: "toolbar" },
       el("label", { for: "framework" }, "Framework", picker),
       el("label", { for: "domain" }, "Domain", domain),
       el("label", { for: "query", class: "grow" }, "Search", query),

@@ -11,7 +11,12 @@ def test_the_site_publishes_only_our_own_data(tmp_path):
     build(site)
 
     data = sorted(p.name for p in site.iterdir() if p.suffix in (".json", ".csv"))
-    assert data == ["controls.csv", "controls.json", "mappings.csv"]
+    assert data == [
+        "controls.csv",
+        "controls.json",
+        "mappings.csv",
+        "references.json",
+    ]
     assert "data-frameworks" not in (site / "index.html").read_text(encoding="utf-8")
     with (site / "mappings.csv").open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))

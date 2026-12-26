@@ -1,12 +1,18 @@
 - title: Secure Controls Framework 2026-4
   oscal: https://raw.githubusercontent.com/securecontrolsframework/securecontrolsframework/refs/heads/main/SCF%202026-4%20-%20English%20(en-US)/JSON/scf-full-2026.4.json
-  ref: "SCF-2026.4"
+  ref: "SCF"
   items: controls
   fields:
     id: scf_id
     domain: scf_domain
     title: scf_control_name
     text: description
+    domain_id: scf_domain_identifier
+  control_parts: 1
+  domain_list:
+    items: domains
+    id: identifier
+    text: principles
   meta:
     publisher: "Secure Controls Framework Council"
 
@@ -32,6 +38,7 @@
   oscal: https://bitbucket.org/cis-it-workspace/cis-controls-v8.1_oscal/raw/main/src/catalogs/json/cis-controls-v8.1_catalog.json
   ref: "CIS-8.1"
   label_prefix: "CIS Safeguard "
+  heading_prefix: "CIS Control "
   # Depth 0 is a single "CIS Controls" wrapper group
   domain_depth: 1
   # The file reports its own revision (8.1.2) and edit date
@@ -46,6 +53,12 @@
   # Unofficial community copy, not published or endorsed by ISO
   oscal: https://raw.githubusercontent.com/grcwarlock/oscal-catalog-library/main/iso-27001-oscal/catalog/catalog.json
   ref: "ISO27001:2022"
+  # The themes carry no label of their own
+  heading_ids:
+    a5: A.5
+    a6: A.6
+    a7: A.7
+    a8: A.8
   meta:
     publisher: "ISO/IEC"
     year_published: 2022
@@ -53,7 +66,7 @@
 ---
 - title: ASD Essentials for enterprise IT
   oscal: https://www.cyber.gov.au/e4eit/oscal/v2026.10.15/artifacts/E4EIT_catalog.json
-  ref: "ASD-E4EIT-2026.10"
+  ref: "ASD-E4EIT"
   # Each action also carries indicators of good practice; load the action only
   statement_class: essentials-action
   meta:
@@ -67,11 +80,11 @@
   items: controls
   nested: controls
   id_parts: 3
+  control_parts: 2
   fields:
     id: id
     title: title
     text: description
-  title_as_text: true
   unwrap: true
   # Our own short names: the file has none
   domains:

@@ -1,148 +1,106 @@
-// All of our controls in one filtered table. Selecting a row opens that control's own screen.
+// All of our controls, filtered and grouped by domain. Selecting one opens its own screen.
 import { OURS, parseQuery } from "../data.js";
-import { debounce, el, highlight } from "../dom.js";
+import { el, highlight } from "../dom.js";
+import { address, collate, filtered, isUnder, plural, references, statement, total } from "../shared.js";
 import { showControl } from "./control.js";
 
-const HEADINGS = ["ID", "Domain", "Area", "Control"];
 // The areas are the CSF functions, listed in CSF order.
 const AREAS = ["Govern", "Identify", "Protect", "Detect", "Respond", "Recover"];
 
-const order = new Intl.Collator(undefined, { numeric: true }).compare;
+// Whether the filter panel is open on a phone; kept while the filters change.
+let filtersOpen = false;
 
-// "7.3" finds 7.3 and 7.3.1, but not 17.3 or 7.30.
-const isUnder = (id, term) => id === term || [".", "(", "-"].some((mark) => id.startsWith(term + mark));
-const names = (reference, terms) => terms.some((term) => isUnder(reference.id.toLowerCase(), term));
+function showList(container, data, controls, params, remount) {
+  const select = (name, all, values) => {
+    const node = el("select", { id: name, onchange: () => go({ ...params, [name]: node.value }) },
+      el("option", { value: "" }, all), values.map((v) => el("option", { value: v }, v)));
+    node.value = values.includes(params[name]) ? params[name] : "";
+    if (node.value) node.className = "on";
+    return el("label", { for: name }, el("span", { class: "label" }, name), node);
+  };
+  const go = (next) => {
+    const focused = document.activeElement?.id;
+    history.replaceState(null, "", address(next));
+    remount();
+    if (focused) document.getElementById(focused)?.focus();
+  };
+  const terms = parseQuery(params.q ?? "");
+  const found = filtered(controls, params);
+  const active = ["framework", "domain", "area", "q"].filter((n) => params[n]).length;
+  const clear = () => {
+    document.getElementById("q").value = "";
+    go({});
+  };
+  const domains = [...new Set(controls.map((c) => c.domain))];
+  const frameworks = [...new Set(controls.flatMap((c) => Object.keys(c.supports)))].sort(collate);
 
-function mount(container, data, params, saveParams) {
+  const panel = el("div", { class: `filters card${filtersOpen ? " open" : ""}`, id: "filters" },
+    select("framework", "All frameworks", frameworks),
+    select("domain", "All domains", domains),
+    select("area", "All areas", AREAS.filter((a) => controls.some((c) => c.function === a))),
+    active ? el("button", { type: "button", class: "btn clear", onclick: clear }, "Clear filters") : null);
+
+  const toggle = el("button", {
+    type: "button", class: "btn toggle", id: "toggle", "aria-expanded": String(filtersOpen), "aria-controls": "filters",
+    onclick: () => {
+      filtersOpen = !filtersOpen;
+      panel.classList.toggle("open", filtersOpen);
+      toggle.setAttribute("aria-expanded", String(filtersOpen));
+    },
+  }, active ? `Filters (${active} on)` : "Filters");
+
+  const row = (c) => {
+    const hits = references(c, params.framework)
+      .filter((r) => params.framework || terms.some((t) => isUnder(r.id, t)))
+      .sort((a, b) => collate(a.ref, b.ref) || collate(a.id, b.id));
+    const shown = hits.slice(0, 10);
+    return el("li", {}, el("a", { class: "row", href: address({ ...params, id: c.id }) },
+      el("span", { class: "code" }, highlight(c.id, terms)),
+      el("span", { class: "words" },
+        el("span", { class: "title" }, highlight(c.title, terms)),
+        el("span", { class: "statement" }, statement(c.text, terms))),
+      el("span", { class: "meta" },
+        el("span", { class: "area" }, c.function),
+        el("span", {}, plural(total(c), "requirement"))),
+      shown.length ? el("span", { class: "matches" },
+        shown.map((r) => el("span", { class: "match" }, params.framework ? r.id : `${r.ref} ${r.id}`)),
+        hits.length > shown.length ? el("span", { class: "match more" }, `and ${hits.length - shown.length} more`) : null) : null));
+  };
+
+  const groups = domains.map((domain) => [domain, found.filter((c) => c.domain === domain)])
+    .filter(([, items]) => items.length)
+    .flatMap(([domain, items]) => [
+      el("h2", { class: "domain-head" }, domain, el("span", {}, plural(items.length, "control"))),
+      el("ul", { class: "rows card" }, items.map(row)),
+    ]);
+
+  container.replaceChildren(
+    toggle,
+    el("div", { class: "browse" }, panel,
+      el("section", { "aria-label": "Controls" },
+        el("p", { class: "count", "aria-live": "polite" },
+          found.length === controls.length ? `${controls.length} controls` : `${found.length} of ${controls.length} controls`),
+        found.length ? groups : el("div", { class: "empty card" },
+          el("p", {}, "No control matches these filters."),
+          el("button", { type: "button", class: "btn", onclick: clear }, "Clear filters")))));
+}
+
+function mount(container, data, params) {
   const controls = data.frameworks.find((item) => item.ref === OURS)?.requirements ?? [];
   if (!controls.length) {
-    container.append(el("p", { class: "notice" }, "No controls yet. Add them to controls.json, then reload."));
+    container.append(el("p", { class: "note" }, "No controls yet. Add them to controls.json, then reload."));
     return;
   }
-
-  // The address of this screen with some parameters changed; empty ones are dropped.
-  const address = (changes) => {
-    const kept = Object.entries({ ...params, ...changes }).filter(([, value]) => value);
-    return `#/controls?${new URLSearchParams(kept)}`;
-  };
   const chosen = controls.find((item) => item.id === params.id);
-  if (chosen) {
-    showControl(container, data, chosen, params, address);
-    return;
+  if (chosen) showControl(container, data, controls, chosen, params);
+  else {
+    // The address has moved on from `params` once a filter changes, so read it again.
+    const remount = () => {
+      container.replaceChildren();
+      mount(container, data, Object.fromEntries(new URLSearchParams(location.hash.split("?")[1])));
+    };
+    showList(container, data, controls, params, remount);
   }
-
-  const choice = (id, all, values) =>
-    el("select", { id }, el("option", { value: "" }, all), values.map((value) => el("option", { value }, value)));
-  const domains = [...new Set(controls.map((item) => item.domain))];
-  const areas = AREAS.filter((area) => controls.some((item) => item.function === area));
-  const domain = choice("domain", "All domains", domains);
-  const area = choice("area", "All areas", areas);
-  const query = el("input", { id: "query", type: "search", placeholder: 'Words or "a phrase"' });
-  const refs = data.frameworks.map((item) => item.ref).filter((ref) => ref !== OURS);
-  const framework = choice("framework", "All frameworks", refs);
-  // What each control supports, as the requirements themselves.
-  const supported = new Map(
-    controls.map((item) => [
-      item.key,
-      [...(data.links.get(item.key)?.keys() ?? [])]
-        .map((key) => data.byKey.get(key))
-        .sort((a, b) => order(a.ref, b.ref) || order(a.id, b.id)),
-    ]),
-  );
-  // A value the list does not have falls back to "all".
-  domain.value = domains.includes(params.domain) ? params.domain : "";
-  area.value = areas.includes(params.area) ? params.area : "";
-  framework.value = refs.includes(params.framework) ? params.framework : "";
-  query.value = params.q ?? "";
-
-  const filters = () => ({
-    q: query.value,
-    framework: framework.value,
-    domain: domain.value,
-    area: area.value,
-  });
-  const save = () => saveParams(filters());
-  const hrefOf = (item) => `#/controls?${new URLSearchParams(
-    Object.entries({ ...filters(), id: item.id }).filter(([, value]) => value),
-  )}`;
-
-  const count = el("p", { class: "count", "aria-live": "polite" });
-  const rows = el("tbody");
-  const headings = el("tr");
-
-  // The references to show beside a control: all of the chosen framework's, else those searched for.
-  const shownFor = (item, terms) =>
-    supported
-      .get(item.key)
-      .filter((reference) => (framework.value ? reference.ref === framework.value : names(reference, terms)));
-
-  function referenceCell(item, terms) {
-    const text = shownFor(item, terms)
-      .map((reference) => (framework.value ? reference.id : `${reference.ref} ${reference.id}`))
-      .join(", ");
-    return el("td", {}, highlight(text, terms));
-  }
-
-  function row(item, terms, withReferences) {
-    return el(
-      "tr",
-      {
-        onclick: () => {
-          location.hash = hrefOf(item);
-        },
-      },
-      // The link makes the row reachable from the keyboard.
-      el("td", {}, el("a", { class: "id", href: hrefOf(item) }, highlight(item.id, terms))),
-      el("td", {}, highlight(item.domain, terms)),
-      el("td", {}, el("span", { class: "pill", "data-area": item.function }, highlight(item.function, terms))),
-      el("td", {}, highlight(item.title, terms)),
-      withReferences ? referenceCell(item, terms) : "",
-    );
-  }
-
-  function refresh() {
-    const terms = parseQuery(query.value);
-    const inFramework = (reference) => !framework.value || reference.ref === framework.value;
-    const found = controls.filter((item) => {
-      const references = supported.get(item.key).filter(inFramework);
-      return (
-        (!domain.value || item.domain === domain.value) &&
-        (!area.value || item.function === area.value) &&
-        (!framework.value || references.length) &&
-        // Each word is in the control's own wording, or is a reference it supports.
-        terms.every((term) => item.haystack.includes(term) || references.some((r) => names(r, [term])))
-      );
-    });
-    const withReferences = Boolean(framework.value) || found.some((item) => shownFor(item, terms).length);
-    headings.replaceChildren(
-      ...[...HEADINGS, ...(withReferences ? [framework.value || "References"] : [])].map((heading) =>
-        el("th", { scope: "col" }, heading),
-      ),
-    );
-    count.textContent =
-      found.length === controls.length ? `${controls.length} controls` : `${found.length} of ${controls.length} controls`;
-    rows.replaceChildren(...found.map((item) => row(item, terms, withReferences)));
-    save();
-  }
-
-  framework.addEventListener("change", refresh);
-  domain.addEventListener("change", refresh);
-  area.addEventListener("change", refresh);
-  query.addEventListener("input", debounce(refresh));
-
-  container.append(
-    el(
-      "div",
-      { class: "filters" },
-      el("label", { for: "framework" }, "Framework", framework),
-      el("label", { for: "domain" }, "Domain", domain),
-      el("label", { for: "area" }, "Area", area),
-      el("label", { for: "query", class: "grow" }, "Search", query),
-    ),
-    count,
-    el("div", { class: "table-scroll" }, el("table", { class: "controls" }, el("thead", {}, headings), rows)),
-  );
-  refresh();
 }
 
 export default { id: "controls", label: "Controls", mount };
